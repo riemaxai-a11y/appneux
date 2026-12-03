@@ -2,11 +2,13 @@
 
 
 
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ARIX Glass Navbar</title>
 
 <style>
@@ -990,6 +992,44 @@ body {
     .hero-title .nx, .spark { animation: none !important; }
 }
 
+
+
+/* ===== Keep the chat menu glass color identical in every interaction state ===== */
+.menu-box.chat-bar,
+.menu-box.chat-bar:hover,
+.menu-box.chat-bar:active,
+.menu-box.chat-bar:focus,
+.menu-box.chat-bar:focus-within {
+    background-color: rgba(255,255,255,.025) !important;
+    background-image: none !important;
+    box-shadow:
+        0 0 0 .4px rgba(70,50,150,.12),
+        0 4px 32px rgba(0,0,0,.15),
+        inset 0 0 14px -1px rgba(255,255,255,.62),
+        inset -2.5px 2.5px 3px -1.5px rgba(255,255,255,.95),
+        inset 2.5px -2.5px 3px -1.5px rgba(255,255,255,.8),
+        inset 2px 2px 4px -2px rgba(70,50,150,.16),
+        inset -2px -2px 4px -2px rgba(70,50,150,.12) !important;
+}
+
+/* Disable the hover glow that can remain visible after a tap on touch screens. */
+.menu-box.chat-bar::before,
+.menu-box.chat-bar:hover::before,
+.menu-box.chat-bar:active::before {
+    opacity: 0 !important;
+}
+
+/* Chat controls keep a transparent surface; only their existing icon actions animate. */
+.menu-box.chat-bar .chat-btn,
+.menu-box.chat-bar .chat-btn:hover,
+.menu-box.chat-bar .chat-btn:active,
+.menu-box.chat-bar .chat-btn:focus,
+.menu-box.chat-bar .chat-btn:focus-visible {
+    background: transparent !important;
+    -webkit-tap-highlight-color: transparent;
+    outline: none !important;
+}
+
 </style>
 </head>
 
@@ -1248,6 +1288,137 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .mascot-art * { animation: none !important; }
 }
+
+/* ===== Mobile keyboard layout: keep navigation and composer in view ===== */
+:root { --keyboard-height: 0px; }
+.top-menu { z-index: 1200; }
+.menu-box.chat-bar { z-index: 1201; }
+
+/* When the software keyboard is open, hide the mascot instead of letting it
+   get clipped or forcing the whole page to jump upward. */
+html.keyboard-open .home {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Keep the welcome prompt visible while the mascot is tucked away. */
+html.keyboard-open .mascot-stage {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+html.keyboard-open .welcome-caption {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(var(--keyboard-height, 0px) + 84px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+    z-index: 1199 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: clamp(17px, 4.2vw, 20px) !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+html.keyboard-open .top-menu {
+    position: fixed !important;
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+html.keyboard-open .menu-box.chat-bar {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(var(--keyboard-height, 0px) + 10px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 1201 !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+html.keyboard-open,
+html.keyboard-open body {
+    overscroll-behavior: none;
+}
+
+
+
+/* ===== Precision refinement: compact composer + transparent mascot ===== */
+.menu-box.chat-bar {
+    height: 56px !important;                 /* gently slimmer than the previous 62px */
+    width: min(480px, calc(100vw - 32px));
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 7px !important;
+    gap: 6px !important;
+    box-sizing: border-box;
+    transition: width .32s cubic-bezier(.2,.8,.2,1), height .25s ease,
+                border-radius .25s ease, box-shadow .25s ease;
+}
+
+/* As soon as the user focuses the input, the composer grows to the full screen width. */
+.menu-box.chat-bar:focus-within {
+    width: calc(100vw - 32px) !important;
+    max-width: none !important;
+    left: 16px !important;
+    right: 16px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    height: 56px !important;
+}
+
+.menu-box.chat-bar .chat-btn {
+    width: 42px !important;
+    height: 42px !important;
+}
+.menu-box.chat-bar .chat-btn svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* The mascot has no card, tile, white plate or rectangular shadow behind it. */
+.welcome,
+.mascot-stage,
+.mascot-art {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.mascot-stage {
+    filter: none !important;
+    isolation: auto !important;
+}
+.mascot-art {
+    mix-blend-mode: normal;
+}
+
+@media (max-width: 600px) {
+    .menu-box.chat-bar {
+        width: min(460px, calc(100vw - 56px));
+        height: 54px !important;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .menu-box.chat-bar:focus-within {
+        width: calc(100vw - 24px) !important;
+        left: 12px !important;
+        right: 12px !important;
+        height: 54px !important;
+    }
+    .menu-box.chat-bar .chat-btn { width: 40px !important; height: 40px !important; }
+}
+
+/* Prevent browser pinch/double-tap zoom while keeping normal page scrolling. */
+html, body { touch-action: pan-x pan-y; }
+
 </style><defs><path id="st" d="M0,-1Q.1,-.1 1,0Q.1,.1 0,1Q-.1,.1 -1,0Q-.1,-.1 0,-1Z"/>
 <radialGradient id="gs"><stop offset="0" stop-color="#8f77da" stop-opacity=".55"/><stop offset="1" stop-color="#8f77da" stop-opacity="0"/></radialGradient>
 <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f78d3" stop-opacity=".55"/><stop offset="1" stop-color="#8f78d3" stop-opacity="0"/></linearGradient><clipPath id="e0"><path d="M429.0,696.0 L421.0,696.3 L408.0,695.3 L401.0,694.2 L385.0,689.7 L380.0,687.6 L369.0,681.0 L361.0,675.3 L353.0,668.3 L341.9,654.0 L333.0,638.8 L328.0,626.6 L324.0,611.0 L322.7,603.0 L321.6,593.0 L321.5,576.0 L324.0,557.0 L327.7,543.0 L330.9,534.0 L334.8,525.0 L340.3,515.0 L346.6,505.0 L351.5,499.0 L367.0,483.7 L374.3,478.0 L387.1,470.0 L411.0,460.9 L417.0,459.7 L436.0,457.7 L451.0,459.2 L473.0,466.7 L486.0,474.9 L497.4,484.0 L510.4,499.0 L514.7,505.0 L520.5,516.0 L525.4,527.0 L528.6,537.0 L532.4,558.0 L532.6,568.0 L533.4,575.0 L533.5,587.0 L532.1,599.0 L526.5,621.0 L520.0,632.2 L515.9,642.0 L498.0,665.5 L486.0,676.0 L481.0,678.8 L477.0,682.0 L468.0,686.8 L451.0,692.0 L444.0,695.2 L429.0,696.0Z "/></clipPath>
@@ -1270,7 +1441,7 @@ body {
 <path class="lid" d="M692,379 H934 V683 Q813,753 692,683 Z" fill="url(#l1)"/></g>
 <path class="shut" d="M761,586 Q813,636 865,586" fill="none" stroke="#3a1f4d" stroke-width="9" stroke-linecap="round"/></g><g class="brow"><path d="M377.0,405.1 L374.0,405.5 L372.0,405.0 L370.7,404.0 L369.7,402.0 L369.6,400.0 L370.3,398.0 L374.8,391.0 L380.5,384.0 L389.0,376.6 L396.0,371.8 L403.0,367.9 L415.0,362.9 L425.0,360.6 L430.0,360.4 L434.0,359.5 L439.0,359.6 L448.0,361.8 L451.0,363.6 L452.7,366.0 L453.4,368.0 L453.4,371.0 L452.4,373.0 L450.0,375.1 L446.0,376.4 L435.0,376.5 L428.0,377.6 L422.0,378.9 L411.0,382.8 L402.0,387.3 L396.0,390.8 L389.0,395.6 L379.2,404.0 L377.0,405.1Z " fill="#3d1d53"/></g><g class="brow"><path d="M871.0,408.4 L868.0,408.7 L865.0,407.6 L861.0,404.4 L855.0,398.6 L846.2,392.0 L842.0,389.3 L835.4,386.0 L828.0,382.8 L819.0,379.8 L814.0,378.6 L810.0,378.4 L807.0,377.6 L801.0,377.4 L797.0,376.1 L794.5,374.0 L793.0,372.0 L792.6,370.0 L793.3,367.0 L796.0,363.6 L799.0,361.9 L804.0,360.6 L811.0,360.5 L815.0,361.4 L819.0,361.6 L824.0,362.8 L838.0,367.8 L845.0,371.3 L849.2,374.0 L859.5,382.0 L865.4,388.0 L869.2,393.0 L872.0,397.5 L873.4,401.0 L873.3,406.0 L873.0,407.0 L871.0,408.4Z " fill="#361952"/></g><g class="mouth"><path d="M629.0,696.2 L627.0,696.5 L618.0,696.5 L613.0,695.5 L604.0,695.4 L590.0,692.2 L579.0,688.3 L572.0,684.7 L566.0,681.2 L561.0,677.4 L557.0,673.5 L555.0,670.5 L553.6,667.0 L553.6,663.0 L554.3,661.0 L556.5,658.0 L559.7,656.0 L562.0,655.5 L567.0,655.6 L569.0,656.6 L581.0,665.7 L586.0,668.2 L597.0,672.2 L606.0,674.4 L613.0,674.5 L618.0,675.5 L627.0,675.5 L633.0,674.5 L639.0,674.4 L652.0,671.1 L658.0,668.7 L664.0,665.7 L668.0,663.2 L675.0,657.8 L680.0,655.9 L682.0,655.7 L686.0,656.9 L689.2,660.0 L690.1,662.0 L690.7,665.0 L690.7,667.0 L690.0,670.1 L687.0,674.4 L681.0,679.4 L677.0,682.2 L669.0,686.7 L663.0,689.2 L647.0,694.2 L641.0,694.6 L637.0,695.5 L631.0,695.6 L629.0,696.2Z " fill="#361030"/></g></g></g></g></g></g></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNGI5MDg5NS0yNjcyLTQ3MzAtYmQ3Ni0xNGYwNzg3MDM5MGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaL9kxqsVN9fmdK5VTXuv9iEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMzliY2JmMS1lMDJlLTQzNmQtYTY3YS03YTljNDE2MjNkMDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozlLZVu+vihcFkUTgfkdXLwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggU1JziIGFd8U/2UV2lQ7hIM7Hau9+g701J/VXzqr9rkKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBQ3DTETXEvpHg45xA+0RX8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCDfpK5tPD6i1YYAvgP+FiS8rigWqD1CspIwfqjI9T8TTmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoACj5sZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA0YjkwODk1LTI2NzItNDczMC1iZDc2LTE0ZjA3ODcwMzkwYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ2ZWY2Mjg1LWJjYjQtNDU4OC05OTkzLWNlYjAxNjlmYzhkOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBTUnOIgYV3xT/ZRXaVDuEgzsdq736DvTUn9VfOqv2uQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggENcf6GRJIlJRk6YI+eK2Q/FZKWcmDZQHM9yox7GNRcuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQi4Oes7rHtW3j023wL6EZqlU9rc1EkzG8RNXUXyVacd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCUwqGZnQ8RnnYZGfgzZ4/6RhCFEIRO9cAYIMiWyK4gc0Y+SnhyXOS2sRoHpuwrBDUEvzpRAfA2fO3iuPVduoOE=</c2pa:manifest></metadata></svg>
         </div>
-        <p class="welcome-caption">امروز چه کاری برات انجام بدم ؟</p>
+        <p class="welcome-caption">امروز چه کاری می‌تونم برات انجام بدم؟</p>
     </section>
 </main>
 
@@ -1882,11 +2053,76 @@ document.querySelectorAll(".menu-box").forEach(box => {
     sync();
 
 })();
+
+/* ===== Keep the mobile layout stable while the software keyboard is open ===== */
+(function () {
+    const root = document.documentElement;
+    const input = document.getElementById('chatInput');
+    const bar = document.getElementById('chatBar');
+    if (!input || !bar) return;
+
+    const isTouchLayout = () =>
+        window.matchMedia('(max-width: 900px)').matches ||
+        (navigator.maxTouchPoints > 0 && window.matchMedia('(max-width: 1100px)').matches);
+
+    let blurTimer = null;
+
+    function updateKeyboardInset() {
+        const viewport = window.visualViewport;
+        let inset = 0;
+        if (viewport) {
+            // On overlay-keyboard browsers the layout viewport stays tall;
+            // on resize-keyboard browsers this naturally resolves to zero.
+            inset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+        }
+        root.style.setProperty('--keyboard-height', `${Math.round(inset)}px`);
+    }
+
+    function openKeyboardLayout() {
+        if (!isTouchLayout()) return;
+        clearTimeout(blurTimer);
+        root.classList.add('keyboard-open');
+        updateKeyboardInset();
+    }
+
+    function closeKeyboardLayout() {
+        clearTimeout(blurTimer);
+        blurTimer = setTimeout(() => {
+            if (document.activeElement !== input) {
+                root.classList.remove('keyboard-open');
+                root.style.setProperty('--keyboard-height', '0px');
+                // The intro animation must never replay when focus/keyboard closes.
+                // Keep the composer in place; only its width should collapse via CSS.
+                bar.style.animation = 'none';
+            }
+        }, 160);
+    }
+
+    input.addEventListener('focus', openKeyboardLayout);
+    input.addEventListener('blur', closeKeyboardLayout);
+
+    // Once the initial page-entry animation has finished, prevent it from
+    // replaying when the keyboard layout class is removed.
+    bar.addEventListener('animationend', event => {
+        if (event.animationName === 'barIn') bar.style.animation = 'none';
+    });
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateKeyboardInset);
+        window.visualViewport.addEventListener('scroll', updateKeyboardInset);
+    }
+    window.addEventListener('resize', updateKeyboardInset);
+
+    // Keep the composer just above the keyboard after the viewport settles.
+    input.addEventListener('focus', () => {
+        requestAnimationFrame(updateKeyboardInset);
+        setTimeout(updateKeyboardInset, 120);
+        setTimeout(updateKeyboardInset, 320);
+    });
+})();
+
 </script>
+
 
 </body>
 </html>
-
-
-
-
