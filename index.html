@@ -6,6 +6,11 @@
 
 
 
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1379,6 +1384,17 @@ body.attachment-open .menu-box.chat-bar {
     text-rendering: optimizeLegibility;
 }
 
+
+/* ===== NEUX v26: hide the centered welcome sentence while typing on phones ===== */
+@media (max-width: 600px) {
+    html.keyboard-open .welcome-caption {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
 </style>
 </head>
 
@@ -1935,6 +1951,38 @@ html, body { touch-action: pan-x pan-y; }
 .chat-input::-moz-selection {
     color: #0b0910;
     background: rgba(116, 151, 255, .30);
+}
+
+
+/* ===== NEUX v25: clean microphone button + explicit typing alignment ===== */
+.menu-box.chat-bar .chat-input[dir="ltr"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: plaintext;
+}
+.menu-box.chat-bar .chat-input[dir="rtl"] {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext;
+}
+
+/* Remove the white hover tile behind the microphone only.
+   The blue send capsule remains unchanged when .has-text is active. */
+.menu-box.chat-bar:not(.has-text) .chat-action,
+.menu-box.chat-bar:not(.has-text) .chat-action:hover,
+.menu-box.chat-bar:not(.has-text) .chat-action:active,
+.menu-box.chat-bar:not(.has-text) .chat-action:focus,
+.menu-box.chat-bar:not(.has-text) .chat-action:focus-visible {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.menu-box.chat-bar:not(.has-text) .chat-action::before {
+    content: none !important;
+    display: none !important;
 }
 
 </style><defs><path id="st" d="M0,-1Q.1,-.1 1,0Q.1,.1 0,1Q-.1,.1 -1,0Q-.1,-.1 0,-1Z"/>
@@ -2521,13 +2569,13 @@ document.querySelectorAll(".menu-box").forEach(box => {
         const text = input.value.trim();
         bar.classList.toggle("has-text", text.length > 0);
 
-        // Follow the first meaningful character: Persian/Arabic = RTL, English/numbers = LTR.
-        // Mixed-script messages keep the direction of the first meaningful character.
-        const firstStrong = input.value.match(/[\u0600-\u06FF]|[A-Za-z0-9]/);
+        // Follow the first letter: English starts left, Persian/Arabic starts right.
+        // Ignore spaces, punctuation and digits when choosing the writing direction.
+        const firstStrong = input.value.match(/[A-Za-z\u0600-\u06FF]/);
         const rtl = firstStrong ? /[\u0600-\u06FF]/.test(firstStrong[0]) : true;
         input.dir = rtl ? "rtl" : "ltr";
         input.style.setProperty("direction", rtl ? "rtl" : "ltr", "important");
-        input.style.setProperty("text-align", "start", "important");
+        input.style.setProperty("text-align", rtl ? "right" : "left", "important");
 
         const has = text.length > 0;
         action.setAttribute("aria-label", has ? "ارسال" : "ضبط صدا");
@@ -2740,3 +2788,7 @@ sync();
 
 </body>
 </html>
+
+
+
+
