@@ -7,16 +7,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1675,6 +1665,27 @@ html.keyboard-open .menu-box.chat-bar.has-text {
     }
 }
 
+
+/* NEUX v37 — dark glass voice recorder */
+.menu-box.chat-bar.voice-mode { height: 88px !important; min-height: 88px !important; padding: 7px 9px !important; border-radius: 29px !important; transition: height .38s cubic-bezier(.2,.8,.2,1), min-height .38s cubic-bezier(.2,.8,.2,1), border-radius .38s ease !important; }
+.menu-box.chat-bar.voice-mode .voice-panel { inset: 7px 8px !important; }
+.voice-live { gap: 9px !important; width:100%; height:100%; }
+.voice-live-center { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+.voice-live-meta { display:flex; align-items:center; justify-content:center; gap:7px; height:15px; }
+.voice-status { color:rgba(20,19,24,.72) !important; font-size:10px !important; }
+.voice-time { color:#17171b !important; font-size:11px !important; }
+.voice-wave-shell { width:min(100%, 236px); height:43px; display:flex; align-items:center; justify-content:center; padding:0 5px; border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(225,225,232,.32)); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 2px rgba(255,255,255,.95), inset 0 -5px 12px rgba(15,15,22,.055), 0 5px 13px rgba(20,18,30,.07); backdrop-filter:blur(18px) saturate(1.35); -webkit-backdrop-filter:blur(18px) saturate(1.35); overflow:hidden; }
+.voice-wave { width:100%; height:34px !important; flex:1 1 auto !important; gap:2px !important; justify-content:center; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%); }
+.voice-wave-bar { width:3px !important; max-width:4px !important; min-width:2px !important; height:27px !important; flex:1 1 3px !important; border-radius:999px !important; background:linear-gradient(180deg,#111116 0%,#383840 48%,#08080b 100%) !important; opacity:.7; box-shadow:0 0 4px rgba(0,0,0,.12), inset 0 1px 1px rgba(255,255,255,.35); transition:transform .085s cubic-bezier(.2,.7,.2,1),opacity .12s ease !important; }
+.voice-live-delete,.voice-live-stop { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:50%; cursor:pointer; border:1px solid rgba(255,255,255,.9); color:#17171b; background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(225,225,232,.54)); box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 5px 12px rgba(20,18,30,.1); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); transition:transform .24s ease,opacity .24s ease,box-shadow .24s ease; -webkit-tap-highlight-color:transparent; }
+.voice-live-delete svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round; }
+.voice-live-stop svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+.voice-live-stop:disabled { opacity:.5; cursor:default; }
+.voice-live-delete:active,.voice-live-stop:active { transform:scale(.9); }
+.voice-live-delete.is-deleting { animation:v37TrashShake .42s ease-in both; pointer-events:none; }
+@keyframes v37TrashShake { 0%{transform:rotate(0) scale(1);opacity:1} 18%{transform:rotate(-13deg) scale(1.08)} 36%{transform:rotate(12deg) scale(1.04)} 54%{transform:rotate(-9deg) scale(.98)} 72%{transform:rotate(7deg) scale(.85)} 100%{transform:rotate(0) scale(.25);opacity:0} }
+@media(max-width:600px) { .menu-box.chat-bar.voice-mode {height:84px !important;min-height:84px !important;padding:6px 7px !important;} .voice-panel {inset:6px 7px !important;} .voice-live {gap:7px !important;} .voice-live-delete,.voice-live-stop {width:33px;height:33px;flex-basis:33px;} .voice-wave-shell {height:41px;width:min(100%,220px);} .voice-wave {gap:1.6px !important;} .voice-wave-bar {min-width:1.5px !important;} }
+@media(prefers-reduced-motion:reduce) { .menu-box.chat-bar.voice-mode,.voice-wave-bar,.voice-live-delete,.voice-live-stop {transition:none !important;animation:none !important;} }
 </style>
 </head>
 
@@ -3365,16 +3376,25 @@ document.querySelectorAll(".menu-box").forEach(box => {
     let voiceStartedAt = 0;
     let voiceClock = null;
     let voiceDuration = 0;
+    let voiceRecognition = null;
+    let voiceTranscript = "";
+    let voiceDiscarding = false;
 
     const voicePanel = document.createElement("div");
     voicePanel.className = "voice-panel";
     voicePanel.setAttribute("aria-live", "polite");
     voicePanel.innerHTML = `
         <div class="voice-live">
-            <span class="voice-live-dot"></span>
-            <span class="voice-status">در حال ضبط</span>
-            <span class="voice-time">00:00</span>
-            <div class="voice-wave" aria-label="نمایش زنده شدت صدا"></div>
+            <button class="voice-live-delete" type="button" aria-label="لغو و حذف ضبط" title="حذف ضبط">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.8h6V7m2.5 0-.9 12.2H7.4L6.5 7m3.2 3.1v6.1m4.6-6.1v6.1"/></svg>
+            </button>
+            <div class="voice-live-center">
+                <div class="voice-live-meta"><span class="voice-live-dot"></span><span class="voice-status">در حال ضبط</span><span class="voice-time">00:00</span></div>
+                <div class="voice-wave-shell"><div class="voice-wave" aria-label="نمایش زنده شدت صدا"></div></div>
+            </div>
+            <button class="voice-live-stop" type="button" aria-label="پایان ضبط و تبدیل گفتار به متن" title="توقف و تبدیل به متن">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.1"/><path d="M9.2 8.5v7m5.6-7v7"/></svg>
+            </button>
         </div>
         <div class="voice-review">
             <button class="voice-play" type="button" aria-label="پخش صدای ضبط شده">
@@ -3401,6 +3421,8 @@ document.querySelectorAll(".menu-box").forEach(box => {
     const reviewView = voicePanel.querySelector(".voice-review");
     const liveWave = voicePanel.querySelector(".voice-wave");
     const liveTime = voicePanel.querySelector(".voice-time");
+    const liveDeleteButton = voicePanel.querySelector(".voice-live-delete");
+    const liveStopButton = voicePanel.querySelector(".voice-live-stop");
     const reviewTime = voicePanel.querySelector(".voice-review-time");
     const playButton = voicePanel.querySelector(".voice-play");
     const deleteButton = voicePanel.querySelector(".voice-delete");
@@ -3493,6 +3515,9 @@ document.querySelectorAll(".menu-box").forEach(box => {
     }
 
     function resetVoiceUI() {
+        voiceDiscarding = true;
+        if (voiceRecognition) { try { voiceRecognition.abort(); } catch (_) {} voiceRecognition = null; }
+        voiceTranscript = "";
         stopVoiceTracks();
         if (voiceAudio) {
             voiceAudio.pause();
@@ -3507,6 +3532,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
         voiceBlob = null;
         voiceDuration = 0;
         voiceState = "idle";
+        voiceDiscarding = false;
         bar.classList.remove("voice-mode", "voice-recording", "voice-review");
         action.classList.remove("recording");
         action.style.display = "";
@@ -3527,22 +3553,25 @@ document.querySelectorAll(".menu-box").forEach(box => {
     }
 
     function updateLiveWave() {
-        if (!voiceAnalyser || voiceState !== "recording") return;
-        const samples = new Uint8Array(voiceAnalyser.fftSize);
-        voiceAnalyser.getByteTimeDomainData(samples);
+        if (voiceState !== "recording") return;
         const bars = liveWave.children;
-        const step = Math.max(1, Math.floor(samples.length / bars.length));
+        const samples = voiceAnalyser ? new Uint8Array(voiceAnalyser.fftSize) : null;
+        if (voiceAnalyser && samples) voiceAnalyser.getByteTimeDomainData(samples);
+        const now = performance.now() / 1000;
+        const step = samples ? Math.max(1, Math.floor(samples.length / bars.length)) : 1;
         for (let i = 0; i < bars.length; i++) {
-            let energy = 0;
-            const from = i * step;
-            for (let j = from; j < Math.min(samples.length, from + step); j++) {
-                const delta = (samples[j] - 128) / 128;
-                energy += delta * delta;
+            let level;
+            if (samples) {
+                let energy = 0; const from = i * step;
+                for (let j = from; j < Math.min(samples.length, from + step); j++) { const d = (samples[j] - 128) / 128; energy += d * d; }
+                level = Math.sqrt(energy / step);
+            } else {
+                level = .08 + Math.abs(Math.sin(now * 3.1 + i * .47)) * .20 + Math.abs(Math.sin(now * 1.7 - i * .23)) * .12;
             }
-            const rms = Math.sqrt(energy / step);
-            const scale = Math.max(.12, Math.min(1, .12 + rms * 4.8));
+            const center = 1 - Math.abs((i - (bars.length - 1) / 2) / ((bars.length - 1) / 2));
+            const scale = Math.max(.12, Math.min(1, .12 + level * (samples ? 5.2 : 2.2) * (.32 + center * .68)));
             bars[i].style.transform = `scaleY(${scale.toFixed(2)})`;
-            bars[i].style.opacity = String(.42 + scale * .58);
+            bars[i].style.opacity = String(.2 + center * .8);
         }
         voiceFrame = requestAnimationFrame(updateLiveWave);
     }
@@ -3638,7 +3667,29 @@ document.querySelectorAll(".menu-box").forEach(box => {
             setTimeout(() => { if (voiceNotice.style.opacity === "0") voiceNotice.style.display = "none"; }, 240);
             voiceStartedAt = Date.now();
             setVoiceRecordingLayout();
-            voiceRecorder.start(200);
+            voiceRecorder.start();
+            voiceTranscript = "";
+            voiceDiscarding = false;
+            const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognitionClass) {
+                try {
+                    voiceRecognition = new SpeechRecognitionClass();
+                    voiceRecognition.lang = "fa-IR";
+                    voiceRecognition.continuous = true;
+                    voiceRecognition.interimResults = true;
+                    voiceRecognition.maxAlternatives = 1;
+                    voiceRecognition.onresult = event => {
+                        const parts = [];
+                        for (let i = 0; i < event.results.length; i++) {
+                            const result = event.results[i];
+                            if (result && result[0] && result[0].transcript) parts.push(result[0].transcript.trim());
+                        }
+                        voiceTranscript = parts.join(" ").replace(/\s+/g, " ").trim();
+                    };
+                    voiceRecognition.onerror = () => {};
+                    voiceRecognition.start();
+                } catch (recognitionError) { voiceRecognition = null; }
+            }
             liveTime.textContent = "00:00";
             voiceClock = setInterval(() => {
                 liveTime.textContent = formatVoiceTime((Date.now() - voiceStartedAt) / 1000);
@@ -3670,31 +3721,55 @@ document.querySelectorAll(".menu-box").forEach(box => {
     function stopVoiceRecording() {
         if (voiceState !== "recording" || !voiceRecorder || voiceRecorder.state === "inactive") return;
         voiceState = "stopping";
+        liveStopButton.classList.add("is-stopping");
+        liveStopButton.disabled = true;
         if (voiceClock) clearInterval(voiceClock);
         voiceClock = null;
         if (voiceFrame) cancelAnimationFrame(voiceFrame);
         voiceFrame = 0;
+        if (voiceRecognition) { try { voiceRecognition.stop(); } catch (_) {} }
         voiceRecorder.stop();
     }
 
     function finishVoiceReview() {
-        stopVoiceTracks();
-        voiceState = "review";
-        bar.classList.remove("voice-recording");
-        bar.classList.add("voice-mode", "voice-review");
-        action.style.display = "none";
-        action.classList.remove("recording");
-        action.querySelector(".voice-stop-glyph")?.remove();
-        liveView.style.display = "none";
-        reviewView.style.display = "flex";
-        voiceError.style.display = "none";
-        reviewTime.textContent = formatVoiceTime(voiceDuration);
-        voiceUrl = URL.createObjectURL(voiceBlob);
-        voiceAudio = new Audio(voiceUrl);
-        voiceAudio.addEventListener("ended", () => {
-            playButton.classList.remove("is-playing");
-            playButton.setAttribute("aria-label", "پخش صدای ضبط شده");
-        });
+        if (voiceDiscarding) return;
+        const recognition = voiceRecognition;
+        const complete = () => {
+            if (voiceDiscarding) return;
+            stopVoiceTracks();
+            voiceState = "idle";
+            bar.classList.remove("voice-mode", "voice-recording", "voice-review");
+            action.classList.remove("recording");
+            action.querySelector(".voice-stop-glyph")?.remove();
+            voicePanel.style.display = "none";
+            liveView.style.display = "flex";
+            reviewView.style.display = "none";
+            action.style.display = "";
+            input.style.display = "";
+            plus.style.display = "";
+            liveStopButton.disabled = false;
+            liveStopButton.classList.remove("is-stopping");
+            const transcript = voiceTranscript.trim();
+            voiceRecognition = null;
+            if (transcript) {
+                const existing = (input.value || "").trim();
+                input.value = existing ? existing + " " + transcript : transcript;
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                sync();
+                resizeComposer();
+            } else {
+                sync();
+                resizeComposer();
+                showVoiceNotice(recognition ? "گفتاری تشخیص داده نشد؛ دوباره ضبط کن و واضح‌تر صحبت کن." : "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود. برای این قابلیت از Chrome یا Edge به‌روز استفاده کن.", 5200);
+            }
+            voiceTranscript = "";
+        };
+        if (recognition) {
+            let settled = false;
+            const finishOnce = () => { if (settled) return; settled = true; complete(); };
+            recognition.addEventListener?.("end", finishOnce, { once: true });
+            setTimeout(finishOnce, 1100);
+        } else { complete(); }
     }
 
     function toggleVoicePreview() {
@@ -3711,6 +3786,20 @@ document.querySelectorAll(".menu-box").forEach(box => {
         }
     }
 
+    liveStopButton.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); stopVoiceRecording(); });
+    liveDeleteButton.addEventListener("click", event => {
+        event.preventDefault(); event.stopPropagation();
+        if (voiceState !== "recording" && voiceState !== "requesting") { resetVoiceUI(); return; }
+        voiceDiscarding = true;
+        liveDeleteButton.classList.add("is-deleting");
+        if (voiceRecognition) { try { voiceRecognition.abort(); } catch (_) {} voiceRecognition = null; }
+        if (voiceClock) clearInterval(voiceClock);
+        voiceClock = null;
+        if (voiceRecorder && voiceRecorder.state !== "inactive") {
+            try { voiceRecorder.stop(); } catch (_) {}
+        }
+        setTimeout(() => { liveDeleteButton.classList.remove("is-deleting"); resetVoiceUI(); }, 430);
+    });
     playButton.addEventListener("click", toggleVoicePreview);
     deleteButton.addEventListener("click", resetVoiceUI);
     voiceSendButton.addEventListener("click", () => {
@@ -3914,3 +4003,7 @@ sync();
 
 </body>
 </html>
+
+
+
+
