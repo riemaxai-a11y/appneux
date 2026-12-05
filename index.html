@@ -7,6 +7,11 @@
 
 
 
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4001,9 +4006,173 @@ sync();
 })();
 </script>
 
+
+
+<!-- NEUX v38: expanded edge-to-edge Liquid Glass voice recorder -->
+<style>
+/* Only the active voice-recording state expands; the normal composer stays compact. */
+.menu-box.chat-bar.voice-mode,
+.menu-box.chat-bar.voice-mode:has(.chat-input:focus),
+.menu-box.chat-bar.voice-mode.has-text {
+    position: fixed !important;
+    width: calc(100vw - 48px) !important;
+    max-width: none !important;
+    left: 50% !important;
+    right: auto !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    padding: 9px 13px !important;
+    border-radius: 30px !important;
+    transition: width .42s cubic-bezier(.22,1,.36,1),
+                height .38s cubic-bezier(.22,1,.36,1),
+                min-height .38s cubic-bezier(.22,1,.36,1),
+                border-radius .38s ease,
+                box-shadow .38s ease !important;
+}
+.menu-box.chat-bar.voice-mode .voice-panel {
+    inset: 9px 13px !important;
+}
+.menu-box.chat-bar.voice-mode .voice-live {
+    width: 100% !important;
+    gap: clamp(12px, 2.2vw, 26px) !important;
+}
+.menu-box.chat-bar.voice-mode .voice-live-center {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+.menu-box.chat-bar.voice-mode .voice-wave-shell {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    height: 48px !important;
+    padding: 0 clamp(10px, 2vw, 22px) !important;
+    border-radius: 19px !important;
+    background:
+        linear-gradient(155deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.46) 28%, rgba(218,218,229,.30) 100%) !important;
+    border: 1px solid rgba(255,255,255,.94) !important;
+    box-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,.98),
+        inset 0 -1px 1px rgba(115,105,145,.08),
+        inset 0 -9px 18px rgba(25,22,38,.045),
+        0 7px 19px rgba(35,29,55,.075),
+        0 1px 3px rgba(255,255,255,.9) !important;
+    backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) !important;
+}
+.menu-box.chat-bar.voice-mode .voice-wave {
+    width: 100% !important;
+    height: 38px !important;
+    gap: clamp(2px, .24vw, 4px) !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 4%, #000 13%, #000 87%, rgba(0,0,0,.18) 96%, transparent 100%) !important;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 4%, #000 13%, #000 87%, rgba(0,0,0,.18) 96%, transparent 100%) !important;
+}
+.menu-box.chat-bar.voice-mode .voice-wave-bar {
+    max-width: 5px !important;
+    min-width: 2px !important;
+    height: 31px !important;
+    background: linear-gradient(180deg, #55545d 0%, #17171d 42%, #08080c 100%) !important;
+    box-shadow: 0 0 5px rgba(10,10,16,.12), inset 0 1px 1px rgba(255,255,255,.48) !important;
+}
+.menu-box.chat-bar.voice-mode .voice-live-delete,
+.menu-box.chat-bar.voice-mode .voice-live-stop {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+    border-radius: 16px !important;
+    background: linear-gradient(150deg, rgba(255,255,255,.92), rgba(226,225,235,.52)) !important;
+    border: 1px solid rgba(255,255,255,.98) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,1),
+        inset 0 -4px 8px rgba(30,26,45,.045),
+        0 5px 13px rgba(25,22,38,.09) !important;
+    backdrop-filter: blur(20px) saturate(1.45) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.45) !important;
+}
+.menu-box.chat-bar.voice-mode .voice-live-delete svg { width: 19px !important; height: 19px !important; }
+.menu-box.chat-bar.voice-mode .voice-live-stop svg { width: 23px !important; height: 23px !important; }
+.menu-box.chat-bar.voice-mode .voice-live-meta { height: 16px !important; }
+.menu-box.chat-bar.voice-mode .voice-status { font-size: 11px !important; }
+.menu-box.chat-bar.voice-mode .voice-time { font-size: 12px !important; }
+@media (max-width: 600px) {
+    .menu-box.chat-bar.voice-mode,
+    .menu-box.chat-bar.voice-mode:has(.chat-input:focus),
+    .menu-box.chat-bar.voice-mode.has-text {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
+        height: 86px !important;
+        min-height: 86px !important;
+        padding: 7px 9px !important;
+        border-radius: 26px !important;
+    }
+    .menu-box.chat-bar.voice-mode .voice-panel { inset: 7px 9px !important; }
+    .menu-box.chat-bar.voice-mode .voice-live { gap: 9px !important; }
+    .menu-box.chat-bar.voice-mode .voice-live-delete,
+    .menu-box.chat-bar.voice-mode .voice-live-stop {
+        width: 36px !important;
+        height: 36px !important;
+        flex-basis: 36px !important;
+        border-radius: 14px !important;
+    }
+    .menu-box.chat-bar.voice-mode .voice-wave-shell {
+        height: 44px !important;
+        padding: 0 8px !important;
+        border-radius: 16px !important;
+    }
+    .menu-box.chat-bar.voice-mode .voice-wave { gap: 1.7px !important; }
+    .menu-box.chat-bar.voice-mode .voice-wave-bar { min-width: 1.5px !important; max-width: 4px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-box.chat-bar.voice-mode { transition: none !important; }
+}
+</style>
+
+
+
+<!-- NEUX v39: refined voice-control spacing and waveform edge fade; animation logic intentionally untouched -->
+<style>
+/* Pull both glass controls inward, keeping the waveform comfortably between them. */
+.menu-box.chat-bar.voice-mode .voice-live {
+    padding-inline: clamp(18px, 3.8vw, 52px) !important;
+    gap: clamp(8px, 1.35vw, 16px) !important;
+    box-sizing: border-box !important;
+}
+/* The waveform softly disappears well before it reaches either glass control. */
+.menu-box.chat-bar.voice-mode .voice-wave {
+    -webkit-mask-image: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0,0,0,.10) 9%,
+        rgba(0,0,0,.48) 19%,
+        #000 31%,
+        #000 69%,
+        rgba(0,0,0,.48) 81%,
+        rgba(0,0,0,.10) 91%,
+        transparent 100%) !important;
+    mask-image: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0,0,0,.10) 9%,
+        rgba(0,0,0,.48) 19%,
+        #000 31%,
+        #000 69%,
+        rgba(0,0,0,.48) 81%,
+        rgba(0,0,0,.10) 91%,
+        transparent 100%) !important;
+}
+@media (max-width: 600px) {
+    .menu-box.chat-bar.voice-mode .voice-live {
+        padding-inline: 12px !important;
+        gap: 7px !important;
+    }
+    .menu-box.chat-bar.voice-mode .voice-wave {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.12) 11%, rgba(0,0,0,.55) 23%, #000 34%, #000 66%, rgba(0,0,0,.55) 77%, rgba(0,0,0,.12) 89%, transparent 100%) !important;
+        mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.12) 11%, rgba(0,0,0,.55) 23%, #000 34%, #000 66%, rgba(0,0,0,.55) 77%, rgba(0,0,0,.12) 89%, transparent 100%) !important;
+    }
+}
+</style>
+
 </body>
 </html>
-
-
-
-
