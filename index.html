@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4299,8 +4303,11 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
                 if (er === "aborted") return;
                 lastErr = er;
                 if (er === "not-allowed" || er === "service-not-allowed") {
-                    if (permOK) { noRestart = true; return; }       // a restart was refused, but the mic itself is fine
-                    micDenied(er);
+                    // Microphone permission is checked separately with getUserMedia.
+                    // A Web Speech denial here usually means its speech service is
+                    // unavailable, not that the microphone permission was denied.
+                    noRestart = true;
+                    if (!permOK && er === "service-not-allowed") lastErr = "service-not-allowed";
                 }
             };
             rec.onend = () => {
@@ -4420,8 +4427,45 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
                                   : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
                 return;
             }
-            // starts inside this tap: the browser itself shows the mic permission prompt (once; then it remembers)
-            openRecording(null);
+
+            // Ask for the microphone explicitly first. Release that temporary stream
+            // before starting SpeechRecognition (two simultaneous mic captures break
+            // recognition on several mobile browsers).
+            if (!micSupported()) {
+                openRecording(null);
+                return;
+            }
+            state = "arming";
+            bar.classList.add("voice-arming");
+            clearTimeout(armTimer);
+            armTimer = setTimeout(() => {
+                if (state === "arming") {
+                    state = "idle";
+                    bar.classList.remove("voice-arming");
+                    lockInput(false);
+                }
+            }, 20000);
+
+            navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            }).then(permissionStream => {
+                permissionStream.getTracks().forEach(track => track.stop());
+                clearTimeout(armTimer);
+                if (state !== "arming") return;
+                try { localStorage.setItem(LS_KEY, "1"); } catch (e) {}
+                openRecording(null);
+            }).catch(err => {
+                clearTimeout(armTimer);
+                if (state !== "arming") return;
+                bar.classList.remove("voice-arming");
+                const n = err && err.name;
+                const msg = (n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError")
+                    ? "اجازه میکروفون داده نشد؛ مجوز Microphone را در تنظیمات سایت روی Allow بگذار"
+                    : n === "NotFoundError" ? "میکروفونی روی دستگاه پیدا نشد"
+                    : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است؛ آن برنامه را ببند و دوباره امتحان کن"
+                    : "دسترسی به میکروفون ممکن نشد؛ صفحه را با HTTPS باز کن و دوباره امتحان کن";
+                openHint(msg + "\n(" + (n || "microphone-error") + ")", 4200);
+            });
             return;
         }
 
@@ -4524,6 +4568,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             const msg = (!SR && !CONFIG.STT_ENDPOINT) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
                       : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
                       : lastErr === "audio-capture" ? "میکروفون در دسترس نیست"
+                      : lastErr === "service-not-allowed" || lastErr === "not-allowed" ? "مجوز میکروفون برقرار است، اما سرویس تشخیص گفتار این مرورگر اجازه اجرا نداد؛ Safari یا Chrome را امتحان کن"
                       : lastErr === "language-not-supported" ? "زبان فارسی روی این دستگاه پشتیبانی نمی‌شود"
                       : "صدایی تشخیص داده نشد";
             showHint(msg + "\n(" + (lastErr || "no-speech") + ")", 2800);
@@ -4643,7 +4688,21 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         if (state === "arming") { state = "idle"; bar.classList.remove("voice-arming"); lockInput(false); return; }
         collapse();
     }
-    document.addEventListener("visibilitychange", () => { if (document.hidden && (state === "recording" || state === "arming")) abortSilently(); });
+    // Mobile permission sheets can briefly switch the page to hidden. Do not
+    // cancel the microphone request immediately; only abort if the page stays
+    // hidden for a short grace period.
+    let hiddenAbortTimer = 0;
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && (state === "recording" || state === "arming")) {
+            clearTimeout(hiddenAbortTimer);
+            hiddenAbortTimer = setTimeout(() => {
+                if (document.hidden && (state === "recording" || state === "arming")) abortSilently();
+            }, 1800);
+        } else {
+            clearTimeout(hiddenAbortTimer);
+            hiddenAbortTimer = 0;
+        }
+    });
 
     /* ---------- taps: nothing leaks to the layers below ---------- */
     function bindTap(btn, fn) {
@@ -4668,5 +4727,43 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 })();
 </script>
 
+
+<style id="neux-v44-rounded-menus">
+/* v44: restore clean, genuinely rounded edges on every menu surface. */
+.top-menu > .menu-box,
+.top-menu > .menu-box:hover,
+.top-menu > .menu-box:active {
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    background-clip: padding-box !important;
+}
+.top-menu > .menu-box.left { width: 50px; height: 50px; }
+.top-menu > .menu-box.right { border-radius: 999px !important; }
+.top-menu .menu-button,
+.top-menu .menu-button:hover,
+.top-menu .menu-button:active,
+.top-menu .menu-button.active {
+    border-radius: 50% !important;
+}
+.attachment-panel,
+.attachment-panel.is-open {
+    border-radius: 30px !important;
+    background-clip: padding-box !important;
+}
+.attachment-panel .attachment-option,
+.attachment-panel .attachment-option:hover,
+.attachment-panel .attachment-option:active {
+    border-radius: 22px !important;
+}
+@media (max-width: 480px) {
+    .top-menu > .menu-box.left { width: 44px; height: 44px; }
+    .top-menu > .menu-box.right { height: 44px; }
+    .attachment-panel,
+    .attachment-panel.is-open { border-radius: 27px !important; }
+    .attachment-panel .attachment-option { border-radius: 19px !important; }
+}
+</style>
+
 </body>
 </html>
+
