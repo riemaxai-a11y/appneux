@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1670,27 +1656,6 @@ html.keyboard-open .menu-box.chat-bar.has-text {
     }
 }
 
-
-/* NEUX v37 — dark glass voice recorder */
-.menu-box.chat-bar.voice-mode { height: 88px !important; min-height: 88px !important; padding: 7px 9px !important; border-radius: 29px !important; transition: height .38s cubic-bezier(.2,.8,.2,1), min-height .38s cubic-bezier(.2,.8,.2,1), border-radius .38s ease !important; }
-.menu-box.chat-bar.voice-mode .voice-panel { inset: 7px 8px !important; }
-.voice-live { gap: 9px !important; width:100%; height:100%; }
-.voice-live-center { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
-.voice-live-meta { display:flex; align-items:center; justify-content:center; gap:7px; height:15px; }
-.voice-status { color:rgba(20,19,24,.72) !important; font-size:10px !important; }
-.voice-time { color:#17171b !important; font-size:11px !important; }
-.voice-wave-shell { width:min(100%, 236px); height:43px; display:flex; align-items:center; justify-content:center; padding:0 5px; border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(225,225,232,.32)); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 2px rgba(255,255,255,.95), inset 0 -5px 12px rgba(15,15,22,.055), 0 5px 13px rgba(20,18,30,.07); backdrop-filter:blur(18px) saturate(1.35); -webkit-backdrop-filter:blur(18px) saturate(1.35); overflow:hidden; }
-.voice-wave { width:100%; height:34px !important; flex:1 1 auto !important; gap:2px !important; justify-content:center; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%); }
-.voice-wave-bar { width:3px !important; max-width:4px !important; min-width:2px !important; height:27px !important; flex:1 1 3px !important; border-radius:999px !important; background:linear-gradient(180deg,#111116 0%,#383840 48%,#08080b 100%) !important; opacity:.7; box-shadow:0 0 4px rgba(0,0,0,.12), inset 0 1px 1px rgba(255,255,255,.35); transition:transform .085s cubic-bezier(.2,.7,.2,1),opacity .12s ease !important; }
-.voice-live-delete,.voice-live-stop { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:50%; cursor:pointer; border:1px solid rgba(255,255,255,.9); color:#17171b; background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(225,225,232,.54)); box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 5px 12px rgba(20,18,30,.1); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); transition:transform .24s ease,opacity .24s ease,box-shadow .24s ease; -webkit-tap-highlight-color:transparent; }
-.voice-live-delete svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round; }
-.voice-live-stop svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
-.voice-live-stop:disabled { opacity:.5; cursor:default; }
-.voice-live-delete:active,.voice-live-stop:active { transform:scale(.9); }
-.voice-live-delete.is-deleting { animation:v37TrashShake .42s ease-in both; pointer-events:none; }
-@keyframes v37TrashShake { 0%{transform:rotate(0) scale(1);opacity:1} 18%{transform:rotate(-13deg) scale(1.08)} 36%{transform:rotate(12deg) scale(1.04)} 54%{transform:rotate(-9deg) scale(.98)} 72%{transform:rotate(7deg) scale(.85)} 100%{transform:rotate(0) scale(.25);opacity:0} }
-@media(max-width:600px) { .menu-box.chat-bar.voice-mode {height:84px !important;min-height:84px !important;padding:6px 7px !important;} .voice-panel {inset:6px 7px !important;} .voice-live {gap:7px !important;} .voice-live-delete,.voice-live-stop {width:33px;height:33px;flex-basis:33px;} .voice-wave-shell {height:41px;width:min(100%,220px);} .voice-wave {gap:1.6px !important;} .voice-wave-bar {min-width:1.5px !important;} }
-@media(prefers-reduced-motion:reduce) { .menu-box.chat-bar.voice-mode,.voice-wave-bar,.voice-live-delete,.voice-live-stop {transition:none !important;animation:none !important;} }
 </style>
 </head>
 
@@ -2513,206 +2478,6 @@ body:has(#chatBar:focus-within) .welcome-caption {
     }
 }
 
-
-
-/* ===== NEUX v34: premium live voice-recording composer ===== */
-.menu-box.chat-bar.voice-mode {
-    height: 58px !important;
-    min-height: 58px !important;
-    padding: 5px 6px !important;
-    border-radius: 999px !important;
-    transition: height .34s cubic-bezier(.22,1,.36,1), width .32s cubic-bezier(.22,1,.36,1), border-radius .3s ease !important;
-}
-.menu-box.chat-bar.voice-mode .chat-plus,
-.menu-box.chat-bar.voice-mode .chat-input { display: none !important; }
-.menu-box.chat-bar.voice-mode .chat-action { flex-shrink: 0; }
-.menu-box.chat-bar.voice-recording .chat-action::before {
-    opacity: 1 !important;
-    transform: scale(1) !important;
-    background: linear-gradient(145deg, #ff718d, #ed4268 58%, #d92f59) !important;
-    border-color: rgba(255,255,255,.72) !important;
-}
-.menu-box.chat-bar.voice-recording .chat-action::after {
-    opacity: 1 !important;
-    border-color: rgba(255,91,125,.55) !important;
-    animation: recPulse 1.5s ease-out infinite !important;
-}
-.menu-box.chat-bar.voice-recording .chat-action .ic { opacity: 0 !important; transform: scale(.3) !important; }
-.voice-stop-glyph {
-    position: absolute;
-    z-index: 4;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(80,12,32,.2);
-    pointer-events: none;
-}
-.menu-box.chat-bar.voice-review .voice-panel { inset: 4px 8px !important; }
-.voice-panel {
-    position: absolute;
-    z-index: 3;
-    inset: 4px 52px 4px 10px;
-    min-width: 0;
-    display: none;
-    align-items: center;
-    overflow: hidden;
-}
-.voice-live {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    animation: voiceContentIn .34s cubic-bezier(.2,.8,.2,1) both;
-}
-.voice-live-dot {
-    width: 7px;
-    height: 7px;
-    flex: 0 0 7px;
-    border-radius: 50%;
-    background: #f04d70;
-    box-shadow: 0 0 0 4px rgba(240,77,112,.11), 0 0 12px rgba(240,77,112,.38);
-    animation: voiceDotBeat 1.15s ease-in-out infinite;
-}
-.voice-status {
-    flex: 0 0 auto;
-    color: rgba(35,25,48,.68);
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
-}
-.voice-time {
-    flex: 0 0 auto;
-    color: #31263d;
-    font: 700 12px/1 Arial,sans-serif;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .04em;
-}
-.voice-wave {
-    height: 34px;
-    flex: 1 1 auto;
-    min-width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    overflow: hidden;
-}
-.voice-wave-bar {
-    display: block;
-    width: 2.5px;
-    height: 25px;
-    flex: 0 1 3px;
-    min-width: 1.5px;
-    max-width: 4px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, #9c83f5, #6d59d8 55%, #b29eff);
-    opacity: .45;
-    transform: scaleY(.12);
-    transform-origin: center;
-    transition: transform .075s linear, opacity .12s ease;
-    will-change: transform;
-}
-.voice-review {
-    width: 100%;
-    min-width: 0;
-    display: none;
-    align-items: center;
-    gap: 9px;
-    animation: voiceContentIn .34s cubic-bezier(.2,.8,.2,1) both;
-}
-.voice-play,
-.voice-delete,
-.voice-send {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    outline: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease, background .22s ease;
-}
-.voice-play:active,
-.voice-delete:active,
-.voice-send:active { transform: scale(.9); }
-.voice-play {
-    border-radius: 50%;
-    color: #fff;
-    background: linear-gradient(145deg,#9d87f5,#7059d9);
-    box-shadow: 0 3px 9px rgba(103,80,190,.2), inset 0 1px 1px rgba(255,255,255,.55);
-}
-.voice-play svg { width: 17px; height: 17px; fill: currentColor; }
-.voice-play.is-playing .voice-play-path { d: path("M7 5h4v14H7zm6 0h4v14h-4z"); }
-.voice-review-center {
-    min-width: 0;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-.voice-review-title {
-    color: #282034;
-    font: 700 11px/1.2 Arial,sans-serif;
-    white-space: nowrap;
-}
-.voice-review-meta {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: rgba(45,35,60,.48);
-    font: 500 10px/1.2 Arial,sans-serif;
-    white-space: nowrap;
-}
-.voice-review-time { font-variant-numeric: tabular-nums; color: #7865c8; font-weight: 700; }
-.voice-review-actions { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
-.voice-delete { border-radius: 50%; background: rgba(238,83,112,.09); color: #dc5270; }
-.voice-delete svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.voice-send {
-    border-radius: 50%;
-    color: #fff;
-    background: linear-gradient(145deg,#8f7af0,#6652d2);
-    box-shadow: 0 3px 9px rgba(103,80,190,.22), inset 0 1px 1px rgba(255,255,255,.55);
-}
-.voice-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.voice-error {
-    display: none;
-    width: 100%;
-    padding: 0 8px;
-    color: #b23d5c;
-    font: 600 11px/1.45 Arial,sans-serif;
-    text-align: center;
-    animation: voiceContentIn .25s ease both;
-}
-@keyframes voiceContentIn {
-    from { opacity: 0; transform: translateY(5px) scale(.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes voiceDotBeat {
-    0%,100% { transform: scale(.9); box-shadow: 0 0 0 3px rgba(240,77,112,.1), 0 0 8px rgba(240,77,112,.25); }
-    50% { transform: scale(1.12); box-shadow: 0 0 0 5px rgba(240,77,112,.08), 0 0 14px rgba(240,77,112,.42); }
-}
-@media (max-width: 600px) {
-    .menu-box.chat-bar.voice-mode { height: 56px !important; min-height: 56px !important; padding: 5px !important; }
-    .voice-panel { inset: 4px 49px 4px 8px; }
-    .voice-live { gap: 6px; }
-    .voice-status { font-size: 10px; }
-    .voice-time { font-size: 11px; }
-    .voice-wave { gap: 1.5px; }
-    .voice-wave-bar { width: 2px; }
-    .voice-review { gap: 7px; }
-    .voice-play,.voice-delete,.voice-send { width: 32px; height: 32px; flex-basis: 32px; }
-    .voice-review-actions { gap: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .voice-live-dot,.voice-wave-bar,.voice-panel,.voice-review,.voice-error { animation: none !important; transition: none !important; }
-}
-
 </style><defs><path id="st" d="M0,-1Q.1,-.1 1,0Q.1,.1 0,1Q-.1,.1 -1,0Q-.1,-.1 0,-1Z"/>
 <radialGradient id="gs"><stop offset="0" stop-color="#8f77da" stop-opacity=".55"/><stop offset="1" stop-color="#8f77da" stop-opacity="0"/></radialGradient>
 <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f78d3" stop-opacity=".55"/><stop offset="1" stop-color="#8f78d3" stop-opacity="0"/></linearGradient><clipPath id="e0"><path d="M429.0,696.0 L421.0,696.3 L408.0,695.3 L401.0,694.2 L385.0,689.7 L380.0,687.6 L369.0,681.0 L361.0,675.3 L353.0,668.3 L341.9,654.0 L333.0,638.8 L328.0,626.6 L324.0,611.0 L322.7,603.0 L321.6,593.0 L321.5,576.0 L324.0,557.0 L327.7,543.0 L330.9,534.0 L334.8,525.0 L340.3,515.0 L346.6,505.0 L351.5,499.0 L367.0,483.7 L374.3,478.0 L387.1,470.0 L411.0,460.9 L417.0,459.7 L436.0,457.7 L451.0,459.2 L473.0,466.7 L486.0,474.9 L497.4,484.0 L510.4,499.0 L514.7,505.0 L520.5,516.0 L525.4,527.0 L528.6,537.0 L532.4,558.0 L532.6,568.0 L533.4,575.0 L533.5,587.0 L532.1,599.0 L526.5,621.0 L520.0,632.2 L515.9,642.0 L498.0,665.5 L486.0,676.0 L481.0,678.8 L477.0,682.0 L468.0,686.8 L451.0,692.0 L444.0,695.2 L429.0,696.0Z "/></clipPath>
@@ -3367,491 +3132,13 @@ document.querySelectorAll(".menu-box").forEach(box => {
     window.addEventListener("resize", resizeComposer);
     resizeComposer();
 
-    /* ===== Real voice recording: permission, live waveform, review, discard/send ===== */
-    let voiceState = "idle";
-    let voiceStream = null;
-    let voiceRecorder = null;
-    let voiceChunks = [];
-    let voiceBlob = null;
-    let voiceUrl = null;
-    let voiceAudio = null;
-    let voiceAudioContext = null;
-    let voiceAnalyser = null;
-    let voiceFrame = 0;
-    let voiceStartedAt = 0;
-    let voiceClock = null;
-    let voiceDuration = 0;
-    let voiceRecognition = null;
-    let voiceTranscript = "";
-    let voiceDiscarding = false;
-
-    const voicePanel = document.createElement("div");
-    voicePanel.className = "voice-panel";
-    voicePanel.setAttribute("aria-live", "polite");
-    voicePanel.innerHTML = `
-        <div class="voice-live">
-            <button class="voice-live-delete" type="button" aria-label="لغو و حذف ضبط" title="حذف ضبط">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.8h6V7m2.5 0-.9 12.2H7.4L6.5 7m3.2 3.1v6.1m4.6-6.1v6.1"/></svg>
-            </button>
-            <div class="voice-live-center">
-                <div class="voice-live-meta"><span class="voice-live-dot"></span><span class="voice-status">در حال ضبط</span><span class="voice-time">00:00</span></div>
-                <div class="voice-wave-shell"><div class="voice-wave" aria-label="نمایش زنده شدت صدا"></div></div>
-            </div>
-            <button class="voice-live-stop" type="button" aria-label="پایان ضبط و تبدیل گفتار به متن" title="توقف و تبدیل به متن">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.1"/><path d="M9.2 8.5v7m5.6-7v7"/></svg>
-            </button>
-        </div>
-        <div class="voice-review">
-            <button class="voice-play" type="button" aria-label="پخش صدای ضبط شده">
-                <svg viewBox="0 0 24 24"><path class="voice-play-path" d="M8 5.5v13l10-6.5z"/></svg>
-            </button>
-            <div class="voice-review-center">
-                <div class="voice-review-title">صدات آماده‌ست</div>
-                <div class="voice-review-meta"><span class="voice-review-time">00:00</span><span class="voice-review-hint">برای شنیدن لمس کن</span></div>
-            </div>
-            <div class="voice-review-actions">
-                <button class="voice-delete" type="button" aria-label="حذف ضبط" title="حذف">
-                    <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg>
-                </button>
-                <button class="voice-send" type="button" aria-label="ارسال صدا" title="ارسال">
-                    <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-6-8-2Zm8 2 8-10"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="voice-error" role="status"></div>
-    `;
-    bar.insertBefore(voicePanel, action);
-
-    const liveView = voicePanel.querySelector(".voice-live");
-    const reviewView = voicePanel.querySelector(".voice-review");
-    const liveWave = voicePanel.querySelector(".voice-wave");
-    const liveTime = voicePanel.querySelector(".voice-time");
-    const liveDeleteButton = voicePanel.querySelector(".voice-live-delete");
-    const liveStopButton = voicePanel.querySelector(".voice-live-stop");
-    const reviewTime = voicePanel.querySelector(".voice-review-time");
-    const playButton = voicePanel.querySelector(".voice-play");
-    const deleteButton = voicePanel.querySelector(".voice-delete");
-    const voiceSendButton = voicePanel.querySelector(".voice-send");
-    const voiceError = voicePanel.querySelector(".voice-error");
-
-    for (let i = 0; i < 40; i++) {
-        const barPart = document.createElement("i");
-        barPart.className = "voice-wave-bar";
-        liveWave.appendChild(barPart);
-    }
-
-    function formatVoiceTime(seconds) {
-        const value = Math.max(0, Math.floor(seconds || 0));
-        return String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
-    }
-
-    // Keep permission and device errors completely outside the composer.
-    // This avoids stretching/reflowing the chat bar on small phone screens.
-    let voiceNoticeTimer = 0;
-    const voiceNotice = document.createElement("div");
-    voiceNotice.className = "neux-voice-notice";
-    voiceNotice.setAttribute("role", "status");
-    voiceNotice.setAttribute("aria-live", "polite");
-    Object.assign(voiceNotice.style, {
-        position: "fixed",
-        left: "16px",
-        right: "16px",
-        bottom: "calc(92px + env(safe-area-inset-bottom, 0px))",
-        zIndex: "10050",
-        width: "auto",
-        maxWidth: "420px",
-        margin: "0 auto",
-        padding: "12px 16px",
-        borderRadius: "16px",
-        background: "rgba( thirty, 24, 43, .94)".replace("thirty", "30"),
-        color: "#fff",
-        font: "600 12px/1.65 Arial,sans-serif",
-        textAlign: "center",
-        boxShadow: "0 10px 32px rgba(20,12,35,.22)",
-        backdropFilter: "blur(18px)",
-        WebkitBackdropFilter: "blur(18px)",
-        opacity: "0",
-        transform: "translateY(8px)",
-        pointerEvents: "none",
-        transition: "opacity .22s ease, transform .22s ease",
-        display: "none"
-    });
-    document.body.appendChild(voiceNotice);
-
-    function showVoiceNotice(message, duration = 4200) {
-        clearTimeout(voiceNoticeTimer);
-        voiceNotice.textContent = message;
-        voiceNotice.style.display = "block";
-        requestAnimationFrame(() => {
-            voiceNotice.style.opacity = "1";
-            voiceNotice.style.transform = "translateY(0)";
-        });
-        voiceNoticeTimer = setTimeout(() => {
-            voiceNotice.style.opacity = "0";
-            voiceNotice.style.transform = "translateY(8px)";
-            setTimeout(() => {
-                if (voiceNotice.style.opacity === "0") voiceNotice.style.display = "none";
-            }, 240);
-        }, duration);
-    }
-
-    function showVoiceError(message) {
-        voicePanel.style.display = "none";
-        liveView.style.display = "none";
-        reviewView.style.display = "none";
-        voiceError.style.display = "none";
-        showVoiceNotice(message);
-    }
-
-    function stopVoiceTracks() {
-        if (voiceFrame) cancelAnimationFrame(voiceFrame);
-        voiceFrame = 0;
-        if (voiceClock) clearInterval(voiceClock);
-        voiceClock = null;
-        if (voiceStream) {
-            voiceStream.getTracks().forEach(track => track.stop());
-            voiceStream = null;
-        }
-        if (voiceAudioContext) {
-            voiceAudioContext.close().catch(() => {});
-            voiceAudioContext = null;
-        }
-        voiceAnalyser = null;
-    }
-
-    function resetVoiceUI() {
-        voiceDiscarding = true;
-        if (voiceRecognition) { try { voiceRecognition.abort(); } catch (_) {} voiceRecognition = null; }
-        voiceTranscript = "";
-        stopVoiceTracks();
-        if (voiceAudio) {
-            voiceAudio.pause();
-            voiceAudio = null;
-        }
-        if (voiceUrl) {
-            URL.revokeObjectURL(voiceUrl);
-            voiceUrl = null;
-        }
-        voiceRecorder = null;
-        voiceChunks = [];
-        voiceBlob = null;
-        voiceDuration = 0;
-        voiceState = "idle";
-        voiceDiscarding = false;
-        bar.classList.remove("voice-mode", "voice-recording", "voice-review");
-        action.classList.remove("recording");
-        action.style.display = "";
-        action.querySelector(".voice-stop-glyph")?.remove();
-        voicePanel.style.display = "none";
-        liveView.style.display = "";
-        reviewView.style.display = "none";
-        voiceError.style.display = "none";
-        clearTimeout(voiceNoticeTimer);
-        voiceNotice.style.opacity = "0";
-        voiceNotice.style.display = "none";
-        playButton.classList.remove("is-playing");
-        playButton.setAttribute("aria-label", "پخش صدای ضبط شده");
-        input.style.display = "";
-        plus.style.display = "";
-        sync();
-        resizeComposer();
-    }
-
-    function updateLiveWave() {
-        if (voiceState !== "recording") return;
-        const bars = liveWave.children;
-        const samples = voiceAnalyser ? new Uint8Array(voiceAnalyser.fftSize) : null;
-        if (voiceAnalyser && samples) voiceAnalyser.getByteTimeDomainData(samples);
-        const now = performance.now() / 1000;
-        const step = samples ? Math.max(1, Math.floor(samples.length / bars.length)) : 1;
-        for (let i = 0; i < bars.length; i++) {
-            let level;
-            if (samples) {
-                let energy = 0; const from = i * step;
-                for (let j = from; j < Math.min(samples.length, from + step); j++) { const d = (samples[j] - 128) / 128; energy += d * d; }
-                level = Math.sqrt(energy / step);
-            } else {
-                level = .08 + Math.abs(Math.sin(now * 3.1 + i * .47)) * .20 + Math.abs(Math.sin(now * 1.7 - i * .23)) * .12;
-            }
-            const center = 1 - Math.abs((i - (bars.length - 1) / 2) / ((bars.length - 1) / 2));
-            const scale = Math.max(.12, Math.min(1, .12 + level * (samples ? 5.2 : 2.2) * (.32 + center * .68)));
-            bars[i].style.transform = `scaleY(${scale.toFixed(2)})`;
-            bars[i].style.opacity = String(.2 + center * .8);
-        }
-        voiceFrame = requestAnimationFrame(updateLiveWave);
-    }
-
-    function setVoiceRecordingLayout() {
-        bar.classList.add("voice-mode", "voice-recording");
-        bar.classList.remove("voice-review");
-        input.style.display = "none";
-        plus.style.display = "none";
-        action.style.display = "grid";
-        action.classList.add("recording");
-        voicePanel.style.display = "flex";
-        liveView.style.display = "flex";
-        reviewView.style.display = "none";
-        voiceError.style.display = "none";
-        if (!action.querySelector(".voice-stop-glyph")) {
-            const stopGlyph = document.createElement("span");
-            stopGlyph.className = "voice-stop-glyph";
-            stopGlyph.setAttribute("aria-hidden", "true");
-            action.appendChild(stopGlyph);
-        }
-    }
-
-    async function startVoiceRecording() {
-        if (voiceState !== "idle" || bar.classList.contains("has-text")) return;
-        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-            showVoiceError("برای دسترسی به میکروفون، نیوکس را با آدرس امن HTTPS یا از طریق localhost باز کن.");
-            return;
-        }
-        if (!window.MediaRecorder) {
-            showVoiceError("این مرورگر امکان ضبط صدا را فعال نمی‌کند؛ لطفاً Chrome یا Edge به‌روز را امتحان کن.");
-            return;
-        }
-
-        voiceState = "requesting";
-        voicePanel.style.display = "none";
-        liveView.style.display = "none";
-        reviewView.style.display = "none";
-        voiceError.style.display = "none";
-        showVoiceNotice("در انتظار اجازهٔ دسترسی به میکروفون…", 6500);
-
-        try {
-            voiceStream = await navigator.mediaDevices.getUserMedia({ audio: {
-                echoCancellation: true,
-                noiseSuppression: true,
-                autoGainControl: true
-            }});
-            if (!voiceStream || !voiceStream.getAudioTracks().some(track => track.readyState === "live")) {
-                throw new Error("NO_LIVE_MICROPHONE_TRACK");
-            }
-
-            const mimeCandidates = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
-            const mimeType = mimeCandidates.find(type => MediaRecorder.isTypeSupported(type));
-            voiceRecorder = mimeType ? new MediaRecorder(voiceStream, { mimeType }) : new MediaRecorder(voiceStream);
-            voiceChunks = [];
-            voiceRecorder.addEventListener("dataavailable", event => {
-                if (event.data && event.data.size) voiceChunks.push(event.data);
-            });
-            voiceRecorder.addEventListener("stop", () => {
-                voiceBlob = new Blob(voiceChunks, { type: voiceRecorder.mimeType || "audio/webm" });
-                voiceDuration = Math.max(1, Math.round((Date.now() - voiceStartedAt) / 1000));
-                finishVoiceReview();
-            }, { once: true });
-
-            // Audio visualization is optional: a browser audio-context issue
-            // must never cancel an otherwise valid microphone recording.
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) {
-                try {
-                    voiceAudioContext = new AudioContextClass();
-                    voiceAnalyser = voiceAudioContext.createAnalyser();
-                    voiceAnalyser.fftSize = 256;
-                    voiceAnalyser.smoothingTimeConstant = .78;
-                    const sourceNode = voiceAudioContext.createMediaStreamSource(voiceStream);
-                    sourceNode.connect(voiceAnalyser);
-                    if (voiceAudioContext.state === "suspended") {
-                        await voiceAudioContext.resume().catch(() => {});
-                    }
-                } catch (audioError) {
-                    voiceAnalyser = null;
-                    if (voiceAudioContext) {
-                        voiceAudioContext.close().catch(() => {});
-                        voiceAudioContext = null;
-                    }
-                }
-            }
-
-            // Start the actual recorder as soon as microphone permission is granted.
-            voiceState = "recording";
-            clearTimeout(voiceNoticeTimer);
-            voiceNotice.style.opacity = "0";
-            voiceNotice.style.transform = "translateY(8px)";
-            setTimeout(() => { if (voiceNotice.style.opacity === "0") voiceNotice.style.display = "none"; }, 240);
-            voiceStartedAt = Date.now();
-            setVoiceRecordingLayout();
-            voiceRecorder.start();
-            voiceTranscript = "";
-            voiceDiscarding = false;
-            const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (SpeechRecognitionClass) {
-                try {
-                    voiceRecognition = new SpeechRecognitionClass();
-                    voiceRecognition.lang = "fa-IR";
-                    voiceRecognition.continuous = true;
-                    voiceRecognition.interimResults = true;
-                    voiceRecognition.maxAlternatives = 1;
-                    voiceRecognition.onresult = event => {
-                        const parts = [];
-                        for (let i = 0; i < event.results.length; i++) {
-                            const result = event.results[i];
-                            if (result && result[0] && result[0].transcript) parts.push(result[0].transcript.trim());
-                        }
-                        voiceTranscript = parts.join(" ").replace(/\s+/g, " ").trim();
-                    };
-                    voiceRecognition.onerror = () => {};
-                    voiceRecognition.start();
-                } catch (recognitionError) { voiceRecognition = null; }
-            }
-            liveTime.textContent = "00:00";
-            voiceClock = setInterval(() => {
-                liveTime.textContent = formatVoiceTime((Date.now() - voiceStartedAt) / 1000);
-            }, 250);
-            updateLiveWave();
-        } catch (error) {
-            stopVoiceTracks();
-            voiceState = "idle";
-            bar.classList.remove("voice-mode", "voice-recording");
-            action.classList.remove("recording");
-            action.querySelector(".voice-stop-glyph")?.remove();
-            input.style.display = "";
-            plus.style.display = "";
-            action.style.display = "";
-            const errorName = error && error.name;
-            const denied = errorName === "NotAllowedError" || errorName === "PermissionDeniedError";
-            const noDevice = errorName === "NotFoundError" || errorName === "DevicesNotFoundError";
-            const busy = errorName === "NotReadableError" || errorName === "TrackStartError";
-            showVoiceError(denied
-                ? "مجوز میکروفون در مرورگر مسدود شده؛ مجوز سایت را روی Allow قرار بده و دوباره امتحان کن."
-                : noDevice
-                    ? "هیچ میکروفون فعالی پیدا نشد؛ اتصال یا ورودی صدای دستگاه را بررسی کن."
-                    : busy
-                        ? "میکروفون در دسترس نیست یا برنامه‌ی دیگری از آن استفاده می‌کند."
-                        : "شروع ضبط ناموفق بود. صفحه را با HTTPS یا localhost باز کن و ورودی میکروفون را بررسی کن.");
-        }
-    }
-
-    function stopVoiceRecording() {
-        if (voiceState !== "recording" || !voiceRecorder || voiceRecorder.state === "inactive") return;
-        voiceState = "stopping";
-        liveStopButton.classList.add("is-stopping");
-        liveStopButton.disabled = true;
-        if (voiceClock) clearInterval(voiceClock);
-        voiceClock = null;
-        if (voiceFrame) cancelAnimationFrame(voiceFrame);
-        voiceFrame = 0;
-        if (voiceRecognition) { try { voiceRecognition.stop(); } catch (_) {} }
-        voiceRecorder.stop();
-    }
-
-    function finishVoiceReview() {
-        if (voiceDiscarding) return;
-        const recognition = voiceRecognition;
-        const complete = () => {
-            if (voiceDiscarding) return;
-            stopVoiceTracks();
-            voiceState = "idle";
-            bar.classList.remove("voice-mode", "voice-recording", "voice-review");
-            action.classList.remove("recording");
-            action.querySelector(".voice-stop-glyph")?.remove();
-            voicePanel.style.display = "none";
-            liveView.style.display = "flex";
-            reviewView.style.display = "none";
-            action.style.display = "";
-            input.style.display = "";
-            plus.style.display = "";
-            liveStopButton.disabled = false;
-            liveStopButton.classList.remove("is-stopping");
-            const transcript = voiceTranscript.trim();
-            voiceRecognition = null;
-            if (transcript) {
-                const existing = (input.value || "").trim();
-                input.value = existing ? existing + " " + transcript : transcript;
-                input.dispatchEvent(new Event("input", { bubbles: true }));
-                sync();
-                resizeComposer();
-            } else {
-                sync();
-                resizeComposer();
-                showVoiceNotice(recognition ? "گفتاری تشخیص داده نشد؛ دوباره ضبط کن و واضح‌تر صحبت کن." : "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود. برای این قابلیت از Chrome یا Edge به‌روز استفاده کن.", 5200);
-            }
-            voiceTranscript = "";
-        };
-        if (recognition) {
-            let settled = false;
-            const finishOnce = () => { if (settled) return; settled = true; complete(); };
-            recognition.addEventListener?.("end", finishOnce, { once: true });
-            setTimeout(finishOnce, 1100);
-        } else { complete(); }
-    }
-
-    function toggleVoicePreview() {
-        if (!voiceAudio) return;
-        if (voiceAudio.paused) {
-            voiceAudio.play().then(() => {
-                playButton.classList.add("is-playing");
-                playButton.setAttribute("aria-label", "توقف پخش");
-            }).catch(() => {});
-        } else {
-            voiceAudio.pause();
-            playButton.classList.remove("is-playing");
-            playButton.setAttribute("aria-label", "پخش صدای ضبط شده");
-        }
-    }
-
-    liveStopButton.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); stopVoiceRecording(); });
-    liveDeleteButton.addEventListener("click", event => {
-        event.preventDefault(); event.stopPropagation();
-        if (voiceState !== "recording" && voiceState !== "requesting") { resetVoiceUI(); return; }
-        voiceDiscarding = true;
-        liveDeleteButton.classList.add("is-deleting");
-        if (voiceRecognition) { try { voiceRecognition.abort(); } catch (_) {} voiceRecognition = null; }
-        if (voiceClock) clearInterval(voiceClock);
-        voiceClock = null;
-        if (voiceRecorder && voiceRecorder.state !== "inactive") {
-            try { voiceRecorder.stop(); } catch (_) {}
-        }
-        setTimeout(() => { liveDeleteButton.classList.remove("is-deleting"); resetVoiceUI(); }, 430);
-    });
-    playButton.addEventListener("click", toggleVoicePreview);
-    deleteButton.addEventListener("click", resetVoiceUI);
-    voiceSendButton.addEventListener("click", () => {
-        if (!voiceBlob) return;
-        const detail = {
-            blob: voiceBlob,
-            mimeType: voiceBlob.type,
-            duration: voiceDuration,
-            filename: "neux-voice-message"
-        };
-        window.neuxLastVoiceMessage = detail;
-        bar.dispatchEvent(new CustomEvent("neux:voice-send", { bubbles: true, detail }));
-        resetVoiceUI();
-    });
-
-    // Start on press; suppress the synthetic click that follows pointerdown,
-    // so a fast permission grant cannot immediately stop the new recording.
-    let voicePointerStarted = false;
-    let voicePointerReset = 0;
-    action.addEventListener("pointerdown", event => {
-        if (bar.classList.contains("has-text")) return;
-        if (voiceState === "idle" && event.isPrimary !== false) {
-            voicePointerStarted = true;
-            clearTimeout(voicePointerReset);
-            startVoiceRecording();
-        }
-    });
-    action.addEventListener("pointercancel", () => {
-        clearTimeout(voicePointerReset);
-        voicePointerStarted = false;
-    });
     action.addEventListener("click", () => {
-        if (voicePointerStarted) {
-            // Ignore only the synthetic click belonging to this pointer press.
-            voicePointerReset = setTimeout(() => { voicePointerStarted = false; }, 350);
-            voicePointerStarted = false;
-            return;
-        }
         if (bar.classList.contains("has-text")) {
             send();
             return;
         }
-        if (voiceState === "recording") {
-            stopVoiceRecording();
-            return;
-        }
-        if (voiceState === "idle") startVoiceRecording();
+
+        if (window.NEUXVoice) window.NEUXVoice.start();
     });
 
     const attachmentPanel = document.getElementById("attachmentPanel");
@@ -4007,172 +3294,608 @@ sync();
 </script>
 
 
+<style id="voice-recorder-style">
+/* =====================================================================
+   NEUX voice recorder — tall liquid-glass panel, black glass waveform,
+   delete (trash) + stop (speech -> text) controls
+   ===================================================================== */
+.menu-box.chat-bar.voice-on {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .16s ease !important;
+}
+.voice-panel {
+    position: fixed;
+    z-index: 1300;
+    left: var(--vp-left, 20px);
+    width: var(--vp-width, 350px);
+    bottom: var(--vp-bottom, 16px);
+    height: var(--vp-h0, 44px);
+    box-sizing: border-box;
+    direction: ltr;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: rgba(255,255,255,.34);
+    -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.06);
+    backdrop-filter: blur(16px) saturate(1.7) brightness(1.06);
+    box-shadow:
+        0 0 0 .4px rgba(70,50,150,.14),
+        0 6px 36px rgba(0,0,0,.16),
+        inset 0 0 16px -1px rgba(255,255,255,.66),
+        inset -2.5px 2.5px 3px -1.5px rgba(255,255,255,.95),
+        inset 2.5px -2.5px 3px -1.5px rgba(255,255,255,.8),
+        inset 2px 2px 4px -2px rgba(70,50,150,.16),
+        inset -2px -2px 4px -2px rgba(70,50,150,.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        height .85s linear(0, 0.0251, 0.0893, 0.1782, 0.2805, 0.3873, 0.4923, 0.5911, 0.6806, 0.7595, 0.8269, 0.883, 0.9285, 0.9641, 0.9912, 1.0108, 1.0242, 1.0326, 1.037, 1.0384, 1.0376, 1.0352, 1.0318, 1.0279, 1.0238, 1.0197, 1.0159, 1.0125, 1.0094, 1.0068, 1.0046, 1.0028, 1.0015, 1.0004, 0.9996, 0.9991, 0.9988, 0.9986, 0.9985, 0.9986, 0.9986, 0.9988, 0.9989, 0.9991, 0.9992, 0.9994, 0.9995, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1, 1, 1, 1),
+        border-radius .7s ease,
+        opacity .22s ease .34s,
+        visibility 0s linear .7s;
+    -webkit-tap-highlight-color: transparent;
+}
+.voice-panel.is-on {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        height .85s linear(0, 0.0251, 0.0893, 0.1782, 0.2805, 0.3873, 0.4923, 0.5911, 0.6806, 0.7595, 0.8269, 0.883, 0.9285, 0.9641, 0.9912, 1.0108, 1.0242, 1.0326, 1.037, 1.0384, 1.0376, 1.0352, 1.0318, 1.0279, 1.0238, 1.0197, 1.0159, 1.0125, 1.0094, 1.0068, 1.0046, 1.0028, 1.0015, 1.0004, 0.9996, 0.9991, 0.9988, 0.9986, 0.9985, 0.9986, 0.9986, 0.9988, 0.9989, 0.9991, 0.9992, 0.9994, 0.9995, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1, 1, 1, 1),
+        border-radius .7s ease,
+        opacity 0s,
+        visibility 0s;
+}
+.voice-panel.is-open {
+    height: var(--vp-h, 148px);
+    border-radius: 38px;
+}
 
-<!-- NEUX v38: expanded edge-to-edge Liquid Glass voice recorder -->
-<style>
-/* Only the active voice-recording state expands; the normal composer stays compact. */
-.menu-box.chat-bar.voice-mode,
-.menu-box.chat-bar.voice-mode:has(.chat-input:focus),
-.menu-box.chat-bar.voice-mode.has-text {
-    position: fixed !important;
-    width: calc(100vw - 48px) !important;
-    max-width: none !important;
-    left: 50% !important;
-    right: auto !important;
-    margin: 0 !important;
-    transform: translateX(-50%) !important;
-    box-sizing: border-box !important;
-    height: 92px !important;
-    min-height: 92px !important;
-    padding: 9px 13px !important;
-    border-radius: 30px !important;
-    transition: width .42s cubic-bezier(.22,1,.36,1),
-                height .38s cubic-bezier(.22,1,.36,1),
-                min-height .38s cubic-bezier(.22,1,.36,1),
-                border-radius .38s ease,
-                box-shadow .38s ease !important;
+.voice-content { position: absolute; inset: 0; opacity: 0; transition: opacity .2s ease; }
+.voice-panel.is-open .voice-content { opacity: 1; transition: opacity .35s ease .14s; }
+
+/* ---- waveform: black liquid-glass bars with rounded caps ---- */
+.voice-wave {
+    position: absolute;
+    left: 0; right: 0; top: 14px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
 }
-.menu-box.chat-bar.voice-mode .voice-panel {
-    inset: 9px 13px !important;
-}
-.menu-box.chat-bar.voice-mode .voice-live {
-    width: 100% !important;
-    gap: clamp(12px, 2.2vw, 26px) !important;
-}
-.menu-box.chat-bar.voice-mode .voice-live-center {
-    flex: 1 1 0 !important;
-    width: auto !important;
-    min-width: 0 !important;
-}
-.menu-box.chat-bar.voice-mode .voice-wave-shell {
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-    height: 48px !important;
-    padding: 0 clamp(10px, 2vw, 22px) !important;
-    border-radius: 19px !important;
+.vbar {
+    flex: 0 0 4px;
+    width: 4px;
+    height: 5px;
+    border-radius: 999px;
     background:
-        linear-gradient(155deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.46) 28%, rgba(218,218,229,.30) 100%) !important;
-    border: 1px solid rgba(255,255,255,.94) !important;
+        linear-gradient(90deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.10) 32%, rgba(255,255,255,0) 54%),
+        linear-gradient(180deg, rgba(58,58,72,.96) 0%, rgba(18,18,26,.97) 46%, rgba(2,2,5,.99) 100%);
     box-shadow:
-        inset 0 1.5px 1px rgba(255,255,255,.98),
-        inset 0 -1px 1px rgba(115,105,145,.08),
-        inset 0 -9px 18px rgba(25,22,38,.045),
-        0 7px 19px rgba(35,29,55,.075),
-        0 1px 3px rgba(255,255,255,.9) !important;
-    backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) !important;
+        inset 0 1px 1px rgba(255,255,255,.55),
+        inset 0 -1px 1px rgba(255,255,255,.10),
+        0 0 0 .5px rgba(255,255,255,.30),
+        0 3px 9px rgba(12,12,30,.24);
+    will-change: height, transform;
 }
-.menu-box.chat-bar.voice-mode .voice-wave {
-    width: 100% !important;
-    height: 38px !important;
-    gap: clamp(2px, .24vw, 4px) !important;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 4%, #000 13%, #000 87%, rgba(0,0,0,.18) 96%, transparent 100%) !important;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 4%, #000 13%, #000 87%, rgba(0,0,0,.18) 96%, transparent 100%) !important;
-}
-.menu-box.chat-bar.voice-mode .voice-wave-bar {
-    max-width: 5px !important;
-    min-width: 2px !important;
-    height: 31px !important;
-    background: linear-gradient(180deg, #55545d 0%, #17171d 42%, #08080c 100%) !important;
-    box-shadow: 0 0 5px rgba(10,10,16,.12), inset 0 1px 1px rgba(255,255,255,.48) !important;
-}
-.menu-box.chat-bar.voice-mode .voice-live-delete,
-.menu-box.chat-bar.voice-mode .voice-live-stop {
-    width: 42px !important;
-    height: 42px !important;
-    flex-basis: 42px !important;
-    border-radius: 16px !important;
-    background: linear-gradient(150deg, rgba(255,255,255,.92), rgba(226,225,235,.52)) !important;
-    border: 1px solid rgba(255,255,255,.98) !important;
+
+/* ---- side buttons ---- */
+.voice-btn {
+    position: absolute;
+    top: 31px;
+    width: 46px; height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #15151d;
+    cursor: pointer;
+    background-color: rgba(255,255,255,.55);
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,1),
-        inset 0 -4px 8px rgba(30,26,45,.045),
-        0 5px 13px rgba(25,22,38,.09) !important;
-    backdrop-filter: blur(20px) saturate(1.45) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(1.45) !important;
+        0 0 0 .4px rgba(70,50,150,.14),
+        0 4px 16px rgba(40,30,90,.14),
+        inset 0 0 10px -1px rgba(255,255,255,.7),
+        inset -2px 2px 3px -1.5px rgba(255,255,255,.95),
+        inset 2px -2px 3px -1.5px rgba(255,255,255,.8),
+        inset 2px 2px 4px -2px rgba(70,50,150,.16),
+        inset -2px -2px 4px -2px rgba(70,50,150,.12);
+    outline: none;
+    transform: scale(.3);
+    opacity: 0;
+    transition: transform .8s linear(0, 0.0336, 0.1205, 0.2411, 0.3791, 0.521, 0.6568, 0.7793, 0.8842, 0.9692, 1.0342, 1.0801, 1.1089, 1.1233, 1.1261, 1.12, 1.1079, 1.092, 1.0743, 1.0564, 1.0396, 1.0246, 1.0119, 1.0018, 0.9941, 0.9889, 0.9857, 0.9842, 0.9842, 0.9851, 0.9868, 0.9889, 0.9911, 0.9934, 0.9955, 0.9973, 0.9988, 1, 1.0009, 1.0015, 1.0019, 1.002, 1.002, 1.0018, 1.0016, 1.0013, 1.0011, 1.0008, 1.0005, 1.0003, 1.0001, 1, 0.9999, 0.9998, 0.9998, 0.9997, 1) .08s, opacity .3s ease .08s, color .3s ease, background-color .3s ease;
+    -webkit-tap-highlight-color: transparent;
 }
-.menu-box.chat-bar.voice-mode .voice-live-delete svg { width: 19px !important; height: 19px !important; }
-.menu-box.chat-bar.voice-mode .voice-live-stop svg { width: 23px !important; height: 23px !important; }
-.menu-box.chat-bar.voice-mode .voice-live-meta { height: 16px !important; }
-.menu-box.chat-bar.voice-mode .voice-status { font-size: 11px !important; }
-.menu-box.chat-bar.voice-mode .voice-time { font-size: 12px !important; }
-@media (max-width: 600px) {
-    .menu-box.chat-bar.voice-mode,
-    .menu-box.chat-bar.voice-mode:has(.chat-input:focus),
-    .menu-box.chat-bar.voice-mode.has-text {
-        width: calc(100vw - 24px) !important;
-        max-width: none !important;
-        height: 86px !important;
-        min-height: 86px !important;
-        padding: 7px 9px !important;
-        border-radius: 26px !important;
-    }
-    .menu-box.chat-bar.voice-mode .voice-panel { inset: 7px 9px !important; }
-    .menu-box.chat-bar.voice-mode .voice-live { gap: 9px !important; }
-    .menu-box.chat-bar.voice-mode .voice-live-delete,
-    .menu-box.chat-bar.voice-mode .voice-live-stop {
-        width: 36px !important;
-        height: 36px !important;
-        flex-basis: 36px !important;
-        border-radius: 14px !important;
-    }
-    .menu-box.chat-bar.voice-mode .voice-wave-shell {
-        height: 44px !important;
-        padding: 0 8px !important;
-        border-radius: 16px !important;
-    }
-    .menu-box.chat-bar.voice-mode .voice-wave { gap: 1.7px !important; }
-    .menu-box.chat-bar.voice-mode .voice-wave-bar { min-width: 1.5px !important; max-width: 4px !important; }
+.voice-delete { left: 12px; }
+.voice-stop   { right: 12px; }
+.voice-panel.is-open .voice-btn { transform: scale(1); opacity: 1; }
+.voice-panel.is-open .voice-stop { transition-delay: .14s, .14s, 0s, 0s; }
+.voice-btn svg { width: 25px; height: 25px; display: block; overflow: visible; }
+.voice-btn:active { transform: scale(.9) !important; transition-duration: .12s !important; transition-delay: 0s !important; }
+
+/* ---- meta row: red dot + timer + live text ---- */
+.voice-meta {
+    position: absolute;
+    left: 20px; right: 20px; bottom: 15px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: rgba(20,20,30,.78);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
+.voice-dot {
+    flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%;
+    background: #ff3b5c;
+    box-shadow: 0 0 0 0 rgba(255,59,92,.55);
+    animation: voiceDot 1.4s ease-out infinite;
+}
+@keyframes voiceDot {
+    0%   { box-shadow: 0 0 0 0 rgba(255,59,92,.55); transform: scale(1); }
+    60%  { box-shadow: 0 0 0 8px rgba(255,59,92,0);  transform: scale(1.12); }
+    100% { box-shadow: 0 0 0 0 rgba(255,59,92,0);  transform: scale(1); }
+}
+.voice-live {
+    min-width: 0;
+    max-width: 62%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: rgba(20,20,30,.52);
+    direction: auto;
+    unicode-bidi: plaintext;
+}
+.voice-live:empty { display: none; }
+.voice-label {
+    display: none;
+    color: rgba(20,20,30,.66);
+    direction: rtl;
+}
+.voice-panel.is-thinking .voice-dot,
+.voice-panel.is-thinking .voice-timer,
+.voice-panel.is-thinking .voice-live,
+.voice-panel.is-hint .voice-dot,
+.voice-panel.is-hint .voice-timer,
+.voice-panel.is-hint .voice-live,
+.voice-panel.is-deleting .voice-meta { display: none; }
+.voice-panel.is-thinking .voice-label,
+.voice-panel.is-hint .voice-label { display: block; animation: voiceLabelIn .4s ease both; }
+.voice-panel.is-thinking .voice-label::after {
+    content: "";
+    display: inline-block;
+    width: 1.4em;
+    text-align: left;
+    animation: voiceDots 1.2s steps(4,end) infinite;
+}
+@keyframes voiceDots { 0%{content:""} 25%{content:"."} 50%{content:".."} 75%{content:"..."} 100%{content:""} }
+@keyframes voiceLabelIn { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---- stop pressed ---- */
+.voice-stop.is-done { animation: voiceStopPulse .6s cubic-bezier(.3,1.5,.5,1); }
+@keyframes voiceStopPulse { 0% { transform: scale(1); } 35% { transform: scale(1.16); } 100% { transform: scale(1); } }
+.voice-panel.is-thinking .voice-delete { opacity: .0; transform: scale(.6); pointer-events: none; }
+
+/* ---- delete pressed: wiggle + lid pops open + bars get swallowed ---- */
+.voice-delete.is-trashing {
+    color: #ff2f55;
+    background-color: rgba(255,59,92,.16);
+    pointer-events: none;
+}
+.voice-delete.is-trashing svg { animation: binWiggle 1.05s cubic-bezier(.3,.7,.4,1) both; }
+.voice-delete .t-lid,
+.voice-delete .t-body { transform-box: view-box; }
+.voice-delete .t-lid  { transform-origin: 3.2px 6px; }
+.voice-delete .t-body { transform-origin: 12px 21px; }
+.voice-delete.is-trashing .t-lid  { animation: binLid 1.05s cubic-bezier(.3,1.4,.5,1) both; }
+.voice-delete.is-trashing .t-body { animation: binGulp 1.05s ease-in-out both; }
+@keyframes binWiggle {
+    0%   { transform: rotate(0) scale(1); }
+    10%  { transform: rotate(-16deg) scale(1.16); }
+    22%  { transform: rotate(13deg) scale(1.16); }
+    34%  { transform: rotate(-10deg) scale(1.14); }
+    46%  { transform: rotate(7deg) scale(1.12); }
+    58%  { transform: rotate(-4deg) scale(1.1); }
+    70%  { transform: rotate(2deg) scale(1.08); }
+    84%  { transform: rotate(0) scale(1.22); }
+    100% { transform: rotate(0) scale(1); }
+}
+@keyframes binLid {
+    0%   { transform: none; }
+    14%  { transform: translate(-1.2px,-3.6px) rotate(-30deg); }
+    74%  { transform: translate(-1.2px,-3.6px) rotate(-30deg); }
+    88%  { transform: translate(0,.8px) rotate(3deg); }
+    100% { transform: none; }
+}
+@keyframes binGulp {
+    0%,18%  { transform: scale(1,1); }
+    28% { transform: scale(1.1,.9); }
+    38% { transform: scale(.95,1.06); }
+    50% { transform: scale(1.1,.9); }
+    62% { transform: scale(.95,1.06); }
+    74% { transform: scale(1.1,.9); }
+    86% { transform: scale(.94,1.08); }
+    100% { transform: scale(1,1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .menu-box.chat-bar.voice-mode { transition: none !important; }
+    .voice-panel, .voice-btn { transition-duration: .01s !important; transition-delay: 0s !important; }
+    .voice-dot, .voice-delete.is-trashing svg { animation: none; }
 }
 </style>
 
+<!-- ===== Voice recorder ===== -->
+<div class="voice-panel" id="voicePanel" aria-hidden="true" role="group" aria-label="ضبط صدا">
+    <div class="voice-content">
+        <div class="voice-wave" id="voiceWave" aria-hidden="true"></div>
 
+        <button class="voice-btn voice-delete" id="voiceDelete" type="button" aria-label="حذف ضبط" title="حذف">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <g class="t-lid">
+                    <path d="M12 2.75C11.0215 2.75 10.1871 3.37503 9.87787 4.24993C9.73983 4.64047 9.31134 4.84517 8.9208 4.70713C8.53026 4.56909 8.32557 4.1406 8.46361 3.75007C8.97804 2.29459 10.3661 1.25 12 1.25C13.634 1.25 15.022 2.29459 15.5365 3.75007C15.6745 4.1406 15.4698 4.56909 15.0793 4.70713C14.6887 4.84517 14.2602 4.64047 14.1222 4.24993C13.813 3.37503 12.9785 2.75 12 2.75Z"/>
+                    <path d="M2.75 6C2.75 5.58579 3.08579 5.25 3.5 5.25H20.5001C20.9143 5.25 21.2501 5.58579 21.2501 6C21.2501 6.41421 20.9143 6.75 20.5001 6.75H3.5C3.08579 6.75 2.75 6.41421 2.75 6Z"/>
+                </g>
+                <g class="t-body">
+                    <path d="M5.91508 8.45011C5.88753 8.03681 5.53015 7.72411 5.11686 7.75166C4.70356 7.77921 4.39085 8.13659 4.41841 8.54989L4.88186 15.5016C4.96735 16.7844 5.03641 17.8205 5.19838 18.6336C5.36678 19.4789 5.6532 20.185 6.2448 20.7384C6.83639 21.2919 7.55994 21.5307 8.41459 21.6425C9.23663 21.75 10.2751 21.75 11.5607 21.75H12.4395C13.7251 21.75 14.7635 21.75 15.5856 21.6425C16.4402 21.5307 17.1638 21.2919 17.7554 20.7384C18.347 20.185 18.6334 19.4789 18.8018 18.6336C18.9637 17.8205 19.0328 16.7844 19.1183 15.5016L19.5818 8.54989C19.6093 8.13659 19.2966 7.77921 18.8833 7.75166C18.47 7.72411 18.1126 8.03681 18.0851 8.45011L17.6251 15.3492C17.5353 16.6971 17.4712 17.6349 17.3307 18.3405C17.1943 19.025 17.004 19.3873 16.7306 19.6431C16.4572 19.8988 16.083 20.0647 15.391 20.1552C14.6776 20.2485 13.7376 20.25 12.3868 20.25H11.6134C10.2626 20.25 9.32255 20.2485 8.60915 20.1552C7.91715 20.0647 7.54299 19.8988 7.26957 19.6431C6.99616 19.3873 6.80583 19.025 6.66948 18.3405C6.52891 17.6349 6.46488 16.6971 6.37503 15.3492L5.91508 8.45011Z"/>
+                    <path d="M9.42546 10.2537C9.83762 10.2125 10.2051 10.5132 10.2464 10.9254L10.7464 15.9254C10.7876 16.3375 10.4869 16.7051 10.0747 16.7463C9.66256 16.7875 9.29502 16.4868 9.25381 16.0746L8.75381 11.0746C8.71259 10.6625 9.0133 10.2949 9.42546 10.2537Z"/>
+                    <path d="M15.2464 11.0746C15.2876 10.6625 14.9869 10.2949 14.5747 10.2537C14.1626 10.2125 13.795 10.5132 13.7538 10.9254L13.2538 15.9254C13.2126 16.3375 13.5133 16.7051 13.9255 16.7463C14.3376 16.7875 14.7051 16.4868 14.7464 16.0746L15.2464 11.0746Z"/>
+                </g>
+            </svg>
+        </button>
 
-<!-- NEUX v39: refined voice-control spacing and waveform edge fade; animation logic intentionally untouched -->
-<style>
-/* Pull both glass controls inward, keeping the waveform comfortably between them. */
-.menu-box.chat-bar.voice-mode .voice-live {
-    padding-inline: clamp(18px, 3.8vw, 52px) !important;
-    gap: clamp(8px, 1.35vw, 16px) !important;
-    box-sizing: border-box !important;
-}
-/* The waveform softly disappears well before it reaches either glass control. */
-.menu-box.chat-bar.voice-mode .voice-wave {
-    -webkit-mask-image: linear-gradient(90deg,
-        transparent 0%,
-        rgba(0,0,0,.10) 9%,
-        rgba(0,0,0,.48) 19%,
-        #000 31%,
-        #000 69%,
-        rgba(0,0,0,.48) 81%,
-        rgba(0,0,0,.10) 91%,
-        transparent 100%) !important;
-    mask-image: linear-gradient(90deg,
-        transparent 0%,
-        rgba(0,0,0,.10) 9%,
-        rgba(0,0,0,.48) 19%,
-        #000 31%,
-        #000 69%,
-        rgba(0,0,0,.48) 81%,
-        rgba(0,0,0,.10) 91%,
-        transparent 100%) !important;
-}
-@media (max-width: 600px) {
-    .menu-box.chat-bar.voice-mode .voice-live {
-        padding-inline: 12px !important;
-        gap: 7px !important;
+        <button class="voice-btn voice-stop" id="voiceStop" type="button" aria-label="توقف و تبدیل به متن" title="توقف">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.89752 2.6361C8.24877 2.41657 8.35556 1.95386 8.13602 1.6026C7.91649 1.25135 7.45378 1.14457 7.10253 1.3641L3.1025 3.8641C2.75125 4.08363 2.64447 4.54634 2.864 4.8976C3.08353 5.24885 3.54624 5.35563 3.8975 5.1361L7.89752 2.6361ZM16.8975 1.3641C16.5462 1.14457 16.0835 1.25135 15.864 1.6026C15.6445 1.95385 15.7512 2.41657 16.1025 2.6361L20.1025 5.1361C20.4538 5.35563 20.9165 5.24885 21.136 4.8976C21.3555 4.54635 21.2488 4.08363 20.8975 3.8641L16.8975 1.3641ZM3.75 13.0001C3.75 8.44375 7.44365 4.7501 12 4.7501C16.5563 4.7501 20.25 8.44375 20.25 13.0001C20.25 17.5564 16.5563 21.2501 12 21.2501C7.44365 21.2501 3.75 17.5564 3.75 13.0001ZM12 3.2501C6.61522 3.2501 2.25 7.61532 2.25 13.0001C2.25 18.3849 6.61522 22.7501 12 22.7501C17.3848 22.7501 21.75 18.3849 21.75 13.0001C21.75 7.61532 17.3848 3.2501 12 3.2501ZM9.52176 8.2501H9.47824C9.26396 8.25009 9.06712 8.25008 8.90179 8.26136C8.72415 8.27348 8.52881 8.30109 8.3303 8.38331C7.9015 8.56093 7.56083 8.90161 7.38321 9.3304C7.30099 9.52891 7.27338 9.72425 7.26125 9.90189C7.24997 10.0672 7.24999 10.2641 7.25 10.4783V15.5219C7.24999 15.7361 7.24997 15.933 7.26125 16.0983C7.27338 16.276 7.30099 16.4713 7.38321 16.6698C7.56083 17.0986 7.90151 17.4393 8.3303 17.6169C8.52881 17.6991 8.72415 17.7267 8.90179 17.7388C9.06712 17.7501 9.26396 17.7501 9.47824 17.7501H9.52176C9.73604 17.7501 9.93288 17.7501 10.0982 17.7388C10.2759 17.7267 10.4712 17.6991 10.6697 17.6169C11.0985 17.4393 11.4392 17.0986 11.6168 16.6698C11.699 16.4713 11.7266 16.276 11.7387 16.0983C11.75 15.933 11.75 15.7361 11.75 15.5219V10.4783C11.75 10.2641 11.75 10.0672 11.7387 9.90189C11.7266 9.72425 11.699 9.52891 11.6168 9.3304C11.4392 8.90161 11.0985 8.56093 10.6697 8.38331C10.4712 8.30109 10.2759 8.27348 10.0982 8.26136C9.93288 8.25008 9.73604 8.25009 9.52176 8.2501ZM8.7703 9.90141C8.79558 9.84258 8.84248 9.79568 8.90131 9.7704C8.90867 9.76854 8.93707 9.76243 9.0039 9.75788C9.1119 9.75051 9.25677 9.7501 9.5 9.7501C9.74323 9.7501 9.8881 9.75051 9.9961 9.75788C10.0629 9.76244 10.0913 9.76854 10.0987 9.7704C10.1575 9.79568 10.2044 9.84258 10.2297 9.90141C10.2316 9.90876 10.2377 9.93716 10.2422 10.004C10.2496 10.112 10.25 10.2569 10.25 10.5001V15.5001C10.25 15.7433 10.2496 15.8882 10.2422 15.9962C10.2377 16.063 10.2316 16.0914 10.2297 16.0988C10.2044 16.1576 10.1575 16.2045 10.0987 16.2298C10.0913 16.2317 10.0629 16.2378 9.9961 16.2423C9.8881 16.2497 9.74323 16.2501 9.5 16.2501C9.25677 16.2501 9.1119 16.2497 9.0039 16.2423C8.93707 16.2378 8.90866 16.2317 8.90131 16.2298C8.84248 16.2045 8.79558 16.1576 8.7703 16.0988C8.76844 16.0914 8.76234 16.063 8.75778 15.9962C8.75041 15.8882 8.75 15.7433 8.75 15.5001V10.5001C8.75 10.2569 8.75041 10.112 8.75778 10.004C8.76234 9.93717 8.76844 9.90876 8.7703 9.90141Z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.5587 8.239H14.5152C14.3009 8.23899 14.1041 8.23898 13.9387 8.25026C13.7611 8.26238 13.5658 8.28999 13.3673 8.37222C12.9385 8.54983 12.5978 8.89051 12.4202 9.31931C12.3379 9.51781 12.3103 9.71315 12.2982 9.8908C12.2869 10.0561 12.2869 10.253 12.287 10.4672V15.5108C12.2869 15.725 12.2869 15.9219 12.2982 16.0872C12.3103 16.2649 12.3379 16.4602 12.4202 16.6587C12.5978 17.0875 12.9385 17.4282 13.3673 17.6058C13.5658 17.688 13.7611 17.7156 13.9387 17.7277C14.1041 17.739 14.3009 17.739 14.5152 17.739H14.5587C14.773 17.739 14.9698 17.739 15.1352 17.7277C15.3128 17.7156 15.5082 17.688 15.7067 17.6058C16.1355 17.4282 16.4761 17.0875 16.6537 16.6587C16.736 16.4602 16.7636 16.2649 16.7757 16.0872C16.787 15.9219 16.787 15.725 16.787 15.5108V10.4672C16.787 10.253 16.787 10.0561 16.7757 9.8908C16.7636 9.71315 16.736 9.51781 16.6537 9.31931C16.4761 8.89051 16.1355 8.54983 15.7067 8.37222C15.5082 8.28999 15.3128 8.26238 15.1352 8.25026C14.9698 8.23898 14.773 8.23899 14.5587 8.239ZM13.9383 9.75931C13.8794 9.78458 13.8325 9.83148 13.8073 9.89031C13.8054 9.89767 13.7993 9.92607 13.7947 9.9929C13.7874 10.1009 13.787 10.2458 13.787 10.489V15.489C13.787 15.7322 13.7874 15.8771 13.7947 15.9851C13.7993 16.0519 13.8054 16.0803 13.8073 16.0877C13.8325 16.1465 13.8794 16.1934 13.9383 16.2187C13.9456 16.2206 13.974 16.2267 14.0409 16.2312C14.1489 16.2386 14.2937 16.239 14.537 16.239C14.7802 16.239 14.9251 16.2386 15.0331 16.2312C15.0999 16.2267 15.1283 16.2206 15.1357 16.2187C15.1945 16.1934 15.2414 16.1465 15.2667 16.0877C15.2685 16.0803 15.2746 16.0519 15.2792 15.9851C15.2866 15.8771 15.287 15.7322 15.287 15.489V10.489C15.287 10.2458 15.2866 10.1009 15.2792 9.9929C15.2746 9.92607 15.2685 9.89766 15.2667 9.89031C15.2414 9.83148 15.1945 9.78458 15.1356 9.75931C15.1283 9.75744 15.0999 9.75134 15.0331 9.74678C14.9251 9.73941 14.7802 9.739 14.537 9.739C14.2937 9.739 14.1489 9.73941 14.0409 9.74678C13.974 9.75134 13.9456 9.75744 13.9383 9.75931Z"/>
+            </svg>
+        </button>
+
+        <div class="voice-meta" id="voiceMeta">
+            <span class="voice-dot"></span>
+            <span class="voice-timer" id="voiceTimer">۰:۰۰</span>
+            <span class="voice-live" id="voiceLive"></span>
+            <span class="voice-label" id="voiceLabel"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ===== NEUX voice recorder: waveform, delete animation, speech -> text ===== */
+(function () {
+    const bar    = document.getElementById("chatBar");
+    const input  = document.getElementById("chatInput");
+    const panel  = document.getElementById("voicePanel");
+    const wave   = document.getElementById("voiceWave");
+    const btnDel = document.getElementById("voiceDelete");
+    const btnStop= document.getElementById("voiceStop");
+    const timerEl= document.getElementById("voiceTimer");
+    const liveEl = document.getElementById("voiceLive");
+    const labelEl= document.getElementById("voiceLabel");
+    if (!bar || !input || !panel) return;
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const MIN_H = 5, MAX_H = 72;
+
+    let state = "idle";            // idle | recording | transcribing | deleting
+    let bars = [], hs = [], vs = [], hist = [], half = 0, ops = [];
+    let rafId = 0, lastT = 0, histT = 0, level = 0, mode = "voice";
+    let stream = null, actx = null, analyser = null, buf = null, usingMic = false;
+    let rec = null, finalText = "", interimText = "", lastErr = "", stopRequested = false, resolved = false;
+    let startedAt = 0, timerId = 0, stopAt = 0, thinkTimer = 0;
+    let session = 0;
+
+    const fa = n => Number(n).toLocaleString("fa-IR");
+    const fmt = s => fa(Math.floor(s / 60)) + ":" + fa(String(Math.floor(s % 60)).padStart(2, "0")).replace(/^(?=.$)/, "۰");
+
+    /* ---------- placement: the panel grows out of the chat bar ---------- */
+    function placePanel() {
+        const r = bar.getBoundingClientRect();
+        const vh = document.documentElement.clientHeight;
+        panel.style.setProperty("--vp-left", r.left + "px");
+        panel.style.setProperty("--vp-width", r.width + "px");
+        panel.style.setProperty("--vp-bottom", Math.max(0, vh - r.bottom) + "px");
+        panel.style.setProperty("--vp-h0", r.height + "px");
     }
-    .menu-box.chat-bar.voice-mode .voice-wave {
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.12) 11%, rgba(0,0,0,.55) 23%, #000 34%, #000 66%, rgba(0,0,0,.55) 77%, rgba(0,0,0,.12) 89%, transparent 100%) !important;
-        mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.12) 11%, rgba(0,0,0,.55) 23%, #000 34%, #000 66%, rgba(0,0,0,.55) 77%, rgba(0,0,0,.12) 89%, transparent 100%) !important;
-    }
-}
-</style>
+    window.addEventListener("resize", () => { if (state !== "idle") placePanel(); });
 
+    /* ---------- waveform bars ---------- */
+    function buildBars() {
+        wave.innerHTML = "";
+        const w = panel.clientWidth || 350;
+        let n = Math.max(25, Math.floor(w / 8));
+        if (n % 2 === 0) n--;
+        half = (n - 1) / 2;
+        bars = []; hs = []; vs = []; ops = [];
+        hist = new Array(half + 1).fill(0);
+        for (let i = 0; i < n; i++) {
+            const b = document.createElement("span");
+            b.className = "vbar";
+            const u = Math.abs(i - half) / half;               // 0 centre .. 1 edge
+            // fully visible in the middle, melts away as it gets close to the side buttons
+            const t = Math.min(1, Math.max(0, (0.93 - u) / 0.5));
+            const op = t * t * (3 - 2 * t);
+            b.style.opacity = op.toFixed(3);
+            wave.appendChild(b);
+            bars.push(b); hs.push(MIN_H); vs.push(0); ops.push(op);
+        }
+    }
+
+    function rawLevel(t) {
+        if (usingMic && analyser) {
+            analyser.getByteTimeDomainData(buf);
+            let sum = 0;
+            for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+            const rms = Math.sqrt(sum / buf.length);
+            return Math.pow(Math.min(1, Math.max(0, (rms - 0.012) * 7.5)), 0.78);
+        }
+        // simulated "speech" when no microphone data is available
+        const burst = Math.max(0, Math.sin(t * 1.9) * Math.sin(t * 0.7 + 1.2));
+        return Math.min(1, burst * 0.9 + 0.1 * (0.5 + 0.5 * Math.sin(t * 9)));
+    }
+
+    function frame(now) {
+        rafId = requestAnimationFrame(frame);
+        const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+        lastT = now;
+        const t = now / 1000;
+
+        if (mode === "voice") {
+            const raw = rawLevel(t);
+            level += (raw - level) * (raw > level ? 0.55 : 0.13);
+            histT += dt;
+            if (histT > 0.048) { histT = 0; hist.unshift(level); hist.pop(); }
+        }
+
+        const K = mode === "think" ? 150 : 230;
+        const C = 2 * Math.sqrt(K) * (mode === "think" ? 0.72 : 0.54);
+        for (let i = 0; i < bars.length; i++) {
+            const d = Math.abs(i - half);
+            const env = Math.exp(-Math.pow(d / (half * 0.62), 2));
+            let target;
+            if (mode === "voice") {
+                const idle = 0.5 + 0.5 * Math.sin(t * 2.3 + i * 0.52);
+                const wob  = 0.5 + 0.5 * Math.sin(t * 4.1 - i * 1.17);
+                const a = Math.min(1, hist[d] * (0.86 + 0.28 * wob) + 0.075 * idle);
+                target = MIN_H + (MAX_H - MIN_H) * a * (0.22 + 0.78 * env);
+            } else {
+                // "transcribing": a soft travelling swell of dots
+                const s = 0.5 + 0.5 * Math.sin(t * 5.2 - d * 0.62);
+                target = MIN_H + 15 * s * (0.35 + 0.65 * env);
+            }
+            const acc = K * (target - hs[i]) - C * vs[i];
+            vs[i] += acc * dt;
+            hs[i] += vs[i] * dt;
+            if (hs[i] < MIN_H) { hs[i] = MIN_H; vs[i] = 0; }
+            if (hs[i] > MAX_H + 6) hs[i] = MAX_H + 6;
+            bars[i].style.height = hs[i].toFixed(1) + "px";
+        }
+    }
+    function startLoop() { cancelAnimationFrame(rafId); lastT = performance.now(); rafId = requestAnimationFrame(frame); }
+    function stopLoop()  { cancelAnimationFrame(rafId); rafId = 0; }
+
+    /* ---------- microphone level ---------- */
+    async function startAudio(mySession) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { usingMic = false; return; }
+        try {
+            const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+            if (mySession !== session || state === "idle" || state === "deleting") { s.getTracks().forEach(t => t.stop()); return; }
+            stream = s;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            actx = new AC();
+            const src = actx.createMediaStreamSource(stream);
+            analyser = actx.createAnalyser();
+            analyser.fftSize = 1024;
+            analyser.smoothingTimeConstant = 0.55;
+            src.connect(analyser);
+            buf = new Uint8Array(analyser.fftSize);
+            usingMic = true;
+        } catch (err) {
+            usingMic = false;
+            if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) micDenied(mySession);
+        }
+    }
+    function stopAudio() {
+        usingMic = false;
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        stream = null; analyser = null;
+        if (actx) { try { actx.close(); } catch (e) {} }
+        actx = null;
+    }
+
+    /* ---------- speech recognition ---------- */
+    function pickLang() {
+        const v = input.value || "";
+        return /[A-Za-z]/.test(v) && !/[\u0600-\u06FF]/.test(v) ? "en-US" : "fa-IR";
+    }
+    function startRecognition() {
+        finalText = ""; interimText = ""; lastErr = ""; stopRequested = false; resolved = false;
+        if (!SR) return;
+        try {
+            rec = new SR();
+            rec.lang = pickLang();
+            rec.continuous = true;
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            rec.onresult = e => {
+                let interim = "";
+                for (let i = e.resultIndex; i < e.results.length; i++) {
+                    const r = e.results[i];
+                    if (r.isFinal) finalText += (finalText ? " " : "") + r[0].transcript.trim();
+                    else interim += r[0].transcript;
+                }
+                interimText = interim.trim();
+                const shown = (finalText + " " + interimText).trim();
+                liveEl.textContent = shown.length > 46 ? "…" + shown.slice(-46) : shown;
+            };
+            rec.onerror = e => {
+                lastErr = e.error || "";
+                if (e.error === "not-allowed" || e.error === "service-not-allowed") micDenied(session);
+            };
+            rec.onend = () => {
+                if (state === "recording" && !stopRequested && lastErr !== "not-allowed") {
+                    try { rec.start(); } catch (e) {}        // Chrome ends the session after silence
+                } else if (state === "transcribing") {
+                    resolveTranscript();
+                }
+            };
+            rec.start();
+        } catch (e) { rec = null; }
+    }
+
+    /* ---------- open / close ---------- */
+    function open() {
+        state = "recording";
+        session++;
+        const mySession = session;
+        if (document.activeElement === input) input.blur();
+        placePanel();
+        buildBars();
+        mode = "voice"; level = 0;
+        panel.classList.remove("is-thinking", "is-hint", "is-deleting");
+        btnDel.classList.remove("is-trashing");
+        btnStop.classList.remove("is-done");
+        liveEl.textContent = "";
+        timerEl.textContent = fmt(0);
+        panel.setAttribute("aria-hidden", "false");
+        panel.classList.add("is-on");
+        bar.classList.add("voice-on");
+        void panel.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("is-open")));
+        startedAt = performance.now();
+        clearInterval(timerId);
+        timerId = setInterval(() => { timerEl.textContent = fmt((performance.now() - startedAt) / 1000); }, 250);
+        startLoop();
+        startAudio(mySession);
+        startRecognition();
+    }
+
+    function collapse(done) {
+        clearInterval(timerId);
+        panel.classList.remove("is-open");
+        bar.classList.remove("voice-on");
+        setTimeout(() => {
+            panel.classList.remove("is-on", "is-thinking", "is-hint", "is-deleting");
+            panel.setAttribute("aria-hidden", "true");
+            stopLoop();
+            bars.forEach(b => b.getAnimations().forEach(a => a.cancel()));
+            wave.innerHTML = "";
+            state = "idle";
+            if (done) done();
+        }, 760);
+    }
+
+    function showHint(text, ms, then) {
+        labelEl.textContent = text;
+        panel.classList.remove("is-thinking");
+        panel.classList.add("is-hint");
+        mode = "think";
+        setTimeout(() => collapse(then), ms);
+    }
+
+    function micDenied(mySession) {
+        if (mySession !== session || state !== "recording") return;
+        state = "transcribing";
+        stopRequested = true; resolved = true;
+        stopAudio();
+        if (rec) { try { rec.abort(); } catch (e) {} }
+        showHint("دسترسی به میکروفون داده نشد", 1500);
+    }
+
+    /* ---------- stop: speech -> text ---------- */
+    function onStop() {
+        if (state !== "recording") return;
+        state = "transcribing";
+        stopRequested = true;
+        stopAt = performance.now();
+        stopAudio();
+        clearInterval(timerId);
+        mode = "think";
+        labelEl.textContent = "در حال تبدیل به متن";
+        panel.classList.add("is-thinking");
+        btnStop.classList.remove("is-done"); void btnStop.offsetWidth; btnStop.classList.add("is-done");
+        if (rec) {
+            try { rec.stop(); } catch (e) { resolveTranscript(); return; }
+            thinkTimer = setTimeout(resolveTranscript, 2200);   // safety net
+        } else {
+            thinkTimer = setTimeout(resolveTranscript, 1100);
+        }
+    }
+
+    function resolveTranscript() {
+        if (resolved) return;
+        resolved = true;
+        clearTimeout(thinkTimer);
+        const wait = Math.max(0, 950 - (performance.now() - stopAt));   // let the swell animation breathe
+        setTimeout(() => {
+            const text = (finalText + " " + interimText).replace(/\s+/g, " ").trim();
+            rec = null;
+            if (text) {
+                collapse();
+                setTimeout(() => typeInto(text), 240);
+            } else {
+                const msg = !SR ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
+                          : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
+                          : "صدایی تشخیص داده نشد";
+                showHint(msg, 1700);
+            }
+        }, wait);
+    }
+
+    function typeInto(text) {
+        let i = 0;
+        const chunk = Math.max(1, Math.ceil(text.length / 48));
+        (function tick() {
+            i = Math.min(text.length, i + chunk);
+            input.value = text.slice(0, i);
+            input.dispatchEvent(new Event("input", { bubbles: true }));   // morphs mic -> send, grows the bar
+            if (i < text.length) setTimeout(tick, 22);
+        })();
+    }
+
+    /* ---------- delete: wiggle, lid pops, bars are swallowed ---------- */
+    function onDelete() {
+        if (state !== "recording") return;
+        state = "deleting";
+        stopRequested = true; resolved = true;
+        stopAudio();
+        clearInterval(timerId);
+        if (rec) { try { rec.abort(); } catch (e) {} rec = null; }
+        stopLoop();
+        panel.classList.add("is-deleting");
+        btnDel.classList.add("is-trashing");
+
+        const tr = btnDel.getBoundingClientRect();
+        const tx = tr.left + tr.width / 2, ty = tr.top + tr.height / 2;
+        const items = bars.map((b, i) => {
+            const r = b.getBoundingClientRect();
+            return { b, i, dx: tx - (r.left + r.width / 2), dy: ty - (r.top + r.height / 2) };
+        });
+        const maxD = Math.max(...items.map(o => Math.abs(o.dx))) || 1;
+        items.forEach(o => {
+            const near = Math.abs(o.dx) / maxD;                  // 0 = next to the bin
+            const delay = 140 + near * 330;
+            const op0 = ops[o.i];
+            o.b.animate([
+                { transform: "translate(0,0) scale(1)", opacity: Math.max(op0, 0.0001), offset: 0 },
+                { transform: `translate(${o.dx * 0.28}px, ${o.dy * 0.28 - 20 - near * 14}px) scale(1,.8)`, opacity: 1, offset: 0.42 },
+                { transform: `translate(${o.dx}px, ${o.dy}px) scale(.12)`, opacity: 0, offset: 1 }
+            ], { duration: 560, delay, easing: "cubic-bezier(.55,.05,.8,.35)", fill: "forwards" });
+        });
+
+        setTimeout(() => collapse(), 1180);
+    }
+
+    btnStop.addEventListener("click", onStop);
+    btnDel.addEventListener("click", onDelete);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && state === "recording") onDelete(); });
+
+    window.NEUXVoice = { start() { if (state === "idle" && !bar.classList.contains("has-text")) open(); } };
+})();
+</script>
 </body>
 </html>
