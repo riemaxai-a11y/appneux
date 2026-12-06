@@ -3,6 +3,8 @@
 
 
 
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3637,7 +3639,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 }
 .voice-panel.is-thinking .voice-send { pointer-events: none; }
 
-/* ---- center meta: red dot + timer + live words ---- */
+/* ---- center meta: clean timer + live words ---- */
 .voice-meta {
     flex: 1 1 auto;
     min-width: 0;
@@ -3664,17 +3666,6 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
         inset 2px 2px 4px -2px rgba(70,50,150,.16),
         inset -2px -2px 4px -2px rgba(70,50,150,.12);
 }
-.voice-dot {
-    flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%;
-    background: #ff3b5c;
-    box-shadow: 0 0 0 0 rgba(255,59,92,.55);
-    animation: voiceDot 1.4s ease-out infinite;
-}
-@keyframes voiceDot {
-    0%   { box-shadow: 0 0 0 0 rgba(255,59,92,.55); transform: scale(1); }
-    60%  { box-shadow: 0 0 0 8px rgba(255,59,92,0);  transform: scale(1.12); }
-    100% { box-shadow: 0 0 0 0 rgba(255,59,92,0);  transform: scale(1); }
-}
 .voice-timer {
     position: relative;
     isolation: isolate;
@@ -3693,10 +3684,10 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     font-family: Arial, "Helvetica Neue", sans-serif !important;
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 750;
     line-height: 1;
-    letter-spacing: .25px;
+    letter-spacing: .55px;
     color: rgba(18,16,28,.94);
     direction: ltr;
     unicode-bidi: isolate;
@@ -3717,9 +3708,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 }
 .vt-d.roll { animation: vtRoll .3s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes vtRoll { from { transform: translateY(52%); opacity: 0; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
-.vt-c { display: inline-block; padding: 0 1px; opacity: .55; transform: translateY(-1px); }
-.vt-t { margin-inline-start: 1px; font-size: 12.5px; font-weight: 600; color: rgba(18,16,28,.45); }
-.vt-t .vt-d { min-width: .6em; }
+.vt-c { display: inline-block; padding: 0 2px; opacity: .58; transform: translateY(-1px); }
 .voice-live {
     min-width: 0;
     flex: 0 1 auto;
@@ -3745,10 +3734,8 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     animation: voiceShimmer 1.8s linear infinite;
 }
 @keyframes voiceShimmer { from { background-position: 130% 0; } to { background-position: -130% 0; } }
-.voice-panel.is-thinking .voice-dot,
 .voice-panel.is-thinking .voice-timer,
 .voice-panel.is-thinking .voice-live,
-.voice-panel.is-hint .voice-dot,
 .voice-panel.is-hint .voice-timer,
 .voice-panel.is-hint .voice-live { display: none; }
 .voice-panel.is-deleting .voice-meta { opacity: 0; transition: opacity .25s ease; }
@@ -3926,7 +3913,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 
 @media (prefers-reduced-motion: reduce) {
     .voice-panel, .voice-btn { transition-duration: .01s !important; transition-delay: 0s !important; }
-    .voice-dot, .voice-delete.is-trashing svg, .voice-spin, .voice-label, .rw, .voice-spinner { animation: none !important; }
+    .voice-delete.is-trashing svg, .voice-spin, .voice-label, .rw, .voice-spinner { animation: none !important; }
     .rw { opacity: 1; }
 }
 
@@ -4020,8 +4007,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             </button>
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
-                <span class="voice-dot"></span>
-                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-t"><span class="vt-d">.</span><span class="vt-d">0</span></span></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4079,7 +4065,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         }
     }
     const resultIn = document.getElementById("voiceResultIn");
-    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [minute tens, minute units, second tens, second units, point, tenth]
+    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [minute tens, minute units, second tens, second units]
     const liveEl  = document.getElementById("voiceLive");
     const labelEl = document.getElementById("voiceLabel");
     if (!bar || !input || !panel) return;
@@ -4110,15 +4096,13 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
     const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    let tShown = ["", "", "", "", "", ""];
+    let tShown = ["", "", "", ""];
     function renderTimer(ms, force) {
         ms = Math.max(0, ms);
-        const tenths = Math.floor(ms / 100);
-        const sec = Math.floor(tenths / 10);
-        const minutes = Math.floor(sec / 60);
-        const vals = [Math.floor(minutes / 10) % 10, minutes % 10, Math.floor((sec % 60) / 10), sec % 10, null, tenths % 10];
-        for (let i = 0; i < 6; i++) {
-            if (i === 4) { if (force) tDigits[4].textContent = "."; continue; }
+        const totalSeconds = Math.floor(ms / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const vals = [Math.floor(minutes / 10) % 10, minutes % 10, Math.floor((totalSeconds % 60) / 10), totalSeconds % 10];
+        for (let i = 0; i < 4; i++) {
             const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
@@ -4607,7 +4591,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         mode = "voice"; level = 0;
         labelEl.textContent = "";
         liveEl.textContent = "";
-        tShown = ["", "", "", "", "", ""];
+        tShown = ["", "", "", ""];
         renderTimer(0, true);
         startedAt = performance.now();
         clearInterval(timerId);
