@@ -3,10 +3,6 @@
 
 
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3645,13 +3641,14 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 .voice-meta {
     flex: 1 1 auto;
     min-width: 0;
+    max-width: 360px;
     height: 48px;
-    padding: 0 16px;
+    padding: 0 12px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     border-radius: 24px;
     font-size: 15px;
     font-weight: 600;
@@ -3682,27 +3679,21 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    min-width: 76px;
-    min-height: 34px;
-    padding: 6px 11px 5px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.92);
-    background: linear-gradient(145deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.58) 48%, rgba(235,229,255,.40) 100%);
-    box-shadow:
-        0 7px 18px -5px rgba(58,45,125,.22),
-        0 2px 5px rgba(48,37,105,.08),
-        0 0 0 .5px rgba(119,101,184,.12),
-        inset 0 1.2px 1px rgba(255,255,255,.98),
-        inset 0 -1px 2px rgba(93,76,150,.10),
-        inset 1px 0 2px rgba(255,255,255,.62);
-    -webkit-backdrop-filter: blur(18px) saturate(1.75);
-    backdrop-filter: blur(18px) saturate(1.75);
+    border-radius: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     font-family: Arial, "Helvetica Neue", sans-serif !important;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: .25px;
@@ -3716,12 +3707,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 .voice-timer::before {
     content: "";
     position: absolute;
-    inset: 1px 2px auto;
-    height: 48%;
-    border-radius: 12px 12px 50% 50%;
-    background: linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,0));
-    pointer-events: none;
-    z-index: 0;
+    display: none;
 }
 .voice-timer > * { position: relative; z-index: 1; }
 .vt-d {
@@ -4035,7 +4021,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
                 <span class="voice-dot"></span>
-                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-t"><span class="vt-d">.</span><span class="vt-d">0</span></span></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-t"><span class="vt-d">.</span><span class="vt-d">0</span></span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4066,7 +4052,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     const CONFIG = {
         AUTO_SEND: true,        // after the text lands in the box, send it (false = only fill the box)
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
-        MIC_WARM_MS: 120000,    // keep the granted mic "warm" this long after a recording (0 = release at once)
+        MIC_WARM_MS: 0,         // release every microphone track as soon as recording ends
         MAX_RECORD_SEC: 300,    // auto-stop
         STT_ENDPOINT: ""        // optional: your server (Whisper etc.). POST multipart "file" + "language", returns {"text": "..."}
     };
@@ -4093,7 +4079,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         }
     }
     const resultIn = document.getElementById("voiceResultIn");
-    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [m, s1, s2, point, tenth]
+    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [minute tens, minute units, second tens, second units, point, tenth]
     const liveEl  = document.getElementById("voiceLive");
     const labelEl = document.getElementById("voiceLabel");
     if (!bar || !input || !panel) return;
@@ -4124,19 +4110,20 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
     const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    let tShown = ["", "", "", "", ""];
+    let tShown = ["", "", "", "", "", ""];
     function renderTimer(ms, force) {
         ms = Math.max(0, ms);
-        const total = Math.floor(ms / 100) / 10;                 // exact tenths
-        const sec = Math.floor(total);
-        const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
-        for (let i = 0; i < 5; i++) {
-            if (i === 3) { if (force) tDigits[3].textContent = "."; continue; }
+        const tenths = Math.floor(ms / 100);
+        const sec = Math.floor(tenths / 10);
+        const minutes = Math.floor(sec / 60);
+        const vals = [Math.floor(minutes / 10) % 10, minutes % 10, Math.floor((sec % 60) / 10), sec % 10, null, tenths % 10];
+        for (let i = 0; i < 6; i++) {
+            if (i === 4) { if (force) tDigits[4].textContent = "."; continue; }
             const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
             tDigits[i].textContent = ch;
-            if (i < 3 && !force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
+            if (i < 4 && !force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
         }
     }
     const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -4171,12 +4158,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     }
 
     async function acquireMic() {
-        if (warm && warm.stream.getAudioTracks().some(t => t.readyState === "live")) {
-            clearTimeout(warm.timer);
-            const s = warm.stream; warm = null;
-            s.getAudioTracks().forEach(t => { t.enabled = true; });
-            return s;                                   // no prompt at all
-        }
+        // Request a fresh stream for every recording session; never reuse a parked stream.
+        if (warm) { clearTimeout(warm.timer); warm.stream.getTracks().forEach(t => t.stop()); warm = null; }
         const s = await navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
         });
@@ -4467,6 +4450,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 
     function collapse(done) {
         clearInterval(timerId);
+        dropMicNow();
         panel.classList.remove("is-open");
         shield.classList.remove("is-on");
         bar.classList.remove("voice-on");
@@ -4520,7 +4504,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         state = "transcribing";
         stopRequested = true; resolved = true;
         abortRecognition();
-        detachAudio(); stopRecorder(); parkMic();
+        detachAudio();
+        stopRecorder().finally(() => parkMic());
         showHint(denyMsg(code), 4200);
     }
 
@@ -4622,7 +4607,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         mode = "voice"; level = 0;
         labelEl.textContent = "";
         liveEl.textContent = "";
-        tShown = ["", "", "", "", ""];
+        tShown = ["", "", "", "", "", ""];
         renderTimer(0, true);
         startedAt = performance.now();
         clearInterval(timerId);
@@ -4664,6 +4649,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         commitSeg();
         rec = null;
         await stopRecorder();
+        parkMic();
         let text = normalizeFa(committed);
 
         if (CONFIG.STT_ENDPOINT && recChunks.length) {
