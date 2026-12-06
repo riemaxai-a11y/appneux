@@ -15,16 +15,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3638,13 +3628,20 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     animation: vspinRot 1.55s cubic-bezier(.55,.08,.45,.92) infinite .42s;
 }
 .voice-panel.is-thinking .voice-spinner circle { animation: vspinDash 1.55s ease-in-out infinite .42s; }
-@keyframes vspinRot { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes vspinRot {
+    0%   { transform: rotate(0deg) scale(.92); }
+    50%  { transform: rotate(180deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(.92); }
+}
+.voice-panel.is-thinking .voice-spinner {
+    filter: drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 2px 7px rgba(20,105,220,.28));
+}
 @keyframes vspinDash {
     0%   { stroke-dasharray: 6 100;  stroke-dashoffset: 0; }
     50%  { stroke-dasharray: 64 100; stroke-dashoffset: -16; }
     100% { stroke-dasharray: 6 100;  stroke-dashoffset: -98; }
 }
-.voice-panel.is-thinking .voice-send svg { animation: voicePlaneFly .62s cubic-bezier(.5,0,.3,1) both; }
+.voice-panel.is-thinking .voice-send > svg:not(.voice-spinner) { animation: voicePlaneFly .62s cubic-bezier(.5,0,.3,1) both; }
 @keyframes voicePlaneFly {
     0%   { transform: none; opacity: 1; filter: none; }
     22%  { transform: translate(-3px,3px) rotate(-6deg) scale(.9); opacity: 1; filter: none; }
@@ -3661,15 +3658,17 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 
 /* ---- center meta: red dot + timer + live words ---- */
 .voice-meta {
-    flex: 1 1 auto;
-    min-width: 0;
+    flex: 0 1 190px;
+    width: 190px;
+    max-width: 190px;
+    min-width: 126px;
     height: 48px;
-    padding: 0 16px;
+    padding: 0 11px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 7px;
     border-radius: 24px;
     font-size: 15px;
     font-weight: 600;
@@ -3713,6 +3712,8 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     min-width: .62em;
     text-align: center;
 }
+.vt-hundreds { display: none; }
+.voice-timer.has-hundreds .vt-hundreds { display: inline-block; }
 .vt-d.roll { animation: vtRoll .3s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes vtRoll { from { transform: translateY(52%); opacity: 0; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
 .vt-c { display: inline-block; padding: 0 1px; opacity: .55; transform: translateY(-1px); }
@@ -4018,8 +4019,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             </button>
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
-                <span class="voice-dot"></span>
-                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">۰</span><span class="vt-c">:</span><span class="vt-d">۰</span><span class="vt-d">۰</span><span class="vt-t"><span class="vt-d">٫</span><span class="vt-d">۰</span></span></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط به ثانیه"><span class="vt-d vt-hundreds">۰</span><span class="vt-d">۰</span><span class="vt-d">۰</span><span class="vt-t"><span class="vt-d vt-decimal">٫</span><span class="vt-d">۰</span></span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4052,7 +4052,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 120000,    // keep the granted mic "warm" this long after a recording (0 = release at once)
         MAX_RECORD_SEC: 300,    // auto-stop
-        STT_ENDPOINT: ""        // optional: your server (Whisper etc.). POST multipart "file" + "language", returns {"text": "..."}
+        STT_ENDPOINT: ""        // آماده اتصال در آینده: آدرس بک‌اند تبدیل گفتار به متن را اینجا قرار بده؛ کلید API فقط روی سرور بماند. POST multipart: file + language؛ پاسخ JSON: {text: "..."}
     };
 
     const bar     = document.getElementById("chatBar");
@@ -4112,11 +4112,13 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     let tShown = ["", "", "", "", ""];
     function renderTimer(ms, force) {
         ms = Math.max(0, ms);
-        const total = Math.floor(ms / 100) / 10;                 // exact tenths
-        const sec = Math.floor(total);
-        const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
+        const tenths = Math.floor(ms / 100);
+        const sec = Math.floor(tenths / 10);
+        const hundreds = Math.floor(sec / 100);
+        const vals = [hundreds % 10, Math.floor((sec % 100) / 10), sec % 10, null, tenths % 10];
+        if (timerEl) timerEl.classList.toggle("has-hundreds", sec >= 100);
         for (let i = 0; i < 5; i++) {
-            if (i === 3) { if (force) tDigits[3].textContent = "."; continue; }
+            if (i === 3) { if (force) tDigits[3].textContent = "٫"; continue; }
             const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
