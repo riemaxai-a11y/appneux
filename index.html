@@ -3,6 +3,7 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4919,5 +4920,104 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 }
 </style>
 
+
+
+<style id="neux-navbar-keyboard-visibility-fix">
+/* Keep the top navigation pinned to the visible iOS/Android viewport while
+   the chat composer is focused and the software keyboard is displayed. */
+@media (max-width: 900px) {
+  html.neux-chat-focused .top-menu,
+  body.neux-chat-focused .top-menu,
+  html.keyboard-open .top-menu {
+    display: flex !important;
+    position: fixed !important;
+    top: calc(var(--neux-vv-top, 0px) + env(safe-area-inset-top, 0px) + 8px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    z-index: 2147483000 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  html.neux-chat-focused .top-menu > .menu-box,
+  body.neux-chat-focused .top-menu > .menu-box,
+  html.keyboard-open .top-menu > .menu-box {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
+</style>
+
+<script id="neux-navbar-keyboard-visibility-fix-js">
+(function () {
+  const root = document.documentElement;
+  const body = document.body;
+  const input = document.getElementById('chatInput');
+  const nav = document.querySelector('.top-menu');
+  if (!input || !nav) return;
+
+  const mobile = () => window.matchMedia('(max-width: 900px)').matches ||
+    (navigator.maxTouchPoints > 0 && window.matchMedia('(max-width: 1100px)').matches);
+
+  function syncViewport() {
+    const vv = window.visualViewport;
+    const offset = vv ? Math.max(0, vv.offsetTop || 0) : 0;
+    root.style.setProperty('--neux-vv-top', Math.round(offset) + 'px');
+    if (mobile() && (document.activeElement === input || root.classList.contains('keyboard-open'))) {
+      root.classList.add('neux-chat-focused');
+      body.classList.add('neux-chat-focused');
+      nav.style.setProperty('display', 'flex', 'important');
+      nav.style.setProperty('position', 'fixed', 'important');
+      nav.style.setProperty('z-index', '2147483000', 'important');
+      nav.style.setProperty('visibility', 'visible', 'important');
+      nav.style.setProperty('opacity', '1', 'important');
+      nav.style.setProperty('pointer-events', 'auto', 'important');
+      nav.style.setProperty('transform', 'translate3d(0,0,0)', 'important');
+    }
+  }
+
+  function onFocus() {
+    if (!mobile()) return;
+    root.classList.add('neux-chat-focused');
+    body.classList.add('neux-chat-focused');
+    syncViewport();
+    requestAnimationFrame(syncViewport);
+    setTimeout(syncViewport, 100);
+    setTimeout(syncViewport, 300);
+  }
+
+  function onBlur() {
+    setTimeout(() => {
+      if (document.activeElement !== input) {
+        root.classList.remove('neux-chat-focused');
+        body.classList.remove('neux-chat-focused');
+        root.style.setProperty('--neux-vv-top', '0px');
+      }
+    }, 180);
+  }
+
+  input.addEventListener('focus', onFocus);
+  input.addEventListener('blur', onBlur);
+  input.addEventListener('click', onFocus);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewport);
+    window.visualViewport.addEventListener('scroll', syncViewport);
+  }
+  window.addEventListener('resize', syncViewport);
+  document.addEventListener('focusin', event => {
+    if (event.target === input) onFocus();
+  });
+  if (document.activeElement === input) onFocus();
+})();
+</script>
+
 </body>
 </html>
+
+                                                                    
