@@ -4228,31 +4228,45 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     function loadWhisper(onPct) {
         if (!whisperPromise) {
             const files = {};
-            whisperPromise = import(CONFIG.TRANSFORMERS_URL).then(tf => {
+            const base = CONFIG.TRANSFORMERS_URL;
+            const libs = [base, base + "/dist/transformers.min.js", base.replace("cdn.jsdelivr.net/npm", "unpkg.com") + "/dist/transformers.min.js"];
+            const hosts = ["https://huggingface.co/", "https://hf-mirror.com/"];   // second one is a mirror for places where the first is blocked
+            whisperPromise = (async () => {
+                let tf = null, lastE = null;
+                for (const u of libs) { try { tf = await import(u); break; } catch (e) { lastE = e; } }
+                if (!tf) throw lastE || new Error("library-load-failed");
                 tf.env.allowLocalModels = false;
-                return tf.pipeline("automatic-speech-recognition", CONFIG.WHISPER_MODEL, {
-                    dtype: "q8",
-                    device: "wasm",
-                    progress_callback: p => {
-                        if (!p || !onPct) return;
-                        if (p.status === "progress" && p.file) {
-                            files[p.file] = p.progress || 0;
-                            const v = Object.values(files);
-                            onPct(v.reduce((a, b) => a + b, 0) / v.length);
-                        }
-                    }
-                });
-            }).then(asr => { whisperReady = true; return asr; })
-              .catch(e => { whisperPromise = null; throw e; });
+                for (const h of hosts) {
+                    try {
+                        tf.env.remoteHost = h;
+                        Object.keys(files).forEach(k => delete files[k]);
+                        const asr = await tf.pipeline("automatic-speech-recognition", CONFIG.WHISPER_MODEL, {
+                            dtype: "q8",
+                            device: "wasm",
+                            progress_callback: p => {
+                                if (!p || !onPct) return;
+                                if (p.status === "progress" && p.file) {
+                                    files[p.file] = p.progress || 0;
+                                    const v = Object.values(files);
+                                    onPct(v.reduce((x, y) => x + y, 0) / v.length);
+                                }
+                            }
+                        });
+                        whisperReady = true;
+                        return asr;
+                    } catch (e) { lastE = e; }
+                }
+                throw lastE || new Error("model-load-failed");
+            })().catch(e => { whisperPromise = null; throw e; });
         }
         return whisperPromise;
     }
-    // Start downloading the model quietly while the person is still talking (only on devices where the browser engine failed before).
+    // Start downloading the model quietly while the person is talking (it is cached afterwards, so this happens once).
     function maybePreloadWhisper() {
         if (!CONFIG.LOCAL_WHISPER || CONFIG.STT_ENDPOINT || whisperPromise) return;
         let failed = false;
         try { failed = localStorage.getItem(LS_SR_FAIL) === "1"; } catch (e) {}
-        if (failed || !SR) loadWhisper().catch(() => {});
+        if (MOBILE || failed || !SR) loadWhisper().catch(() => {});
     }
     async function blobTo16kMono(blob) {
         const AC = window.AudioContext || window.webkitAudioContext;
