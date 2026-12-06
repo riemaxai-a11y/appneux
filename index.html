@@ -5,6 +5,27 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4084,9 +4105,10 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     const SR_ONLY = MOBILE && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     let speaking = false;
 
+    // Keep Persian digit mapping for transcript normalization; timer uses Latin digits.
     const FA = "۰۱۲۳۴۵۶۷۸۹";
-    const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
-    const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
+    const faDigits = s => String(s);
+    const fmt = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     let tShown = ["", "", "", "", ""];
     function renderTimer(ms, force) {
@@ -4095,8 +4117,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         const sec = Math.floor(total);
         const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
         for (let i = 0; i < 5; i++) {
-            if (i === 3) { if (force) tDigits[3].textContent = "٫"; continue; }
-            const ch = FA[vals[i]];
+            if (i === 3) { if (force) tDigits[3].textContent = "."; continue; }
+            const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
             tDigits[i].textContent = ch;
@@ -4187,7 +4209,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     /* ---------- optional recorder (only needed for server-side STT) ---------- */
     function startRecorder(s) {
         recChunks = []; mr = null; recMime = "";
-        if (!CONFIG.STT_ENDPOINT || typeof MediaRecorder === "undefined") return;
+        // Record the actual microphone stream even when remote transcription is disabled.
+        if (!CONFIG.STT_ENDPOINT || typeof MediaRecorder === "undefined" || !s) return;
         try {
             const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
             const mime = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
@@ -4488,90 +4511,49 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     }
 
     /* ---------- start: permission FIRST (inside the tap), then the panel opens ---------- */
-    function start() {
+    async function start() {
         if (state !== "idle" || bar.classList.contains("has-text")) return;
         if (performance.now() - closedAt < 650) return;
+        state = "arming";
         lockInput(true);
+        ensureCtx();
 
-        if (location.protocol === "file:" || location.protocol === "content:") {
-            openHint("صفحه باید از روی یک آدرس https باز شود، نه به‌صورت فایل\n(" + location.protocol + ")", 4200); return;
-        }
-        if (!window.isSecureContext) { openHint("برای استفاده از میکروفون، صفحه باید با https باز شود\n(insecure)", 4200); return; }
-        if (window.self !== window.top && !SR_ONLY && !micSupported()) { openHint("صفحه داخل یک قاب (iframe) است و میکروفون ندارد\n(iframe)", 4200); return; }
-
-        if (MOBILE) {
-            if (!SR) {
-                openHint(IS_INAPP ? "مرورگر داخل اپ تبدیل صدا به متن ندارد؛ لینک را در Safari یا Chrome باز کن"
-                                  : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
-                return;
-            }
-
-            // Ask for the microphone explicitly first. Release that temporary stream
-            // before starting SpeechRecognition (two simultaneous mic captures break
-            // recognition on several mobile browsers).
-            if (!micSupported()) {
-                openRecording(null);
-                return;
-            }
-            state = "arming";
-            bar.classList.add("voice-arming");
-            clearTimeout(armTimer);
-            armTimer = setTimeout(() => {
-                if (state === "arming") {
-                    state = "idle";
-                    bar.classList.remove("voice-arming");
-                    lockInput(false);
-                }
-            }, 20000);
-
-            navigator.mediaDevices.getUserMedia({
-                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-            }).then(permissionStream => {
-                permissionStream.getTracks().forEach(track => track.stop());
-                clearTimeout(armTimer);
-                if (state !== "arming") return;
-                try { localStorage.setItem(LS_KEY, "1"); } catch (e) {}
-                openRecording(null);
-            }).catch(err => {
-                clearTimeout(armTimer);
-                if (state !== "arming") return;
-                bar.classList.remove("voice-arming");
-                const n = err && err.name;
-                const msg = (n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError")
-                    ? "اجازه میکروفون داده نشد؛ مجوز Microphone را در تنظیمات سایت روی Allow بگذار"
-                    : n === "NotFoundError" ? "میکروفونی روی دستگاه پیدا نشد"
-                    : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است؛ آن برنامه را ببند و دوباره امتحان کن"
-                    : "دسترسی به میکروفون ممکن نشد؛ صفحه را با HTTPS باز کن و دوباره امتحان کن";
-                openHint(msg + "\n(" + (n || "microphone-error") + ")", 4200);
-            });
+        if (!micSupported()) {
+            openHint("این مرورگر به میکروفون دسترسی نمی‌دهد", 2600);
             return;
         }
 
-        ensureCtx();
-        if (!micSupported()) { openHint("این مرورگر به میکروفون دسترسی نمی‌دهد", 2600); return; }
+        // getUserMedia must be called immediately from the user's tap.
+        // Do not await Permissions API first: on iOS/Safari that can lose
+        // the user-activation gesture and prevent the native permission prompt.
+        if (window.isSecureContext === false && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+            openHint("برای فعال‌شدن میکروفون، برنامه باید با آدرس امن HTTPS باز شود", 3600);
+            return;
+        }
 
-        state = "arming";
         bar.classList.add("voice-arming");
-        clearTimeout(armTimer);
-        armTimer = setTimeout(() => {            // prompt ignored / never answered
-            if (state === "arming") { state = "idle"; bar.classList.remove("voice-arming"); lockInput(false); }
-        }, 20000);
-
-        acquireMic().then(s => {
-            clearTimeout(armTimer);
-            if (state !== "arming") { s.getTracks().forEach(t => t.stop()); return; }   // cancelled meanwhile
-            openRecording(s);
-        }).catch(err => {
-            clearTimeout(armTimer);
-            if (state !== "arming") return;
+        // Reveal the recorder immediately; getUserMedia is still invoked synchronously
+        // in this same tap handler so the browser can show its native permission prompt.
+        openPanel(true);
+        labelEl.textContent = "در انتظار اجازهٔ میکروفون";
+        panel.classList.add("is-hint", "is-hint-only");
+        let s;
+        try {
+            const micRequest = acquireMic(); // starts getUserMedia synchronously in this tap
+            s = await micRequest;
+        } catch (err) {
             bar.classList.remove("voice-arming");
             const n = err && err.name;
-            const msg = (n === "NotAllowedError" || n === "SecurityError") ? "دسترسی میکروفون بسته است؛ از تنظیمات مرورگر فعالش کن"
+            const msg = (n === "NotAllowedError" || n === "SecurityError")
+                      ? "اجازهٔ میکروفون را در پیام گوشی تأیید کن؛ اگر قبلاً ردش کردی، از تنظیمات سایت فعالش کن"
                       : n === "NotFoundError" ? "میکروفونی پیدا نشد"
                       : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است"
-                      : "راه‌اندازی میکروفون ممکن نشد";
-            openHint(msg, 2800);
-        });
+                      : "راه‌اندازی میکروفون ممکن نشد؛ اتصال امن HTTPS را بررسی کن";
+            openHint(msg, 3600);
+            return;
+        }
+        if (state !== "arming") { s.getTracks().forEach(t => t.stop()); return; }   // cancelled while the prompt was up
+        openRecording(s);
     }
 
     function openRecording(s) {
@@ -4839,6 +4821,40 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     .attachment-panel,
     .attachment-panel.is-open { border-radius: 27px !important; }
     .attachment-panel .attachment-option { border-radius: 19px !important; }
+}
+/* ===== Refined liquid-glass timer capsule ===== */
+.voice-meta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.88) !important;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.74), rgba(255,255,255,.34)) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
+    backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
+    box-shadow:
+        0 2px 5px rgba(37,29,67,.055),
+        0 10px 24px -8px rgba(49,37,91,.18),
+        0 22px 44px -18px rgba(112,91,170,.22),
+        inset 0 1.5px 1px rgba(255,255,255,.98),
+        inset 0 7px 16px -8px rgba(255,255,255,.95),
+        inset 0 -1px 2px rgba(108,91,150,.10) !important;
+}
+.voice-meta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.52), transparent 58%);
+}
+.voice-timer, .vt-d {
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+    font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    direction: ltr !important;
+    unicode-bidi: isolate;
 }
 </style>
 
