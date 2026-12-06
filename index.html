@@ -3667,12 +3667,15 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     font-weight: 600;
     color: rgba(20,20,30,.80);
     white-space: nowrap;
-    background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+    background-color: rgba(255,255,255,.50);
     box-shadow:
-        0 0 0 .5px rgba(70,50,150,.12),
-        inset 0 1px 2px rgba(70,50,150,.10),
-        inset 0 -1px 1px rgba(255,255,255,.9),
-        0 3px 12px rgba(40,30,90,.07);
+        0 0 0 .4px rgba(70,50,150,.14),
+        0 4px 16px rgba(40,30,90,.12),
+        inset 0 0 12px -1px rgba(255,255,255,.75),
+        inset -2.5px 2.5px 3px -1.5px rgba(255,255,255,.95),
+        inset 2.5px -2.5px 3px -1.5px rgba(255,255,255,.8),
+        inset 2px 2px 4px -2px rgba(70,50,150,.16),
+        inset -2px -2px 4px -2px rgba(70,50,150,.12);
 }
 .voice-dot {
     flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%;
@@ -3686,6 +3689,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     100% { box-shadow: 0 0 0 0 rgba(255,59,92,0);  transform: scale(1); }
 }
 .voice-timer {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
     display: inline-flex;
     align-items: baseline;
     direction: ltr;
@@ -3717,6 +3721,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     unicode-bidi: plaintext;
 }
 .voice-live:empty { display: none; }
+.voice-live.is-ph { color: rgba(20,20,30,.40); font-weight: 500; }
 .voice-label {
     display: none;
     direction: rtl;
@@ -3766,14 +3771,14 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 .voice-panel.is-hint-only .voice-wave { display: none; }
 .voice-panel.is-hint .voice-row { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .voice-panel.is-hint .voice-meta { display: none; }
-.voice-panel.is-on.is-open.is-hint-only { border-radius: 36px; }
+.voice-panel.is-on.is-open.is-hint-only { border-radius: 44px; }
 
 .voice-hint {
     position: absolute;
-    inset: 12px 14px;
+    inset: 0 22px 0 18px;
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 12px;
     direction: rtl;
     opacity: 0;
     visibility: hidden;
@@ -3787,8 +3792,8 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     transition: opacity .4s ease .18s, transform .6s cubic-bezier(.2,1.3,.4,1) .18s, visibility 0s;
 }
 .vh-ic {
-    flex: 0 0 48px;
-    width: 48px; height: 48px;
+    flex: 0 0 42px;
+    width: 42px; height: 42px;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -3796,15 +3801,18 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     background: linear-gradient(145deg, rgba(255,110,134,.26), rgba(255,59,92,.12));
     box-shadow: inset 0 0 0 1px rgba(255,59,92,.20), inset 0 1px 2px rgba(255,255,255,.7), 0 5px 16px rgba(255,59,92,.20);
 }
-.vh-ic svg { width: 25px; height: 25px; display: block; }
-.vh-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: right; }
-.vh-tx b { font-size: 14.5px; font-weight: 700; line-height: 1.6; color: #1d1a2b; direction: rtl; unicode-bidi: plaintext; }
+.vh-ic svg { width: 22px; height: 22px; display: block; }
+.vh-tx { flex: 1 1 auto; min-width: 0; display: block; text-align: right; }
+.vh-tx b { font-size: 13.5px; font-weight: 700; line-height: 1.55; color: #1d1a2b; direction: rtl; unicode-bidi: plaintext; }
 .vh-tx i {
+    display: inline-block;
+    margin-inline-start: 6px;
+    vertical-align: 1px;
     font-style: normal;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     direction: ltr;
-    padding: 2px 11px;
+    padding: 1px 9px;
     border-radius: 999px;
     color: rgba(40,30,90,.60);
     background: rgba(255,255,255,.75);
@@ -3995,7 +4003,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
                 <span class="voice-dot"></span>
-                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-t"><span class="vt-d">.</span><span class="vt-d">0</span></span></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" lang="en" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4012,7 +4020,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
         <div class="voice-hint" id="voiceHint" role="alert">
             <span class="vh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9.3V6a3 3 0 0 0-5.7-1.3"/><path d="M9 9v2a3 3 0 0 0 5.1 2.1"/><path d="M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.7 3"/><path d="M12 18v3"/><path d="M3.5 3.5l17 17"/></svg></span>
-            <span class="vh-tx"><b id="vhMsg"></b><i id="vhCode"></i></span>
+            <span class="vh-tx"><b id="vhMsg"></b> <i id="vhCode"></i></span>
         </div>
     </div>
 </div>
@@ -4024,7 +4032,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
     /* ---------- settings ---------- */
     const CONFIG = {
-        AUTO_SEND: true,        // after the text lands in the box, send it (false = only fill the box)
+        AUTO_SEND: false,       // true = also press send once the text is in the box
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 120000,    // keep the granted mic "warm" this long after a recording (0 = release at once)
         MAX_RECORD_SEC: 300,    // auto-stop
@@ -4051,7 +4059,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         vhCode.style.display = code ? "" : "none";
     }
     const resultIn = document.getElementById("voiceResultIn");
-    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [m, s1, s2, point, tenth]
+    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [m, s1, s2]
     const liveEl  = document.getElementById("voiceLive");
     const labelEl = document.getElementById("voiceLabel");
     if (!bar || !input || !panel) return;
@@ -4082,19 +4090,16 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
     const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    let tShown = ["", "", "", "", ""];
+    let tShown = ["", "", ""];
     function renderTimer(ms, force) {
-        ms = Math.max(0, ms);
-        const total = Math.floor(ms / 100) / 10;                 // exact tenths
-        const sec = Math.floor(total);
-        const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
-        for (let i = 0; i < 5; i++) {
-            if (i === 3) { if (force) tDigits[3].textContent = "."; continue; }
+        const sec = Math.floor(Math.max(0, ms) / 1000);
+        const vals = [Math.min(9, Math.floor(sec / 60)), Math.floor((sec % 60) / 10), sec % 10];   // m : s s
+        for (let i = 0; i < 3; i++) {
             const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
             tDigits[i].textContent = ch;
-            if (i < 3 && !force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
+            if (!force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
         }
     }
     const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -4319,6 +4324,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
     /* ---------- speech recognition (Persian-first) ---------- */
     function pickLang() {
+        if (langOverride) return langOverride;
         const v = input.value || "";
         return /[A-Za-z]/.test(v) && !/[\u0600-\u06FF]/.test(v) ? "en-US" : CONFIG.LANG;
     }
@@ -4336,6 +4342,8 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     let lastShown = "";
     function renderLive() {
         const shown = joinTxt(committed, segFinal, segInterim);
+        if (!shown) return;
+        liveEl.classList.remove("is-ph");
         if (shown !== lastShown) { lastShown = shown; speechPulse = 1; }
         liveEl.textContent = shown.length > 44 ? "…" + shown.slice(-44) : shown;
     }
@@ -4345,7 +4353,14 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         segFinal = ""; segInterim = "";
     }
 
+    let langOverride = "", langRetried = false, listenTimer = 0;
     function startRecognition() {
+        liveEl.textContent = "گوش می‌دهم…"; liveEl.classList.add("is-ph");
+        langOverride = ""; langRetried = false;
+        clearTimeout(listenTimer);
+        listenTimer = setTimeout(() => {               // the recognizer never started listening
+            if (state === "recording" && !permOK) micDenied("no-audio-start");
+        }, 15000);
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
         permOK = false; noRestart = false; lastShown = ""; speaking = false;
         if (SR) beginSegment();
@@ -4357,7 +4372,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
             rec.continuous = true;
             rec.interimResults = true;
             rec.maxAlternatives = 1;
-            rec.onaudiostart = () => { permOK = true; };
+            rec.onaudiostart = () => { permOK = true; clearTimeout(listenTimer); };
             rec.onspeechstart = () => { speaking = true; };
             rec.onspeechend = () => { speaking = false; };
             rec.onresult = e => {
@@ -4376,6 +4391,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
                 const er = e.error || "";
                 if (er === "aborted") return;
                 lastErr = er;
+                if (er === "language-not-supported" && !langRetried) { langRetried = true; langOverride = "fa"; lastErr = ""; return; }   // retry with plain "fa"
                 if (er === "not-allowed" || er === "service-not-allowed") {
                     if (permOK) { noRestart = true; return; }       // a restart was refused, but the mic itself is fine
                     micDenied(er);
@@ -4402,7 +4418,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     /* ---------- open / close ---------- */
     function openPanel(hintOnly) {
         session++;
-        const w2 = placePanel(hintOnly ? 112 : 168);
+        const w2 = placePanel(hintOnly ? 88 : 168);
         contour.style.opacity = ""; contour.style.transition = "";
         if (!hintOnly) buildBars(w2); else { wave.innerHTML = ""; bars = []; }
         panel.classList.remove("is-thinking", "is-hint", "is-hint-only", "is-deleting", "is-finishing", "is-returning", "is-result", "is-done");
@@ -4442,12 +4458,8 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         }, 700);
     }
 
-    function showHint(text, ms, then) {
-        setHint(text);
-        panel.classList.remove("is-thinking");
-        panel.classList.add("is-hint");
-        mode = "think";
-        setTimeout(() => collapse(then), ms);
+    function showHint(text, ms) {
+        collapse(() => openHint(text, ms));
     }
 
     function openHint(text, ms) {
@@ -4465,8 +4477,8 @@ html body #chatBar.menu-box.chat-bar .chat-input {
             m = IS_IOS ? "تشخیص گفتار خاموش است؛ تنظیمات ← عمومی ← کیبورد ← Dictation را روشن کن"
                        : "سرویس تشخیص گفتار در دسترس نیست";
         } else {
-            m = IS_IOS ? "اجازه میکروفون و تشخیص گفتار داده نشد؛ تنظیمات ← Safari ← میکروفون را روی «اجازه» بگذار"
-                       : "اجازه میکروفون داده نشد؛ روی قفل کنار آدرس بزن ← مجوزها ← میکروفون ← اجازه";
+            m = IS_IOS ? "تنظیمات ← Safari ← میکروفون را روی «اجازه» بگذار"
+                       : "روی قفل کنار آدرس بزن ← مجوزها ← میکروفون ← اجازه";
         }
         return m + "\n(" + (code || "not-allowed") + ")";
     }
@@ -4477,7 +4489,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         stopRequested = true; resolved = true;
         abortRecognition();
         detachAudio(); stopRecorder(); parkMic();
-        showHint(denyMsg(code), 4200);
+        showHint(denyMsg(code), 3800);
     }
 
     /* ---------- start: permission FIRST (inside the tap), then the panel opens ---------- */
@@ -4539,15 +4551,16 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         mode = "voice"; level = 0;
         labelEl.textContent = "";
         liveEl.textContent = "";
-        tShown = ["", "", "", "", ""];
+        tShown = ["", "", ""];
         renderTimer(0, true);
         startedAt = performance.now();
-        clearInterval(timerId);
-        timerId = setInterval(() => {
+        clearTimeout(timerId);
+        (function tick() {                              // fires exactly on every second boundary
             const ms = performance.now() - startedAt;
             renderTimer(ms);
-            if (ms >= CONFIG.MAX_RECORD_SEC * 1000 && state === "recording") onSend();
-        }, 100);
+            if (ms >= CONFIG.MAX_RECORD_SEC * 1000 && state === "recording") { onSend(); return; }
+            timerId = setTimeout(tick, 1000 - (ms % 1000) + 6);
+        })();
         startLoop();
         startRecognition();
     }
@@ -4555,6 +4568,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     /* ---------- send: speech -> text -> (send) ---------- */
     function onSend() {
         if (state !== "recording") return;
+        clearTimeout(listenTimer);
         state = "transcribing";
         stopRequested = true;
         stopAt = performance.now();
@@ -4725,10 +4739,17 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
     /* ---------- taps: nothing leaks to the layers below ---------- */
     function bindTap(btn, fn) {
-        btn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
-        btn.addEventListener("pointerup", e => { e.stopPropagation(); });
+        let downId = null, handledAt = 0;
+        const inside = e => { const r = btn.getBoundingClientRect(); return e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8; };
+        btn.addEventListener("pointerdown", e => { downId = e.pointerId; e.preventDefault(); e.stopPropagation(); }, { passive: false });
+        btn.addEventListener("pointerup", e => {
+            e.stopPropagation();
+            if (downId === e.pointerId && inside(e)) { downId = null; handledAt = performance.now(); fn(); }
+            downId = null;
+        });
+        btn.addEventListener("pointercancel", () => { downId = null; });
         btn.addEventListener("touchstart", e => { e.stopPropagation(); }, { passive: true });
-        btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fn(); });
+        btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (performance.now() - handledAt > 700) fn(); });
     }
     bindTap(btnSend, onSend);
     bindTap(btnDel, onDelete);
