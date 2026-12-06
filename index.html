@@ -3053,10 +3053,16 @@ document.querySelectorAll(".menu-box").forEach(box => {
     const plus = document.getElementById("plusButton");
 
     let sending = false;
+    let loading = false;
+
+    // spinner that replaces the send arrow while a message is on its way
+    action.insertAdjacentHTML("beforeend",
+        '<svg class="ic ic-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>');
 
     function sync() {
         const text = input.value.trim();
-        bar.classList.toggle("has-text", text.length > 0);
+        // keep the blue send circle while loading, even though the box is already empty
+        bar.classList.toggle("has-text", text.length > 0 || loading);
 
         // Follow the first letter: English starts left, Persian/Arabic starts right.
         // Ignore spaces, punctuation and digits when choosing the writing direction.
@@ -3067,26 +3073,47 @@ document.querySelectorAll(".menu-box").forEach(box => {
         input.style.setProperty("text-align", rtl ? "right" : "left", "important");
 
         const has = text.length > 0;
-        action.setAttribute("aria-label", has ? "ارسال" : "ضبط صدا");
-        action.title = has ? "ارسال" : "ضبط صدا";
+        const label = loading ? "در حال ارسال" : has ? "ارسال" : "ضبط صدا";
+        action.setAttribute("aria-label", label);
+        action.title = label;
 
         if (has) action.classList.remove("recording");
     }
 
-    function send() {
-        if (sending || !input.value.trim()) return;
-        sending = true;
-
-        bar.classList.add("sending");
-
-        setTimeout(() => {
-            input.value = "";
-            bar.classList.remove("sending");
-            sync();
-            resizeComposer();
-            sending = false;
-        }, 400);
+    function setLoading(on) {
+        sending = on;
+        loading = on;
+        bar.classList.toggle("is-loading", on);
+        action.setAttribute("aria-busy", on ? "true" : "false");
+        sync();
     }
+
+    /* Send: the arrow turns into a spinning, breathing circle until the answer/request is done.
+       Connect your AI like this:
+           window.NEUXOnSend = async (text) => { await callYourAI(text); };
+       The circle keeps spinning until that promise finishes (or fails). */
+    function send() {
+        const text = input.value.trim();
+        if (sending || !text) return;
+        setLoading(true);
+        input.value = "";
+        sync();
+        resizeComposer();
+
+        const t0 = performance.now();
+        let result;
+        try {
+            result = typeof window.NEUXOnSend === "function" ? window.NEUXOnSend(text) : undefined;
+        } catch (e) { console.error(e); }
+
+        Promise.resolve(result)
+            .catch(e => console.error(e))
+            .then(() => {
+                const left = Math.max(0, 900 - (performance.now() - t0));   // always visible long enough to notice
+                setTimeout(() => setLoading(false), left);
+            });
+    }
+    window.NEUXSetLoading = setLoading;
 
     const mobileComposer = window.matchMedia("(max-width: 600px)");
     const baseBarHeight = () => mobileComposer.matches ? 54 : 56;
@@ -3161,6 +3188,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
     action.addEventListener("click", () => {
         // ignore taps while the recorder is open / just closed (no click-through to the bar below)
         if (window.NEUXVoice && window.NEUXVoice.shielded()) return;
+        if (sending) return;                         // a message is on its way
 
         if (bar.classList.contains("has-text")) {
             send();
@@ -5147,6 +5175,60 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
   if (document.activeElement === input) startTracking();
 })();
 </script>
+
+
+<style id="neux-send-spinner">
+/* send -> spinning, breathing circle while the message is being sent */
+html body #chatBar .chat-action .ic-spin {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 26px;
+    height: 26px;
+    opacity: 0;
+    transform: scale(.4);
+    pointer-events: none;
+    filter: none;
+    transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+html body #chatBar .ic-spin circle {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 14 43;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+html body #chatBar.is-loading .chat-action .ic-spin {
+    opacity: 1;
+    transform: scale(1);
+    animation: neuxSpinPulse 1.3s ease-in-out infinite .3s;
+}
+html body #chatBar.is-loading .ic-spin circle {
+    animation: neuxSpinRot .9s linear infinite, neuxSpinArc 1.3s ease-in-out infinite;
+}
+html body #chatBar.is-loading .chat-action .ic-send,
+html body #chatBar.is-loading .chat-action .ic-mic {
+    opacity: 0 !important;
+    animation: none !important;
+    transform: scale(.4) !important;
+    filter: blur(3px) !important;
+    transition-duration: .2s !important;
+}
+@keyframes neuxSpinRot { to { transform: rotate(360deg); } }
+@keyframes neuxSpinArc {
+    0%, 100% { stroke-dasharray: 10 47; }
+    50%      { stroke-dasharray: 36 21; }
+}
+@keyframes neuxSpinPulse {
+    0%, 100% { transform: scale(.72); }
+    50%      { transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html body #chatBar.is-loading .chat-action .ic-spin { animation: none; }
+}
+</style>
 
 </body>
 </html>
