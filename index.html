@@ -1,3 +1,10 @@
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3097,30 +3104,11 @@ document.querySelectorAll(".menu-box").forEach(box => {
     mirror.setAttribute("aria-hidden", "true");
     mirror.style.cssText = "position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;padding:0;border:0;box-sizing:content-box;";
     document.body.appendChild(mirror);
-    let pinTimer = 0, H1 = 0;
-
-    // the ORIGINAL single-line height of the bar (54 / 56 px) - read once without any transition
-    function probeBase() {
-        const prev = bar.style.getPropertyValue("--chat-bar-height");
-        bar.style.setProperty("transition", "none", "important");
-        bar.style.removeProperty("--chat-bar-height");
-        H1 = bar.offsetHeight || 56;
-        if (prev) bar.style.setProperty("--chat-bar-height", prev);
-        void bar.offsetHeight;
-        bar.style.removeProperty("transition");
-    }
-    // keep every button exactly on the centre line of a one-line bar (works for any button size, also while it animates)
-    function centerButtons() {
-        if (!H1) return;
-        bar.style.setProperty("--plus-mb", Math.max(0, (H1 - plus.offsetHeight) / 2) + "px");
-        bar.style.setProperty("--act-mb", Math.max(0, (H1 - action.offsetHeight) / 2) + "px");
-    }
-    if (window.ResizeObserver) { const ro = new ResizeObserver(centerButtons); ro.observe(plus); ro.observe(action); }
+    let pinTimer = 0;
 
     function resizeComposer() {
-        if (!H1) probeBase();
         const cs = getComputedStyle(input);
-        const line = parseFloat(cs.lineHeight) || 32;
+        const line = parseFloat(cs.lineHeight) || 28;
         const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
         const w = input.clientWidth - padX;
         if (w <= 0) return;
@@ -3129,17 +3117,18 @@ document.querySelectorAll(".menu-box").forEach(box => {
         mirror.textContent = input.value + "\u200b";
         const lines = Math.max(1, Math.round(mirror.scrollHeight / line));
         const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-        const maxLines = Math.max(3, Math.min(6, Math.floor((vh * 0.34) / line)));
+        const maxLines = Math.max(3, Math.min(7, Math.floor((vh * 0.36) / line)));
         const shown = Math.min(lines, maxLines);
         const overflowing = lines > maxLines;
         input.style.height = (shown * line) + "px";
         input.classList.toggle("is-overflowing", overflowing);
         input.style.overflowY = overflowing ? "auto" : "hidden";
-        bar.style.setProperty("--chat-bar-height", (H1 + (shown - 1) * line) + "px");
-        bar.style.setProperty("--input-my", Math.max(0, (H1 - line) / 2) + "px");
-        bar.style.setProperty("--chat-bar-radius", (H1 / 2) + "px");
+        bar.style.setProperty("--chat-bar-height", (shown * line + 24) + "px");
         bar.classList.toggle("is-multiline", shown > 1);
-        centerButtons();
+        // centre the buttons on the last line, whatever their own size is
+        const mb = btn => Math.max(0, (line + 12 - btn.offsetHeight) / 2) + "px";
+        bar.style.setProperty("--plus-mb", mb(plus));
+        bar.style.setProperty("--act-mb", mb(action));
         // while the box grows keep the first line pinned (the browser would otherwise scroll to the caret)
         if (!overflowing) {
             cancelAnimationFrame(pinTimer);
@@ -3148,8 +3137,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
             pin();
         }
     }
-    window.addEventListener("resize", () => { H1 = 0; });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { H1 = 0; resizeComposer(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeComposer);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", resizeComposer);
 
 
@@ -3944,8 +3932,8 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 }
 
 /* =====================================================================
-   Composer: one line when empty (the ORIGINAL height), wraps word-by-word onto
-   the next line and grows upward smoothly. Buttons stay centred on the last line.
+   Composer: one line when empty, wraps word-by-word onto the next line
+   and grows upward smoothly (Telegram style). No layout switch while typing.
    ===================================================================== */
 html body #chatBar.menu-box.chat-bar {
     display: flex !important;
@@ -3954,13 +3942,15 @@ html body #chatBar.menu-box.chat-bar {
     grid-template-columns: none !important;
     grid-template-rows: none !important;
     grid-template-areas: none !important;
-    padding: 0 7px !important;
-    gap: 6px !important;
-    border-radius: var(--chat-bar-radius, 999px) !important;
+    height: var(--chat-bar-height, 52px) !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    border-radius: 26px !important;
     overflow: hidden !important;
-    transition: width .32s cubic-bezier(.2,.8,.2,1), height .36s cubic-bezier(.22,1,.36,1), border-radius .25s ease, box-shadow .25s ease !important;
+    transition: height .36s cubic-bezier(.22,1,.36,1), box-shadow .28s ease !important;
 }
-html body #chatBar.menu-box.chat-bar > .chat-btn { align-self: flex-end !important; flex: 0 0 auto !important; margin: 0 !important; grid-area: auto !important; }
+/* buttons sit on the last text line; their own height decides the offset (set by JS) so they are always dead-centre */
+html body #chatBar.menu-box.chat-bar > .chat-btn { align-self: flex-end !important; flex: 0 0 auto !important; margin: 0 !important; }
 html body #chatBar.menu-box.chat-bar > .chat-plus   { margin-bottom: var(--plus-mb, 0px) !important; }
 html body #chatBar.menu-box.chat-bar > .chat-action { margin-bottom: var(--act-mb, 0px) !important; }
 html body #chatBar.menu-box.chat-bar .chat-input {
@@ -3968,14 +3958,20 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     align-self: flex-end !important;
     grid-area: auto !important;
     min-width: 0 !important;
-    margin: var(--input-my, 12px) 0 !important;
+    margin: 6px 0 !important;
+    padding: 0 4px !important;
+    min-height: 28px !important;
     max-height: none !important;
-    min-height: 0 !important;
+    line-height: 28px !important;
+    font-size: 16px !important;
+    letter-spacing: 0 !important;
     white-space: pre-wrap !important;
     overflow-wrap: break-word !important;
     word-break: normal !important;
     transition: height .36s cubic-bezier(.22,1,.36,1) !important;
 }
+html body #chatBar.menu-box.chat-bar.is-multiline > .chat-plus,
+html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: auto !important; justify-self: auto !important; }
 </style>
 
 <!-- ===== Voice recorder ===== -->
@@ -4003,7 +3999,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
                 <span class="voice-dot"></span>
-                <span class="voice-timer" id="voiceTimer" dir="ltr" lang="en" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">۰</span><span class="vt-c">:</span><span class="vt-d">۰</span><span class="vt-d">۰</span><span class="vt-t"><span class="vt-d">٫</span><span class="vt-d">۰</span></span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4032,7 +4028,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
     /* ---------- settings ---------- */
     const CONFIG = {
-        AUTO_SEND: false,       // true = also press send once the text is in the box
+        AUTO_SEND: true,        // after the text lands in the box, send it (false = only fill the box)
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 120000,    // keep the granted mic "warm" this long after a recording (0 = release at once)
         MAX_RECORD_SEC: 300,    // auto-stop
@@ -4054,12 +4050,14 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     function setHint(text) {
         const lines = String(text || "").split("\n");
         const code = (lines[1] || "").replace(/[()]/g, "").trim();
-        vhMsg.textContent = lines[0] || "";
-        vhCode.textContent = code;
-        vhCode.style.display = code ? "" : "none";
+        if (vhMsg) vhMsg.textContent = lines[0] || "";
+        if (vhCode) {
+            vhCode.textContent = code;
+            vhCode.style.display = code ? "" : "none";
+        }
     }
     const resultIn = document.getElementById("voiceResultIn");
-    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [m, s1, s2]
+    const tDigits = timerEl ? Array.from(timerEl.querySelectorAll(".vt-d")) : [];   // [m, s1, s2, point, tenth]
     const liveEl  = document.getElementById("voiceLive");
     const labelEl = document.getElementById("voiceLabel");
     if (!bar || !input || !panel) return;
@@ -4090,16 +4088,19 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
     const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    let tShown = ["", "", ""];
+    let tShown = ["", "", "", "", ""];
     function renderTimer(ms, force) {
-        const sec = Math.floor(Math.max(0, ms) / 1000);
-        const vals = [Math.min(9, Math.floor(sec / 60)), Math.floor((sec % 60) / 10), sec % 10];   // m : s s
-        for (let i = 0; i < 3; i++) {
-            const ch = String(vals[i]);
+        ms = Math.max(0, ms);
+        const total = Math.floor(ms / 100) / 10;                 // exact tenths
+        const sec = Math.floor(total);
+        const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
+        for (let i = 0; i < 5; i++) {
+            if (i === 3) { if (force) tDigits[3].textContent = "٫"; continue; }
+            const ch = FA[vals[i]];
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
             tDigits[i].textContent = ch;
-            if (!force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
+            if (i < 3 && !force) { tDigits[i].classList.remove("roll"); void tDigits[i].offsetWidth; tDigits[i].classList.add("roll"); }
         }
     }
     const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -4324,7 +4325,6 @@ html body #chatBar.menu-box.chat-bar .chat-input {
 
     /* ---------- speech recognition (Persian-first) ---------- */
     function pickLang() {
-        if (langOverride) return langOverride;
         const v = input.value || "";
         return /[A-Za-z]/.test(v) && !/[\u0600-\u06FF]/.test(v) ? "en-US" : CONFIG.LANG;
     }
@@ -4342,8 +4342,6 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     let lastShown = "";
     function renderLive() {
         const shown = joinTxt(committed, segFinal, segInterim);
-        if (!shown) return;
-        liveEl.classList.remove("is-ph");
         if (shown !== lastShown) { lastShown = shown; speechPulse = 1; }
         liveEl.textContent = shown.length > 44 ? "…" + shown.slice(-44) : shown;
     }
@@ -4353,14 +4351,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         segFinal = ""; segInterim = "";
     }
 
-    let langOverride = "", langRetried = false, listenTimer = 0;
     function startRecognition() {
-        liveEl.textContent = "گوش می‌دهم…"; liveEl.classList.add("is-ph");
-        langOverride = ""; langRetried = false;
-        clearTimeout(listenTimer);
-        listenTimer = setTimeout(() => {               // the recognizer never started listening
-            if (state === "recording" && !permOK) micDenied("no-audio-start");
-        }, 15000);
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
         permOK = false; noRestart = false; lastShown = ""; speaking = false;
         if (SR) beginSegment();
@@ -4372,7 +4363,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
             rec.continuous = true;
             rec.interimResults = true;
             rec.maxAlternatives = 1;
-            rec.onaudiostart = () => { permOK = true; clearTimeout(listenTimer); };
+            rec.onaudiostart = () => { permOK = true; };
             rec.onspeechstart = () => { speaking = true; };
             rec.onspeechend = () => { speaking = false; };
             rec.onresult = e => {
@@ -4391,10 +4382,12 @@ html body #chatBar.menu-box.chat-bar .chat-input {
                 const er = e.error || "";
                 if (er === "aborted") return;
                 lastErr = er;
-                if (er === "language-not-supported" && !langRetried) { langRetried = true; langOverride = "fa"; lastErr = ""; return; }   // retry with plain "fa"
                 if (er === "not-allowed" || er === "service-not-allowed") {
-                    if (permOK) { noRestart = true; return; }       // a restart was refused, but the mic itself is fine
-                    micDenied(er);
+                    // Microphone permission is checked separately with getUserMedia.
+                    // A Web Speech denial here usually means its speech service is
+                    // unavailable, not that the microphone permission was denied.
+                    noRestart = true;
+                    if (!permOK && er === "service-not-allowed") lastErr = "service-not-allowed";
                 }
             };
             rec.onend = () => {
@@ -4458,17 +4451,19 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         }, 700);
     }
 
-    function showHint(text, ms) {
-        collapse(() => openHint(text, ms));
+    function showHint(text, ms, then) {
+        panel.classList.remove("is-thinking");
+        mode = "think";
+        collapse(() => openHint(text, ms, then));
     }
 
-    function openHint(text, ms) {
+    function openHint(text, ms, then) {
         state = "hint";
         lockInput(true);
         setHint(text);
         openPanel(true);
         panel.classList.add("is-hint", "is-hint-only");
-        setTimeout(() => collapse(), ms || 2200);
+        setTimeout(() => collapse(then), ms || 2200);
     }
 
     function denyMsg(code) {
@@ -4477,8 +4472,8 @@ html body #chatBar.menu-box.chat-bar .chat-input {
             m = IS_IOS ? "تشخیص گفتار خاموش است؛ تنظیمات ← عمومی ← کیبورد ← Dictation را روشن کن"
                        : "سرویس تشخیص گفتار در دسترس نیست";
         } else {
-            m = IS_IOS ? "تنظیمات ← Safari ← میکروفون را روی «اجازه» بگذار"
-                       : "روی قفل کنار آدرس بزن ← مجوزها ← میکروفون ← اجازه";
+            m = IS_IOS ? "اجازه میکروفون و تشخیص گفتار داده نشد؛ تنظیمات ← Safari ← میکروفون را روی «اجازه» بگذار"
+                       : "اجازه میکروفون داده نشد؛ روی قفل کنار آدرس بزن ← مجوزها ← میکروفون ← اجازه";
         }
         return m + "\n(" + (code || "not-allowed") + ")";
     }
@@ -4489,7 +4484,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         stopRequested = true; resolved = true;
         abortRecognition();
         detachAudio(); stopRecorder(); parkMic();
-        showHint(denyMsg(code), 3800);
+        showHint(denyMsg(code), 4200);
     }
 
     /* ---------- start: permission FIRST (inside the tap), then the panel opens ---------- */
@@ -4510,8 +4505,45 @@ html body #chatBar.menu-box.chat-bar .chat-input {
                                   : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
                 return;
             }
-            // starts inside this tap: the browser itself shows the mic permission prompt (once; then it remembers)
-            openRecording(null);
+
+            // Ask for the microphone explicitly first. Release that temporary stream
+            // before starting SpeechRecognition (two simultaneous mic captures break
+            // recognition on several mobile browsers).
+            if (!micSupported()) {
+                openRecording(null);
+                return;
+            }
+            state = "arming";
+            bar.classList.add("voice-arming");
+            clearTimeout(armTimer);
+            armTimer = setTimeout(() => {
+                if (state === "arming") {
+                    state = "idle";
+                    bar.classList.remove("voice-arming");
+                    lockInput(false);
+                }
+            }, 20000);
+
+            navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            }).then(permissionStream => {
+                permissionStream.getTracks().forEach(track => track.stop());
+                clearTimeout(armTimer);
+                if (state !== "arming") return;
+                try { localStorage.setItem(LS_KEY, "1"); } catch (e) {}
+                openRecording(null);
+            }).catch(err => {
+                clearTimeout(armTimer);
+                if (state !== "arming") return;
+                bar.classList.remove("voice-arming");
+                const n = err && err.name;
+                const msg = (n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError")
+                    ? "اجازه میکروفون داده نشد؛ مجوز Microphone را در تنظیمات سایت روی Allow بگذار"
+                    : n === "NotFoundError" ? "میکروفونی روی دستگاه پیدا نشد"
+                    : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است؛ آن برنامه را ببند و دوباره امتحان کن"
+                    : "دسترسی به میکروفون ممکن نشد؛ صفحه را با HTTPS باز کن و دوباره امتحان کن";
+                openHint(msg + "\n(" + (n || "microphone-error") + ")", 4200);
+            });
             return;
         }
 
@@ -4551,16 +4583,15 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         mode = "voice"; level = 0;
         labelEl.textContent = "";
         liveEl.textContent = "";
-        tShown = ["", "", ""];
+        tShown = ["", "", "", "", ""];
         renderTimer(0, true);
         startedAt = performance.now();
-        clearTimeout(timerId);
-        (function tick() {                              // fires exactly on every second boundary
+        clearInterval(timerId);
+        timerId = setInterval(() => {
             const ms = performance.now() - startedAt;
             renderTimer(ms);
-            if (ms >= CONFIG.MAX_RECORD_SEC * 1000 && state === "recording") { onSend(); return; }
-            timerId = setTimeout(tick, 1000 - (ms % 1000) + 6);
-        })();
+            if (ms >= CONFIG.MAX_RECORD_SEC * 1000 && state === "recording") onSend();
+        }, 100);
         startLoop();
         startRecognition();
     }
@@ -4568,7 +4599,6 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     /* ---------- send: speech -> text -> (send) ---------- */
     function onSend() {
         if (state !== "recording") return;
-        clearTimeout(listenTimer);
         state = "transcribing";
         stopRequested = true;
         stopAt = performance.now();
@@ -4616,6 +4646,7 @@ html body #chatBar.menu-box.chat-bar .chat-input {
             const msg = (!SR && !CONFIG.STT_ENDPOINT) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
                       : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
                       : lastErr === "audio-capture" ? "میکروفون در دسترس نیست"
+                      : lastErr === "service-not-allowed" || lastErr === "not-allowed" ? "مجوز میکروفون برقرار است، اما سرویس تشخیص گفتار این مرورگر اجازه اجرا نداد؛ Safari یا Chrome را امتحان کن"
                       : lastErr === "language-not-supported" ? "زبان فارسی روی این دستگاه پشتیبانی نمی‌شود"
                       : "صدایی تشخیص داده نشد";
             showHint(msg + "\n(" + (lastErr || "no-speech") + ")", 2800);
@@ -4735,21 +4766,28 @@ html body #chatBar.menu-box.chat-bar .chat-input {
         if (state === "arming") { state = "idle"; bar.classList.remove("voice-arming"); lockInput(false); return; }
         collapse();
     }
-    document.addEventListener("visibilitychange", () => { if (document.hidden && (state === "recording" || state === "arming")) abortSilently(); });
+    // Mobile permission sheets can briefly switch the page to hidden. Do not
+    // cancel the microphone request immediately; only abort if the page stays
+    // hidden for a short grace period.
+    let hiddenAbortTimer = 0;
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && (state === "recording" || state === "arming")) {
+            clearTimeout(hiddenAbortTimer);
+            hiddenAbortTimer = setTimeout(() => {
+                if (document.hidden && (state === "recording" || state === "arming")) abortSilently();
+            }, 1800);
+        } else {
+            clearTimeout(hiddenAbortTimer);
+            hiddenAbortTimer = 0;
+        }
+    });
 
     /* ---------- taps: nothing leaks to the layers below ---------- */
     function bindTap(btn, fn) {
-        let downId = null, handledAt = 0;
-        const inside = e => { const r = btn.getBoundingClientRect(); return e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8; };
-        btn.addEventListener("pointerdown", e => { downId = e.pointerId; e.preventDefault(); e.stopPropagation(); }, { passive: false });
-        btn.addEventListener("pointerup", e => {
-            e.stopPropagation();
-            if (downId === e.pointerId && inside(e)) { downId = null; handledAt = performance.now(); fn(); }
-            downId = null;
-        });
-        btn.addEventListener("pointercancel", () => { downId = null; });
+        btn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+        btn.addEventListener("pointerup", e => { e.stopPropagation(); });
         btn.addEventListener("touchstart", e => { e.stopPropagation(); }, { passive: true });
-        btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (performance.now() - handledAt > 700) fn(); });
+        btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fn(); });
     }
     bindTap(btnSend, onSend);
     bindTap(btnDel, onDelete);
@@ -4766,6 +4804,43 @@ html body #chatBar.menu-box.chat-bar .chat-input {
     };
 })();
 </script>
+
+
+<style id="neux-v44-rounded-menus">
+/* v44: restore clean, genuinely rounded edges on every menu surface. */
+.top-menu > .menu-box,
+.top-menu > .menu-box:hover,
+.top-menu > .menu-box:active {
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    background-clip: padding-box !important;
+}
+.top-menu > .menu-box.left { width: 50px; height: 50px; }
+.top-menu > .menu-box.right { border-radius: 999px !important; }
+.top-menu .menu-button,
+.top-menu .menu-button:hover,
+.top-menu .menu-button:active,
+.top-menu .menu-button.active {
+    border-radius: 50% !important;
+}
+.attachment-panel,
+.attachment-panel.is-open {
+    border-radius: 30px !important;
+    background-clip: padding-box !important;
+}
+.attachment-panel .attachment-option,
+.attachment-panel .attachment-option:hover,
+.attachment-panel .attachment-option:active {
+    border-radius: 22px !important;
+}
+@media (max-width: 480px) {
+    .top-menu > .menu-box.left { width: 44px; height: 44px; }
+    .top-menu > .menu-box.right { height: 44px; }
+    .attachment-panel,
+    .attachment-panel.is-open { border-radius: 27px !important; }
+    .attachment-panel .attachment-option { border-radius: 19px !important; }
+}
+</style>
 
 </body>
 </html>
