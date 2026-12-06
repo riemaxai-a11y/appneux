@@ -25,7 +25,6 @@
 
 
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4376,7 +4375,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 
     function startRecognition() {
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
-        permOK = false; noRestart = false; lastShown = ""; speaking = false;
         if (SR) beginSegment();
     }
     function beginSegment() {
@@ -4386,11 +4384,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             rec.continuous = true;
             rec.interimResults = true;
             rec.maxAlternatives = 1;
-            rec.onaudiostart = () => { permOK = true; };
-            rec.onspeechstart = () => { speaking = true; };
-            rec.onspeechend = () => { speaking = false; };
             rec.onresult = e => {
-                permOK = true; lastErr = "";
                 // rebuild from every result of this segment (immune to the Android duplicate-result quirk)
                 let f = "", it = "";
                 for (let i = 0; i < e.results.length; i++) {
@@ -4402,20 +4396,16 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
                 renderLive();
             };
             rec.onerror = e => {
-                const er = e.error || "";
-                if (er === "aborted") return;
-                lastErr = er;
-                if (er === "not-allowed" || er === "service-not-allowed") {
-                    // Microphone permission is checked separately with getUserMedia.
-                    // A Web Speech denial here usually means its speech service is
-                    // unavailable, not that the microphone permission was denied.
-                    noRestart = true;
-                    if (!permOK && er === "service-not-allowed") lastErr = "service-not-allowed";
+                lastErr = e.error || "";
+                // Speech recognition permission is separate from microphone permission.
+                // Keep the live recorder running if STT is blocked; never falsely say the mic was denied.
+                if (lastErr === "not-allowed" || lastErr === "service-not-allowed") {
+                    try { if (rec) rec.stop(); } catch (e) {}
                 }
             };
             rec.onend = () => {
                 commitSeg();
-                const fatal = noRestart || lastErr === "not-allowed" || lastErr === "service-not-allowed" || lastErr === "network" || lastErr === "audio-capture" || lastErr === "language-not-supported";
+                const fatal = lastErr === "not-allowed" || lastErr === "service-not-allowed" || lastErr === "network" || lastErr === "audio-capture" || lastErr === "language-not-supported";
                 if (state === "recording" && !stopRequested && !fatal && restarts < 80) {
                     restarts++;
                     setTimeout(() => { if (state === "recording" && !stopRequested) beginSegment(); }, 60);   // Chrome ends the session after silence
