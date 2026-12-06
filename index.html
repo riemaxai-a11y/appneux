@@ -4033,8 +4033,12 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 0,         // release every microphone track as soon as recording ends
         MAX_RECORD_SEC: 300,    // auto-stop
-        STT_ENDPOINT: ""        // optional: your server (Whisper etc.). POST multipart "file" + "language", returns {"text": "..."}
+        STT_ENDPOINT: "",       // BEST quality: your server (see neux-stt-worker.js). POST multipart "file" + "language", returns {"text": "..."}
+        LOCAL_WHISPER: true,    // fallback with no server: Whisper runs inside the phone when the browser's own speech engine gives nothing
+        WHISPER_MODEL: "onnx-community/whisper-base",   // "onnx-community/whisper-small" = more accurate Persian, bigger download
+        TRANSFORMERS_URL: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1"
     };
+    const LS_SR_FAIL = "neux.sr.failed";
 
     const bar     = document.getElementById("chatBar");
     const input   = document.getElementById("chatInput");
@@ -4073,7 +4077,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     let actx = null, srcNode = null, analyser = null, buf = null, usingMic = false;
     let stream = null, warm = null;
     let rec = null, committed = "", segFinal = "", segInterim = "", lastErr = "", stopRequested = false, resolved = false, restarts = 0;
-    let mr = null, recChunks = [], recMime = "";
+    let mr = null, recChunks = [], recMime = "", curLang = "fa-IR";
     let startedAt = 0, timerId = 0, stopAt = 0, thinkTimer = 0, closedAt = 0;
     let session = 0, lastH = [], speechPulse = 0, permOK = false, noRestart = false, armTimer = 0;
     const UA = navigator.userAgent || "";
@@ -4205,7 +4209,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         const ext = /mp4/.test(recMime) ? "m4a" : /ogg/.test(recMime) ? "ogg" : "webm";
         const fd = new FormData();
         fd.append("file", blob, "voice." + ext);
-        fd.append("language", "fa");
+        fd.append("language", (curLang || "fa-IR").slice(0, 2));
         const ctl = new AbortController();
         const to = setTimeout(() => ctl.abort(), 30000);
         try {
@@ -4214,6 +4218,75 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             const j = await r.json();
             return String(j.text || "").trim();
         } finally { clearTimeout(to); }
+    }
+
+    /* ---------- fallback: Whisper inside the browser (no server, works when the phone's speech engine fails) ---------- */
+    let whisperPromise = null, whisperReady = false;
+    function canRecordEngine() {
+        return typeof MediaRecorder !== "undefined" && !!(CONFIG.STT_ENDPOINT || CONFIG.LOCAL_WHISPER);
+    }
+    function loadWhisper(onPct) {
+        if (!whisperPromise) {
+            const files = {};
+            whisperPromise = import(CONFIG.TRANSFORMERS_URL).then(tf => {
+                tf.env.allowLocalModels = false;
+                return tf.pipeline("automatic-speech-recognition", CONFIG.WHISPER_MODEL, {
+                    dtype: "q8",
+                    device: "wasm",
+                    progress_callback: p => {
+                        if (!p || !onPct) return;
+                        if (p.status === "progress" && p.file) {
+                            files[p.file] = p.progress || 0;
+                            const v = Object.values(files);
+                            onPct(v.reduce((a, b) => a + b, 0) / v.length);
+                        }
+                    }
+                });
+            }).then(asr => { whisperReady = true; return asr; })
+              .catch(e => { whisperPromise = null; throw e; });
+        }
+        return whisperPromise;
+    }
+    // Start downloading the model quietly while the person is still talking (only on devices where the browser engine failed before).
+    function maybePreloadWhisper() {
+        if (!CONFIG.LOCAL_WHISPER || CONFIG.STT_ENDPOINT || whisperPromise) return;
+        let failed = false;
+        try { failed = localStorage.getItem(LS_SR_FAIL) === "1"; } catch (e) {}
+        if (failed || !SR) loadWhisper().catch(() => {});
+    }
+    async function blobTo16kMono(blob) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = actx || new AC();
+        const ab = await blob.arrayBuffer();
+        const decoded = await new Promise((res, rej) => {
+            const p = ctx.decodeAudioData(ab, res, rej);      // callback form: old Safari has no promise version
+            if (p && p.then) p.then(res, rej);
+        });
+        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        const off = new OAC(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
+        const src = off.createBufferSource();
+        src.buffer = decoded;
+        src.connect(off.destination);
+        src.start(0);
+        const rendered = await new Promise((res, rej) => {
+            const p = off.startRendering();
+            if (p && p.then) p.then(res, rej); else off.oncomplete = e => res(e.renderedBuffer);
+        });
+        return rendered.getChannelData(0);
+    }
+    async function transcribeLocal(blob) {
+        const audio = await blobTo16kMono(blob);
+        const asr = await loadWhisper(pct => {
+            if (!whisperReady && labelEl) labelEl.textContent = "در حال آماده‌سازی تبدیل صدا… " + faDigits(Math.round(pct)) + "٪";
+        });
+        if (labelEl) labelEl.textContent = "در حال تبدیل صدا به متن";
+        const out = await asr(audio, {
+            language: (curLang || "fa-IR").startsWith("en") ? "english" : "persian",
+            task: "transcribe",
+            chunk_length_s: 30,
+            stride_length_s: 5
+        });
+        return String((out && out.text) || "").trim();
     }
 
     /* ---------- placement: grows out of the bar, then opens wider ---------- */
@@ -4353,6 +4426,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     function startRecognition() {
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
         permOK = false; noRestart = false; lastShown = ""; speaking = false;
+        curLang = pickLang();
         if (SR) beginSegment();
     }
     function beginSegment() {
@@ -4501,7 +4575,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         if (window.self !== window.top && !SR_ONLY && !micSupported()) { openHint("صفحه داخل یک قاب (iframe) است و میکروفون ندارد\n(iframe)", 4200); return; }
 
         if (MOBILE) {
-            if (!SR) {
+            if (!SR && !canRecordEngine()) {
                 openHint(IS_INAPP ? "مرورگر داخل اپ تبدیل صدا به متن ندارد؛ لینک را در Safari یا Chrome باز کن"
                                   : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
                 return;
@@ -4597,6 +4671,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         }, 100);
         startLoop();
         startRecognition();
+        maybePreloadWhisper();
     }
 
     /* ---------- send: speech -> text -> (send) ---------- */
@@ -4630,13 +4705,25 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         await stopRecorder();
         parkMic();
         let text = normalizeFa(committed);
+        let engineErr = "";
+        const blob = recChunks.length ? new Blob(recChunks, { type: recMime || "audio/webm" }) : null;
+        const hasAudio = !!blob && blob.size > 1500;
 
-        if (CONFIG.STT_ENDPOINT && recChunks.length) {
+        // 1) your own server (most accurate)
+        if (hasAudio && CONFIG.STT_ENDPOINT) {
             try {
-                const blob = new Blob(recChunks, { type: recMime || "audio/webm" });
                 const remote = normalizeFa(await transcribeRemote(blob));
                 if (remote) text = remote;
-            } catch (e) { /* fall back to the browser text */ }
+            } catch (e) { engineErr = "server"; }
+        }
+        // 2) the browser's speech engine gave nothing (typical on iPhone) -> transcribe the recorded audio on the device
+        if (!text && hasAudio && CONFIG.LOCAL_WHISPER) {
+            try { if (SR) localStorage.setItem(LS_SR_FAIL, "1"); } catch (e) {}
+            try {
+                labelEl.textContent = "در حال آماده‌سازی تبدیل صدا…";
+                const local = normalizeFa(await transcribeLocal(blob));
+                if (local) text = local;
+            } catch (e) { engineErr = "local"; console.warn("NEUX local whisper failed:", e); }
         }
 
         const wait = Math.max(0, 1100 - (performance.now() - stopAt));   // let the contour animation breathe
@@ -4647,7 +4734,9 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         if (text) {
             await showResult(text);
         } else {
-            const msg = (!SR && !CONFIG.STT_ENDPOINT) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
+            const msg = engineErr === "local" ? "تبدیل صدا روی این دستگاه انجام نشد؛ اینترنت را بررسی کن و دوباره تلاش کن"
+                      : engineErr === "server" && !lastErr ? "سرور تبدیل صدا پاسخ نداد؛ دوباره تلاش کن"
+                      : (!SR && !CONFIG.STT_ENDPOINT && !CONFIG.LOCAL_WHISPER) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
                       : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
                       : lastErr === "audio-capture" ? "میکروفون در دسترس نیست"
                       : lastErr === "recording-failed" ? "ضبط صدا در این مرورگر شروع نشد؛ مجوز میکروفون را بررسی کن و دوباره تلاش کن"
