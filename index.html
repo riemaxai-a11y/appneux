@@ -7,14 +7,6 @@
 
 
 
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3628,20 +3620,13 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     animation: vspinRot 1.55s cubic-bezier(.55,.08,.45,.92) infinite .42s;
 }
 .voice-panel.is-thinking .voice-spinner circle { animation: vspinDash 1.55s ease-in-out infinite .42s; }
-@keyframes vspinRot {
-    0%   { transform: rotate(0deg) scale(.92); }
-    50%  { transform: rotate(180deg) scale(1.08); }
-    100% { transform: rotate(360deg) scale(.92); }
-}
-.voice-panel.is-thinking .voice-spinner {
-    filter: drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 2px 7px rgba(20,105,220,.28));
-}
+@keyframes vspinRot { from { rotate: 0deg; } to { rotate: 360deg; } }
 @keyframes vspinDash {
     0%   { stroke-dasharray: 6 100;  stroke-dashoffset: 0; }
     50%  { stroke-dasharray: 64 100; stroke-dashoffset: -16; }
     100% { stroke-dasharray: 6 100;  stroke-dashoffset: -98; }
 }
-.voice-panel.is-thinking .voice-send > svg:not(.voice-spinner) { animation: voicePlaneFly .62s cubic-bezier(.5,0,.3,1) both; }
+.voice-panel.is-thinking .voice-send svg { animation: voicePlaneFly .62s cubic-bezier(.5,0,.3,1) both; }
 @keyframes voicePlaneFly {
     0%   { transform: none; opacity: 1; filter: none; }
     22%  { transform: translate(-3px,3px) rotate(-6deg) scale(.9); opacity: 1; filter: none; }
@@ -3658,17 +3643,15 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
 
 /* ---- center meta: red dot + timer + live words ---- */
 .voice-meta {
-    flex: 0 1 190px;
-    width: 190px;
-    max-width: 190px;
-    min-width: 126px;
+    flex: 1 1 auto;
+    min-width: 0;
     height: 48px;
-    padding: 0 11px;
+    padding: 0 16px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 10px;
     border-radius: 24px;
     font-size: 15px;
     font-weight: 600;
@@ -3696,24 +3679,56 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     100% { box-shadow: 0 0 0 0 rgba(255,59,92,0);  transform: scale(1); }
 }
 .voice-timer {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    min-width: 76px;
+    min-height: 34px;
+    padding: 6px 11px 5px;
     display: inline-flex;
-    align-items: baseline;
-    direction: ltr;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.92);
+    background: linear-gradient(145deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.58) 48%, rgba(235,229,255,.40) 100%);
+    box-shadow:
+        0 7px 18px -5px rgba(58,45,125,.22),
+        0 2px 5px rgba(48,37,105,.08),
+        0 0 0 .5px rgba(119,101,184,.12),
+        inset 0 1.2px 1px rgba(255,255,255,.98),
+        inset 0 -1px 2px rgba(93,76,150,.10),
+        inset 1px 0 2px rgba(255,255,255,.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.75);
+    backdrop-filter: blur(18px) saturate(1.75);
+    font-family: Arial, "Helvetica Neue", sans-serif !important;
     font-size: 18px;
     font-weight: 700;
-    letter-spacing: .2px;
-    color: rgba(18,16,28,.92);
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1;
+    line-height: 1;
+    letter-spacing: .25px;
+    color: rgba(18,16,28,.94);
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    text-shadow: 0 1px 0 rgba(255,255,255,.8);
 }
+.voice-timer::before {
+    content: "";
+    position: absolute;
+    inset: 1px 2px auto;
+    height: 48%;
+    border-radius: 12px 12px 50% 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,0));
+    pointer-events: none;
+    z-index: 0;
+}
+.voice-timer > * { position: relative; z-index: 1; }
 .vt-d {
     display: inline-block;
     min-width: .62em;
     text-align: center;
 }
-.vt-hundreds { display: none; }
-.voice-timer.has-hundreds .vt-hundreds { display: inline-block; }
 .vt-d.roll { animation: vtRoll .3s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes vtRoll { from { transform: translateY(52%); opacity: 0; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
 .vt-c { display: inline-block; padding: 0 1px; opacity: .55; transform: translateY(-1px); }
@@ -4019,7 +4034,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             </button>
 
             <div class="voice-meta" id="voiceMeta" role="status" aria-live="polite">
-                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط به ثانیه"><span class="vt-d vt-hundreds">۰</span><span class="vt-d">۰</span><span class="vt-d">۰</span><span class="vt-t"><span class="vt-d vt-decimal">٫</span><span class="vt-d">۰</span></span></span>
+                <span class="voice-dot"></span>
+                <span class="voice-timer" id="voiceTimer" dir="ltr" aria-label="مدت ضبط"><span class="vt-d">0</span><span class="vt-c">:</span><span class="vt-d">0</span><span class="vt-d">0</span><span class="vt-t"><span class="vt-d">.</span><span class="vt-d">0</span></span></span>
                 <span class="voice-live" id="voiceLive"></span>
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
@@ -4052,7 +4068,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 120000,    // keep the granted mic "warm" this long after a recording (0 = release at once)
         MAX_RECORD_SEC: 300,    // auto-stop
-        STT_ENDPOINT: ""        // آماده اتصال در آینده: آدرس بک‌اند تبدیل گفتار به متن را اینجا قرار بده؛ کلید API فقط روی سرور بماند. POST multipart: file + language؛ پاسخ JSON: {text: "..."}
+        STT_ENDPOINT: ""        // optional: your server (Whisper etc.). POST multipart "file" + "language", returns {"text": "..."}
     };
 
     const bar     = document.getElementById("chatBar");
@@ -4100,25 +4116,22 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     const IS_ANDROID = /Android/i.test(UA);
     const IS_INAPP = /(FBAN|FBAV|Instagram|Telegram|Line\/|; wv\)|Snapchat|TikTok)/i.test(UA);
     const MOBILE = IS_IOS || IS_ANDROID || (window.matchMedia && matchMedia("(pointer: coarse)").matches);
-    // Phones: the speech recognizer must be the ONLY thing holding the mic (a second capture breaks it on Android and iOS).
+    // Some embedded mobile browsers expose speech recognition without full media APIs.
     const SR_ONLY = MOBILE && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     let speaking = false;
 
-    // Keep Persian digit mapping for transcript normalization; timer uses Latin digits.
     const FA = "۰۱۲۳۴۵۶۷۸۹";
-    const faDigits = s => String(s);
-    const fmt = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+    const faDigits = s => String(s).replace(/\d/g, d => FA[d]);
+    const fmt = sec => faDigits(Math.floor(sec / 60)) + ":" + faDigits(String(Math.floor(sec % 60)).padStart(2, "0"));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     let tShown = ["", "", "", "", ""];
     function renderTimer(ms, force) {
         ms = Math.max(0, ms);
-        const tenths = Math.floor(ms / 100);
-        const sec = Math.floor(tenths / 10);
-        const hundreds = Math.floor(sec / 100);
-        const vals = [hundreds % 10, Math.floor((sec % 100) / 10), sec % 10, null, tenths % 10];
-        if (timerEl) timerEl.classList.toggle("has-hundreds", sec >= 100);
+        const total = Math.floor(ms / 100) / 10;                 // exact tenths
+        const sec = Math.floor(total);
+        const vals = [Math.floor(sec / 60) % 10, Math.floor((sec % 60) / 10), sec % 10, null, Math.floor(ms / 100) % 10];
         for (let i = 0; i < 5; i++) {
-            if (i === 3) { if (force) tDigits[3].textContent = "٫"; continue; }
+            if (i === 3) { if (force) tDigits[3].textContent = "."; continue; }
             const ch = String(vals[i]);
             if (tShown[i] === ch && !force) continue;
             tShown[i] = ch;
@@ -4210,14 +4223,14 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     /* ---------- optional recorder (only needed for server-side STT) ---------- */
     function startRecorder(s) {
         recChunks = []; mr = null; recMime = "";
-        // Record the actual microphone stream even when remote transcription is disabled.
-        if (!CONFIG.STT_ENDPOINT || typeof MediaRecorder === "undefined" || !s) return;
+        if (!s || typeof MediaRecorder === "undefined") return;
         try {
             const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
             const mime = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
             mr = new MediaRecorder(s, mime ? { mimeType: mime } : undefined);
             recMime = mr.mimeType || mime || "";
             mr.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+            mr.onerror = () => { lastErr = "recording-failed"; };
             mr.start(250);
         } catch (e) { mr = null; }
     }
@@ -4377,6 +4390,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
 
     function startRecognition() {
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
+        permOK = false; noRestart = false; lastShown = ""; speaking = false;
         if (SR) beginSegment();
     }
     function beginSegment() {
@@ -4386,7 +4400,11 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             rec.continuous = true;
             rec.interimResults = true;
             rec.maxAlternatives = 1;
+            rec.onaudiostart = () => { permOK = true; };
+            rec.onspeechstart = () => { speaking = true; };
+            rec.onspeechend = () => { speaking = false; };
             rec.onresult = e => {
+                permOK = true; lastErr = "";
                 // rebuild from every result of this segment (immune to the Android duplicate-result quirk)
                 let f = "", it = "";
                 for (let i = 0; i < e.results.length; i++) {
@@ -4398,16 +4416,20 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
                 renderLive();
             };
             rec.onerror = e => {
-                lastErr = e.error || "";
-                // Speech recognition permission is separate from microphone permission.
-                // Keep the live recorder running if STT is blocked; never falsely say the mic was denied.
-                if (lastErr === "not-allowed" || lastErr === "service-not-allowed") {
-                    try { if (rec) rec.stop(); } catch (e) {}
+                const er = e.error || "";
+                if (er === "aborted") return;
+                lastErr = er;
+                if (er === "not-allowed" || er === "service-not-allowed") {
+                    // Microphone permission is checked separately with getUserMedia.
+                    // A Web Speech denial here usually means its speech service is
+                    // unavailable, not that the microphone permission was denied.
+                    noRestart = true;
+                    if (!permOK && er === "service-not-allowed") lastErr = "service-not-allowed";
                 }
             };
             rec.onend = () => {
                 commitSeg();
-                const fatal = lastErr === "not-allowed" || lastErr === "service-not-allowed" || lastErr === "network" || lastErr === "audio-capture" || lastErr === "language-not-supported";
+                const fatal = noRestart || lastErr === "not-allowed" || lastErr === "service-not-allowed" || lastErr === "network" || lastErr === "audio-capture" || lastErr === "language-not-supported";
                 if (state === "recording" && !stopRequested && !fatal && restarts < 80) {
                     restarts++;
                     setTimeout(() => { if (state === "recording" && !stopRequested) beginSegment(); }, 60);   // Chrome ends the session after silence
@@ -4503,49 +4525,92 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     }
 
     /* ---------- start: permission FIRST (inside the tap), then the panel opens ---------- */
-    async function start() {
+    function start() {
         if (state !== "idle" || bar.classList.contains("has-text")) return;
         if (performance.now() - closedAt < 650) return;
-        state = "arming";
         lockInput(true);
+
+        if (location.protocol === "file:" || location.protocol === "content:") {
+            openHint("صفحه باید از روی یک آدرس https باز شود، نه به‌صورت فایل\n(" + location.protocol + ")", 4200); return;
+        }
+        if (!window.isSecureContext) { openHint("برای استفاده از میکروفون، صفحه باید با https باز شود\n(insecure)", 4200); return; }
+        if (window.self !== window.top && !SR_ONLY && !micSupported()) { openHint("صفحه داخل یک قاب (iframe) است و میکروفون ندارد\n(iframe)", 4200); return; }
+
+        if (MOBILE) {
+            if (!SR) {
+                openHint(IS_INAPP ? "مرورگر داخل اپ تبدیل صدا به متن ندارد؛ لینک را در Safari یا Chrome باز کن"
+                                  : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
+                return;
+            }
+
+            // Ask for microphone permission first, then keep this stream alive for
+            // the recording session. MediaRecorder captures the real audio while
+            // SpeechRecognition supplies live text when the browser supports it.
+            if (!micSupported()) {
+                openRecording(null);
+                return;
+            }
+            state = "arming";
+            bar.classList.add("voice-arming");
+            clearTimeout(armTimer);
+            armTimer = setTimeout(() => {
+                if (state === "arming") {
+                    state = "idle";
+                    bar.classList.remove("voice-arming");
+                    lockInput(false);
+                }
+            }, 20000);
+
+            navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            }).then(permissionStream => {
+                clearTimeout(armTimer);
+                if (state !== "arming") {
+                    permissionStream.getTracks().forEach(track => track.stop());
+                    return;
+                }
+                try { localStorage.setItem(LS_KEY, "1"); } catch (e) {}
+                openRecording(permissionStream);
+            }).catch(err => {
+                clearTimeout(armTimer);
+                if (state !== "arming") return;
+                bar.classList.remove("voice-arming");
+                const n = err && err.name;
+                const msg = (n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError")
+                    ? "اجازه میکروفون داده نشد؛ مجوز Microphone را در تنظیمات سایت روی Allow بگذار"
+                    : n === "NotFoundError" ? "میکروفونی روی دستگاه پیدا نشد"
+                    : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است؛ آن برنامه را ببند و دوباره امتحان کن"
+                    : "دسترسی به میکروفون ممکن نشد؛ صفحه را با HTTPS باز کن و دوباره امتحان کن";
+                openHint(msg + "\n(" + (n || "microphone-error") + ")", 4200);
+            });
+            return;
+        }
+
         ensureCtx();
+        if (!micSupported()) { openHint("این مرورگر به میکروفون دسترسی نمی‌دهد", 2600); return; }
 
-        if (!micSupported()) {
-            openHint("این مرورگر به میکروفون دسترسی نمی‌دهد", 2600);
-            return;
-        }
-
-        // getUserMedia must be called immediately from the user's tap.
-        // Do not await Permissions API first: on iOS/Safari that can lose
-        // the user-activation gesture and prevent the native permission prompt.
-        if (window.isSecureContext === false && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-            openHint("برای فعال‌شدن میکروفون، برنامه باید با آدرس امن HTTPS باز شود", 3600);
-            return;
-        }
-
+        state = "arming";
         bar.classList.add("voice-arming");
-        // Reveal the recorder immediately; getUserMedia is still invoked synchronously
-        // in this same tap handler so the browser can show its native permission prompt.
-        openPanel(true);
-        labelEl.textContent = "در انتظار اجازهٔ میکروفون";
-        panel.classList.add("is-hint", "is-hint-only");
-        let s;
-        try {
-            const micRequest = acquireMic(); // starts getUserMedia synchronously in this tap
-            s = await micRequest;
-        } catch (err) {
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => {            // prompt ignored / never answered
+            if (state === "arming") { state = "idle"; bar.classList.remove("voice-arming"); lockInput(false); }
+        }, 20000);
+
+        acquireMic().then(s => {
+            clearTimeout(armTimer);
+            if (state !== "arming") { s.getTracks().forEach(t => t.stop()); return; }   // cancelled meanwhile
+            openRecording(s);
+        }).catch(err => {
+            clearTimeout(armTimer);
+            if (state !== "arming") return;
             bar.classList.remove("voice-arming");
             const n = err && err.name;
-            const msg = (n === "NotAllowedError" || n === "SecurityError")
-                      ? "اجازهٔ میکروفون را در پیام گوشی تأیید کن؛ اگر قبلاً ردش کردی، از تنظیمات سایت فعالش کن"
+            const msg = (n === "NotAllowedError" || n === "SecurityError") ? "دسترسی میکروفون بسته است؛ از تنظیمات مرورگر فعالش کن"
                       : n === "NotFoundError" ? "میکروفونی پیدا نشد"
                       : n === "NotReadableError" ? "میکروفون در اختیار برنامه دیگری است"
-                      : "راه‌اندازی میکروفون ممکن نشد؛ اتصال امن HTTPS را بررسی کن";
-            openHint(msg, 3600);
-            return;
-        }
-        if (state !== "arming") { s.getTracks().forEach(t => t.stop()); return; }   // cancelled while the prompt was up
-        openRecording(s);
+                      : "راه‌اندازی میکروفون ممکن نشد";
+            openHint(msg, 2800);
+        });
     }
 
     function openRecording(s) {
@@ -4620,6 +4685,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             const msg = (!SR && !CONFIG.STT_ENDPOINT) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
                       : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
                       : lastErr === "audio-capture" ? "میکروفون در دسترس نیست"
+                      : lastErr === "recording-failed" ? "ضبط صدا در این مرورگر شروع نشد؛ مجوز میکروفون را بررسی کن و دوباره تلاش کن"
                       : lastErr === "service-not-allowed" || lastErr === "not-allowed" ? "مجوز میکروفون برقرار است، اما سرویس تشخیص گفتار این مرورگر اجازه اجرا نداد؛ Safari یا Chrome را امتحان کن"
                       : lastErr === "language-not-supported" ? "زبان فارسی روی این دستگاه پشتیبانی نمی‌شود"
                       : "صدایی تشخیص داده نشد";
@@ -4813,40 +4879,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     .attachment-panel,
     .attachment-panel.is-open { border-radius: 27px !important; }
     .attachment-panel .attachment-option { border-radius: 19px !important; }
-}
-/* ===== Refined liquid-glass timer capsule ===== */
-.voice-meta {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.88) !important;
-    background:
-        linear-gradient(145deg, rgba(255,255,255,.74), rgba(255,255,255,.34)) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
-    backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
-    box-shadow:
-        0 2px 5px rgba(37,29,67,.055),
-        0 10px 24px -8px rgba(49,37,91,.18),
-        0 22px 44px -18px rgba(112,91,170,.22),
-        inset 0 1.5px 1px rgba(255,255,255,.98),
-        inset 0 7px 16px -8px rgba(255,255,255,.95),
-        inset 0 -1px 2px rgba(108,91,150,.10) !important;
-}
-.voice-meta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,255,255,.52), transparent 58%);
-}
-.voice-timer, .vt-d {
-    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
-    font-variant-numeric: lining-nums tabular-nums !important;
-    font-feature-settings: "lnum" 1, "tnum" 1 !important;
-    direction: ltr !important;
-    unicode-bidi: isolate;
 }
 </style>
 
