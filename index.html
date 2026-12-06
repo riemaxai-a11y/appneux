@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -3053,16 +3057,10 @@ document.querySelectorAll(".menu-box").forEach(box => {
     const plus = document.getElementById("plusButton");
 
     let sending = false;
-    let loading = false;
-
-    // spinner that replaces the send arrow while a message is on its way
-    action.insertAdjacentHTML("beforeend",
-        '<svg class="ic ic-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>');
 
     function sync() {
         const text = input.value.trim();
-        // keep the blue send circle while loading, even though the box is already empty
-        bar.classList.toggle("has-text", text.length > 0 || loading);
+        bar.classList.toggle("has-text", text.length > 0);
 
         // Follow the first letter: English starts left, Persian/Arabic starts right.
         // Ignore spaces, punctuation and digits when choosing the writing direction.
@@ -3073,76 +3071,26 @@ document.querySelectorAll(".menu-box").forEach(box => {
         input.style.setProperty("text-align", rtl ? "right" : "left", "important");
 
         const has = text.length > 0;
-        const label = loading ? "در حال ارسال" : has ? "ارسال" : "ضبط صدا";
-        action.setAttribute("aria-label", label);
-        action.title = label;
+        action.setAttribute("aria-label", has ? "ارسال" : "ضبط صدا");
+        action.title = has ? "ارسال" : "ضبط صدا";
 
         if (has) action.classList.remove("recording");
     }
 
-    function setLoading(on) {
-        sending = on;
-        loading = on;
-        bar.classList.toggle("is-loading", on);
-        action.setAttribute("aria-busy", on ? "true" : "false");
-        sync();
-    }
-
-    /* error notification (top, under the navbar) */
-    let toastEl = null, toastTimer = 0;
-    function showToast(message) {
-        if (!toastEl) {
-            toastEl = document.createElement("div");
-            toastEl.className = "neux-toast";
-            toastEl.setAttribute("role", "alert");
-            toastEl.setAttribute("aria-live", "assertive");
-            toastEl.innerHTML = '<span class="ti" aria-hidden="true">!</span><span class="tx"></span>';
-            toastEl.addEventListener("click", () => toastEl.classList.remove("show"));
-            document.body.appendChild(toastEl);
-        }
-        toastEl.querySelector(".tx").textContent = message;
-        clearTimeout(toastTimer);
-        toastEl.classList.remove("show");
-        void toastEl.offsetWidth;
-        toastEl.classList.add("show");
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 4000);
-    }
-    window.NEUXToast = showToast;
-
-    /* Send: the arrow turns into a spinning, breathing circle until the answer/request is done.
-       Connect your AI like this:
-           window.NEUXOnSend = async (text) => { await callYourAI(text); };
-       The circle keeps spinning until that promise finishes (or fails). */
     function send() {
-        const text = input.value.trim();
-        if (sending || !text) return;
-        setLoading(true);
-        input.value = "";
-        sync();
-        resizeComposer();
+        if (sending || !input.value.trim()) return;
+        sending = true;
 
-        const t0 = performance.now();
-        let result;
-        try {
-            if (typeof window.NEUXOnSend === "function") {
-                result = window.NEUXOnSend(text);
-            } else {
-                // DEMO (no AI connected yet): spin for 3 seconds, then fail with an error notification
-                result = new Promise((_, reject) => setTimeout(() => reject(new Error("demo")), 3000));
-            }
-        } catch (e) { result = Promise.reject(e); }
+        bar.classList.add("sending");
 
-        Promise.resolve(result)
-            .catch(e => {
-                console.error(e);
-                showToast((e && e.userMessage) || "ارسال پیام انجام نشد؛ لطفاً دوباره تلاش کن");
-            })
-            .then(() => {
-                const left = Math.max(0, 900 - (performance.now() - t0));   // always visible long enough to notice
-                setTimeout(() => setLoading(false), left);
-            });
+        setTimeout(() => {
+            input.value = "";
+            bar.classList.remove("sending");
+            sync();
+            resizeComposer();
+            sending = false;
+        }, 400);
     }
-    window.NEUXSetLoading = setLoading;
 
     const mobileComposer = window.matchMedia("(max-width: 600px)");
     const baseBarHeight = () => mobileComposer.matches ? 54 : 56;
@@ -3217,7 +3165,6 @@ document.querySelectorAll(".menu-box").forEach(box => {
     action.addEventListener("click", () => {
         // ignore taps while the recorder is open / just closed (no click-through to the bar below)
         if (window.NEUXVoice && window.NEUXVoice.shielded()) return;
-        if (sending) return;                         // a message is on its way
 
         if (bar.classList.contains("has-text")) {
             send();
@@ -4090,12 +4037,8 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         LANG: "fa-IR",          // speech language (switches to en-US when the box already holds only English)
         MIC_WARM_MS: 0,         // release every microphone track as soon as recording ends
         MAX_RECORD_SEC: 300,    // auto-stop
-        STT_ENDPOINT: "",       // BEST quality: your server (see neux-stt-worker.js). POST multipart "file" + "language", returns {"text": "..."}
-        LOCAL_WHISPER: true,    // fallback with no server: Whisper runs inside the phone when the browser's own speech engine gives nothing
-        WHISPER_MODEL: "onnx-community/whisper-base",   // "onnx-community/whisper-small" = more accurate Persian, bigger download
-        TRANSFORMERS_URL: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1"
+        STT_ENDPOINT: ""        // optional: your server (Whisper etc.). POST multipart "file" + "language", returns {"text": "..."}
     };
-    const LS_SR_FAIL = "neux.sr.failed";
 
     const bar     = document.getElementById("chatBar");
     const input   = document.getElementById("chatInput");
@@ -4134,7 +4077,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     let actx = null, srcNode = null, analyser = null, buf = null, usingMic = false;
     let stream = null, warm = null;
     let rec = null, committed = "", segFinal = "", segInterim = "", lastErr = "", stopRequested = false, resolved = false, restarts = 0;
-    let mr = null, recChunks = [], recMime = "", curLang = "fa-IR";
+    let mr = null, recChunks = [], recMime = "";
     let startedAt = 0, timerId = 0, stopAt = 0, thinkTimer = 0, closedAt = 0;
     let session = 0, lastH = [], speechPulse = 0, permOK = false, noRestart = false, armTimer = 0;
     const UA = navigator.userAgent || "";
@@ -4266,7 +4209,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         const ext = /mp4/.test(recMime) ? "m4a" : /ogg/.test(recMime) ? "ogg" : "webm";
         const fd = new FormData();
         fd.append("file", blob, "voice." + ext);
-        fd.append("language", (curLang || "fa-IR").slice(0, 2));
+        fd.append("language", "fa");
         const ctl = new AbortController();
         const to = setTimeout(() => ctl.abort(), 30000);
         try {
@@ -4275,89 +4218,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
             const j = await r.json();
             return String(j.text || "").trim();
         } finally { clearTimeout(to); }
-    }
-
-    /* ---------- fallback: Whisper inside the browser (no server, works when the phone's speech engine fails) ---------- */
-    let whisperPromise = null, whisperReady = false;
-    function canRecordEngine() {
-        return typeof MediaRecorder !== "undefined" && !!(CONFIG.STT_ENDPOINT || CONFIG.LOCAL_WHISPER);
-    }
-    function loadWhisper(onPct) {
-        if (!whisperPromise) {
-            const files = {};
-            const base = CONFIG.TRANSFORMERS_URL;
-            const libs = [base, base + "/dist/transformers.min.js", base.replace("cdn.jsdelivr.net/npm", "unpkg.com") + "/dist/transformers.min.js"];
-            const hosts = ["https://huggingface.co/", "https://hf-mirror.com/"];   // second one is a mirror for places where the first is blocked
-            whisperPromise = (async () => {
-                let tf = null, lastE = null;
-                for (const u of libs) { try { tf = await import(u); break; } catch (e) { lastE = e; } }
-                if (!tf) throw lastE || new Error("library-load-failed");
-                tf.env.allowLocalModels = false;
-                for (const h of hosts) {
-                    try {
-                        tf.env.remoteHost = h;
-                        Object.keys(files).forEach(k => delete files[k]);
-                        const asr = await tf.pipeline("automatic-speech-recognition", CONFIG.WHISPER_MODEL, {
-                            dtype: "q8",
-                            device: "wasm",
-                            progress_callback: p => {
-                                if (!p || !onPct) return;
-                                if (p.status === "progress" && p.file) {
-                                    files[p.file] = p.progress || 0;
-                                    const v = Object.values(files);
-                                    onPct(v.reduce((x, y) => x + y, 0) / v.length);
-                                }
-                            }
-                        });
-                        whisperReady = true;
-                        return asr;
-                    } catch (e) { lastE = e; }
-                }
-                throw lastE || new Error("model-load-failed");
-            })().catch(e => { whisperPromise = null; throw e; });
-        }
-        return whisperPromise;
-    }
-    // Start downloading the model quietly while the person is talking (it is cached afterwards, so this happens once).
-    function maybePreloadWhisper() {
-        if (!CONFIG.LOCAL_WHISPER || CONFIG.STT_ENDPOINT || whisperPromise) return;
-        let failed = false;
-        try { failed = localStorage.getItem(LS_SR_FAIL) === "1"; } catch (e) {}
-        if (MOBILE || failed || !SR) loadWhisper().catch(() => {});
-    }
-    async function blobTo16kMono(blob) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = actx || new AC();
-        const ab = await blob.arrayBuffer();
-        const decoded = await new Promise((res, rej) => {
-            const p = ctx.decodeAudioData(ab, res, rej);      // callback form: old Safari has no promise version
-            if (p && p.then) p.then(res, rej);
-        });
-        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-        const off = new OAC(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
-        const src = off.createBufferSource();
-        src.buffer = decoded;
-        src.connect(off.destination);
-        src.start(0);
-        const rendered = await new Promise((res, rej) => {
-            const p = off.startRendering();
-            if (p && p.then) p.then(res, rej); else off.oncomplete = e => res(e.renderedBuffer);
-        });
-        return rendered.getChannelData(0);
-    }
-    async function transcribeLocal(blob) {
-        const audio = await blobTo16kMono(blob);
-        const asr = await loadWhisper(pct => {
-            if (!whisperReady && labelEl) labelEl.textContent = "در حال آماده‌سازی تبدیل صدا… " + faDigits(Math.round(pct)) + "٪";
-        });
-        if (labelEl) labelEl.textContent = "در حال تبدیل صدا به متن";
-        const out = await asr(audio, {
-            language: (curLang || "fa-IR").startsWith("en") ? "english" : "persian",
-            task: "transcribe",
-            chunk_length_s: 30,
-            stride_length_s: 5
-        });
-        return String((out && out.text) || "").trim();
     }
 
     /* ---------- placement: grows out of the bar, then opens wider ---------- */
@@ -4497,7 +4357,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     function startRecognition() {
         committed = ""; segFinal = ""; segInterim = ""; lastErr = ""; stopRequested = false; resolved = false; restarts = 0;
         permOK = false; noRestart = false; lastShown = ""; speaking = false;
-        curLang = pickLang();
         if (SR) beginSegment();
     }
     function beginSegment() {
@@ -4646,7 +4505,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         if (window.self !== window.top && !SR_ONLY && !micSupported()) { openHint("صفحه داخل یک قاب (iframe) است و میکروفون ندارد\n(iframe)", 4200); return; }
 
         if (MOBILE) {
-            if (!SR && !canRecordEngine()) {
+            if (!SR) {
                 openHint(IS_INAPP ? "مرورگر داخل اپ تبدیل صدا به متن ندارد؛ لینک را در Safari یا Chrome باز کن"
                                   : "این مرورگر تبدیل صدا به متن ندارد؛ از Safari (آیفون) یا Chrome (اندروید) استفاده کن\n(no-SpeechRecognition)", 4600);
                 return;
@@ -4742,7 +4601,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         }, 100);
         startLoop();
         startRecognition();
-        maybePreloadWhisper();
     }
 
     /* ---------- send: speech -> text -> (send) ---------- */
@@ -4776,25 +4634,13 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         await stopRecorder();
         parkMic();
         let text = normalizeFa(committed);
-        let engineErr = "";
-        const blob = recChunks.length ? new Blob(recChunks, { type: recMime || "audio/webm" }) : null;
-        const hasAudio = !!blob && blob.size > 1500;
 
-        // 1) your own server (most accurate)
-        if (hasAudio && CONFIG.STT_ENDPOINT) {
+        if (CONFIG.STT_ENDPOINT && recChunks.length) {
             try {
+                const blob = new Blob(recChunks, { type: recMime || "audio/webm" });
                 const remote = normalizeFa(await transcribeRemote(blob));
                 if (remote) text = remote;
-            } catch (e) { engineErr = "server"; }
-        }
-        // 2) the browser's speech engine gave nothing (typical on iPhone) -> transcribe the recorded audio on the device
-        if (!text && hasAudio && CONFIG.LOCAL_WHISPER) {
-            try { if (SR) localStorage.setItem(LS_SR_FAIL, "1"); } catch (e) {}
-            try {
-                labelEl.textContent = "در حال آماده‌سازی تبدیل صدا…";
-                const local = normalizeFa(await transcribeLocal(blob));
-                if (local) text = local;
-            } catch (e) { engineErr = "local"; console.warn("NEUX local whisper failed:", e); }
+            } catch (e) { /* fall back to the browser text */ }
         }
 
         const wait = Math.max(0, 1100 - (performance.now() - stopAt));   // let the contour animation breathe
@@ -4805,9 +4651,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         if (text) {
             await showResult(text);
         } else {
-            const msg = engineErr === "local" ? "تبدیل صدا روی این دستگاه انجام نشد؛ اینترنت را بررسی کن و دوباره تلاش کن"
-                      : engineErr === "server" && !lastErr ? "سرور تبدیل صدا پاسخ نداد؛ دوباره تلاش کن"
-                      : (!SR && !CONFIG.STT_ENDPOINT && !CONFIG.LOCAL_WHISPER) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
+            const msg = (!SR && !CONFIG.STT_ENDPOINT) ? "تبدیل گفتار به متن در این مرورگر پشتیبانی نمی‌شود"
                       : lastErr === "network" ? "برای تبدیل صدا به متن، اینترنت لازم است"
                       : lastErr === "audio-capture" ? "میکروفون در دسترس نیست"
                       : lastErr === "recording-failed" ? "ضبط صدا در این مرورگر شروع نشد؛ مجوز میکروفون را بررسی کن و دوباره تلاش کن"
@@ -5204,105 +5048,6 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
   if (document.activeElement === input) startTracking();
 })();
 </script>
-
-
-<style id="neux-send-spinner">
-/* send -> spinning, breathing circle while the message is being sent */
-html body #chatBar .chat-action .ic-spin {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 26px;
-    height: 26px;
-    opacity: 0;
-    transform: scale(.4);
-    pointer-events: none;
-    filter: none;
-    transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
-}
-html body #chatBar .ic-spin circle {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-dasharray: 14 43;
-    transform-box: fill-box;
-    transform-origin: center;
-}
-html body #chatBar.is-loading .chat-action .ic-spin {
-    opacity: 1;
-    transform: scale(1);
-    animation: neuxSpinPulse 1.3s ease-in-out infinite .3s;
-}
-html body #chatBar.is-loading .ic-spin circle {
-    animation: neuxSpinRot .9s linear infinite, neuxSpinArc 1.3s ease-in-out infinite;
-}
-html body #chatBar.is-loading .chat-action .ic-send,
-html body #chatBar.is-loading .chat-action .ic-mic {
-    opacity: 0 !important;
-    animation: none !important;
-    transform: scale(.4) !important;
-    filter: blur(3px) !important;
-    transition-duration: .2s !important;
-}
-@keyframes neuxSpinRot { to { transform: rotate(360deg); } }
-@keyframes neuxSpinArc {
-    0%, 100% { stroke-dasharray: 10 47; }
-    50%      { stroke-dasharray: 36 21; }
-}
-@keyframes neuxSpinPulse {
-    0%, 100% { transform: scale(.72); }
-    50%      { transform: scale(1.18); }
-}
-@media (prefers-reduced-motion: reduce) {
-    html body #chatBar.is-loading .chat-action .ic-spin { animation: none; }
-}
-
-/* error notification */
-.neux-toast {
-    position: fixed;
-    left: 50%;
-    top: calc(env(safe-area-inset-top, 0px) + 76px);
-    z-index: 2147483001;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    direction: rtl;
-    max-width: min(360px, calc(100vw - 32px));
-    padding: 12px 16px;
-    border-radius: 20px;
-    background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
-    border: 1px solid rgba(255,255,255,.95);
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
-    backdrop-filter: blur(24px) saturate(1.6);
-    box-shadow: inset 0 1.5px 1px #fff, 0 12px 28px -10px rgba(40,30,90,.22);
-    color: #16121F;
-    font-size: 14px;
-    line-height: 1.7;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(-50%, calc(var(--neux-vv-top, 0px) - 14px), 0) scale(.96);
-    transition: opacity .3s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1);
-}
-.neux-toast.show {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate3d(-50%, var(--neux-vv-top, 0px), 0) scale(1);
-}
-.neux-toast .ti {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #ff4d6d;
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1;
-}
-</style>
 
 </body>
 </html>
