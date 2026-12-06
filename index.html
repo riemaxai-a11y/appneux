@@ -2,9 +2,6 @@
 
 
 
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -4849,6 +4846,54 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
     .attachment-panel,
     .attachment-panel.is-open { border-radius: 27px !important; }
     .attachment-panel .attachment-option { border-radius: 19px !important; }
+}
+</style>
+
+
+
+<style id="neux-v50-soft-voice-and-keyboard-nav">
+/* v50: keep the recorder morph pill-shaped instead of briefly forming a square. */
+.voice-panel {
+    border-radius: 999px !important;
+    background-clip: padding-box !important;
+}
+.voice-panel.is-on {
+    border-radius: 999px !important;
+    transition: transform .58s cubic-bezier(.22,.82,.22,1), border-radius .72s cubic-bezier(.22,.8,.2,1), opacity 0s, visibility 0s !important;
+}
+.voice-panel.is-on.is-open {
+    border-radius: 38px !important;
+    transition: transform .95s cubic-bezier(.22,1.08,.36,1), border-radius .72s cubic-bezier(.22,.8,.2,1), opacity 0s, visibility 0s !important;
+}
+
+/* A slightly narrower, more delicate timer/status capsule. */
+.voice-meta {
+    max-width: 320px !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    gap: 6px !important;
+}
+
+/* Keep the upper navigation visible and tappable while the mobile keyboard is open. */
+@media (max-width: 900px) {
+    html.keyboard-open .top-menu {
+        position: fixed !important;
+        top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        z-index: 1450 !important;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+    }
+    html.keyboard-open .top-menu > .menu-box:not(.chat-bar) {
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+    }
 }
 </style>
 
