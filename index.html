@@ -3082,12 +3082,31 @@ document.querySelectorAll(".menu-box").forEach(box => {
         if (sending || (!hasMessage && !hasFiles)) return;
         // Pre-registration gate: preserve the draft and attachments; do not send or clear them.
         const gate = document.getElementById("neuxRegistrationWelcome");
-        if (gate) {
-            gate.classList.add("is-open");
-            gate.setAttribute("aria-hidden", "false");
-            document.body.classList.add("neux-registration-open");
-            const close = gate.querySelector("[data-registration-close]");
-            if (close) close.focus({ preventScroll: true });
+        if (gate && !gate.classList.contains("is-open") && !gate._opening) {
+            // On phones the keyboard is usually open when "send" is tapped. Close it first and wait until the
+            // viewport has settled, otherwise the sheet is placed against a half-resized viewport and the page locks.
+            const openGate = () => {
+                gate._opening = false;
+                gate.classList.add("is-open");
+                gate.setAttribute("aria-hidden", "false");
+                document.body.classList.add("neux-registration-open");
+            };
+            const kbOpen = document.documentElement.classList.contains("keyboard-open") || document.activeElement === input;
+            if (kbOpen) {
+                gate._opening = true;
+                input.blur();
+                const vv = window.visualViewport;
+                let tries = 0;
+                const wait = () => {
+                    tries++;
+                    const settled = !vv || vv.height >= window.innerHeight - 40;
+                    if ((settled && tries > 2) || tries > 12) { requestAnimationFrame(openGate); return; }
+                    setTimeout(wait, 50);
+                };
+                setTimeout(wait, 50);
+            } else {
+                openGate();
+            }
         }
     }
 
@@ -5329,14 +5348,15 @@ html body #chatBar.menu-box.chat-bar.has-attachments {
     z-index: 9999;
     width: 100%;
     height: min(66vh, 700px);
+    height: min(66dvh, 700px);
     min-height: 440px;
     display: flex;
     align-items: stretch;
     justify-content: center;
     padding: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -5508,11 +5528,11 @@ html body #chatBar.menu-box.chat-bar.has-attachments {
 /* ---- smooth, bouncy closing ---- */
 #neuxRegistrationWelcome.is-closing {
     opacity: 1; visibility: visible; pointer-events: none; transition: none;
-    animation: neuxSheetOut .78s linear forwards;
+    animation: neuxSheetOut 1s linear forwards;
 }
 @keyframes neuxSheetOut {
     0%   { transform: translate3d(0,0,0);    animation-timing-function: cubic-bezier(.2,.75,.3,1); }
-    20%  { transform: translate3d(0,-18px,0); animation-timing-function: cubic-bezier(.6,0,.85,.45); }
+    18%  { transform: translate3d(0,-22px,0); animation-timing-function: cubic-bezier(.5,.05,.72,.5); }
     100% { transform: translate3d(0,106%,0); }
 }
 #neuxRegistrationWelcome.is-closing .neux-reg-grid { opacity: 0; transition: opacity .3s ease 0s; }
@@ -5523,19 +5543,20 @@ html body #chatBar.menu-box.chat-bar.has-attachments {
 #neuxRegistrationWelcome.is-closing .neux-reg-copy .l2 { animation-delay: .06s; }
 #neuxRegistrationWelcome.is-closing .neux-reg-start { animation-delay: .09s; }
 @keyframes neuxLineOut { from { opacity: 1; transform: none; filter: blur(0); } to { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(5px); } }
-#neuxRegistrationWelcome.is-closing .neux-reg-mascot { animation: neuxMascotBye .7s linear forwards; }
+#neuxRegistrationWelcome.is-closing .neux-reg-mascot { animation: neuxMascotBye .85s linear forwards; }
 @keyframes neuxMascotBye {
     0%   { transform: translateY(0) scale(1);          opacity: 1; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
     24%  { transform: translateY(-26px) scale(1.07,.96); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.5); }
     100% { transform: translateY(70px) scale(.62);       opacity: 0; }
 }
 
-body.neux-registration-open { overflow: hidden; }
+body.neux-registration-open { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+.neux-reg-start, .neux-reg-close { touch-action: manipulation; }
 /* Soft frosted-glass veil over the page behind the bottom sheet. */
 body::before {
     content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0; visibility: hidden;
     background: rgba(255,255,255,.22);
-    -webkit-backdrop-filter: blur(11px) saturate(.82); backdrop-filter: blur(11px) saturate(.82);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     transition: opacity .42s ease, visibility .42s ease;
 }
 body.neux-registration-open::before { opacity: 1; visibility: visible; }
@@ -5548,10 +5569,19 @@ body.neux-registration-open .top-menu {
   .neux-reg-close { top: 13px; left: 15px; width: 43px; height: 43px; }
   .neux-reg-start { min-height: 58px; }
 }
+@media (max-height: 760px) {
+  #neuxRegistrationWelcome { height: 70vh; height: 70dvh; min-height: 400px; }
+  .neux-reg-card { padding-top: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .neux-reg-title { font-size: clamp(24px, 6.8vw, 32px); margin-bottom: 6px; }
+  .neux-reg-copy { margin-bottom: 16px; line-height: 1.8; }
+  .neux-reg-start { min-height: 52px; }
+}
 @media (max-height: 650px) {
-  #neuxRegistrationWelcome { height: 72vh; min-height: 400px; }
-  .neux-reg-card { padding-top: 22px; }
-  .neux-reg-copy { line-height: 1.9; }
+  #neuxRegistrationWelcome { height: 78vh; height: 78dvh; min-height: 380px; }
+  .neux-reg-mascot { width: min(34vw, 20vh, 150px); }
+  .neux-reg-title { font-size: 23px; }
+  .neux-reg-copy { font-size: 12.5px; margin-bottom: 12px; }
+  .neux-reg-start { min-height: 48px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #neuxRegistrationWelcome, #neuxRegistrationWelcome.is-closing, .neux-reg-start::after, .neux-reg-title .nx,
@@ -5599,9 +5629,11 @@ body.neux-registration-open .top-menu {
     gate.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('neux-registration-open');
     clearTimeout(closeTimer);
-    closeTimer = setTimeout(() => gate.classList.remove('is-closing'), reduce ? 50 : 820);
+    closeTimer = setTimeout(() => gate.classList.remove('is-closing'), reduce ? 50 : 1060);
   };
   gate.querySelector('[data-registration-close]').addEventListener('click', close);
+  document.addEventListener('touchmove', e => { if (gate.classList.contains('is-open')) e.preventDefault(); }, { passive: false });
+  gate.addEventListener('wheel', e => e.preventDefault(), { passive: false });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && gate.classList.contains('is-open')) close(); });
 
   /* ---- mascot: reuse the home mascot (fresh copy each time so its intro animation replays) ---- */
@@ -5765,13 +5797,13 @@ function neuxCurvedGrid(ctx, W, H, t, o) {
 
   new MutationObserver(() => {
     if (gate.classList.contains('is-open')) {
-      gate.classList.remove('is-closing'); clearTimeout(closeTimer);
+      if (gate.classList.contains('is-closing')) { gate.classList.remove('is-closing'); clearTimeout(closeTimer); }
       start();
       clearTimeout(mascotTimer);
       mascotTimer = setTimeout(mountMascot, 330);          // pop-in plays as the sheet lands
     } else {
       clearTimeout(mascotTimer);
-      setTimeout(() => { if (!gate.classList.contains('is-open')) { stop(); unmountMascot(); } }, 900);
+      setTimeout(() => { if (!gate.classList.contains('is-open')) { stop(); unmountMascot(); } }, 1150);
     }
   }).observe(gate, { attributes: true, attributeFilter: ['class'] });
 
