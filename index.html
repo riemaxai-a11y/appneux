@@ -1,7 +1,3 @@
-
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -71,7 +67,7 @@ body {
         ) fixed,
         #F6F5FA;
 
-    font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    font-family: "Noto Sans Arabic", Tahoma, "Noto Sans Arabic", sans-serif;
 }
 
 /* ===== Navbar Layout ===== */
@@ -556,7 +552,7 @@ html, body,
 body *,
 body *::before,
 body *::after {
-    font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+    font-family: "Noto Sans Arabic", Tahoma, "Noto Sans Arabic", sans-serif !important;
 }
 
 /* The chat composer alone keeps Baloo Bhaijaan 2. */
@@ -564,7 +560,7 @@ body *::after {
 .menu-box.chat-bar *,
 .menu-box.chat-bar *::before,
 .menu-box.chat-bar *::after {
-    font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif !important;
+    font-family: "Noto Sans Arabic", Tahoma, "Noto Sans Arabic", sans-serif !important;
 }
 
 
@@ -583,7 +579,7 @@ body *::after {
     pointer-events: none;
     user-select: none;
 
-    font-family: "Noto Sans Arabic", Arial, sans-serif;
+    font-family: "Noto Sans Arabic", "Noto Sans Arabic", sans-serif;
     font-weight: 700;
     line-height: 1;
 }
@@ -1856,7 +1852,7 @@ html.keyboard-open .menu-box.chat-bar.has-text {
 .welcome-caption {
     margin-top: -2px;
     color: #24202d;
-    font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    font-family: "Noto Sans Arabic", Tahoma, "Noto Sans Arabic", sans-serif;
     font-size: clamp(20px, 2.3vw, 25px);
     font-weight: 700;
     line-height: 1.8;
@@ -2506,6 +2502,8 @@ body:has(#chatBar:focus-within) .welcome-caption {
 <!-- ===== Chat bar ===== -->
 <div class="menu-box chat-bar" id="chatBar">
 
+      <div class="chat-attachment-preview" id="chatAttachmentPreview" aria-label="پیوست‌های انتخاب‌شده" aria-live="polite"></div>
+
     <button class="chat-btn chat-plus" id="plusButton" type="button" aria-label="افزودن" title="افزودن">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
     </button>
@@ -2555,7 +2553,7 @@ body:has(#chatBar:focus-within) .welcome-caption {
         </button>
     </div>
 </div>
-<input class="attachment-file-input" id="anyFileInput" type="file">
+<input class="attachment-file-input" id="anyFileInput" type="file" multiple>
 <input class="attachment-file-input" id="galleryFileInput" type="file" accept="image/*" multiple>
 <input class="attachment-file-input" id="cameraFileInput" type="file" accept="image/*" capture="environment">
 <script>
@@ -3060,7 +3058,9 @@ document.querySelectorAll(".menu-box").forEach(box => {
 
     function sync() {
         const text = input.value.trim();
-        bar.classList.toggle("has-text", text.length > 0);
+        const hasAttachments = typeof selectedAttachments !== "undefined" && selectedAttachments.length > 0;
+        const hasContent = text.length > 0 || hasAttachments;
+        bar.classList.toggle("has-text", hasContent);
 
         // Follow the first letter: English starts left, Persian/Arabic starts right.
         // Ignore spaces, punctuation and digits when choosing the writing direction.
@@ -3070,26 +3070,25 @@ document.querySelectorAll(".menu-box").forEach(box => {
         input.style.setProperty("direction", rtl ? "rtl" : "ltr", "important");
         input.style.setProperty("text-align", rtl ? "right" : "left", "important");
 
-        const has = text.length > 0;
-        action.setAttribute("aria-label", has ? "ارسال" : "ضبط صدا");
-        action.title = has ? "ارسال" : "ضبط صدا";
+        action.setAttribute("aria-label", hasContent ? "ارسال" : "ضبط صدا");
+        action.title = hasContent ? "ارسال" : "ضبط صدا";
 
-        if (has) action.classList.remove("recording");
+        if (hasContent) action.classList.remove("recording");
     }
 
     function send() {
-        if (sending || !input.value.trim()) return;
-        sending = true;
-
-        bar.classList.add("sending");
-
-        setTimeout(() => {
-            input.value = "";
-            bar.classList.remove("sending");
-            sync();
-            resizeComposer();
-            sending = false;
-        }, 400);
+        const hasMessage = !!input.value.trim();
+        const hasFiles = typeof selectedAttachments !== "undefined" && selectedAttachments.length > 0;
+        if (sending || (!hasMessage && !hasFiles)) return;
+        // Pre-registration gate: preserve the draft and attachments; do not send or clear them.
+        const gate = document.getElementById("neuxRegistrationWelcome");
+        if (gate) {
+            gate.classList.add("is-open");
+            gate.setAttribute("aria-hidden", "false");
+            document.body.classList.add("neux-registration-open");
+            const close = gate.querySelector("[data-registration-close]");
+            if (close) close.focus({ preventScroll: true });
+        }
     }
 
     const mobileComposer = window.matchMedia("(max-width: 600px)");
@@ -3166,7 +3165,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
         // ignore taps while the recorder is open / just closed (no click-through to the bar below)
         if (window.NEUXVoice && window.NEUXVoice.shielded()) return;
 
-        if (bar.classList.contains("has-text")) {
+        if (bar.classList.contains("has-text") || selectedAttachments.length > 0) {
             send();
             return;
         }
@@ -3181,6 +3180,109 @@ document.querySelectorAll(".menu-box").forEach(box => {
         gallery: document.getElementById("galleryFileInput"),
         camera: document.getElementById("cameraFileInput")
     };
+    const attachmentPreview = document.getElementById("chatAttachmentPreview");
+    const selectedAttachments = [];
+
+    // Keep attachment thumbnails inside the chat composer, in its upper area.
+    // The composer expands only while attachments are present; its controls stay anchored below.
+
+    function renderAttachmentPreview() {
+        attachmentPreview.replaceChildren();
+        selectedAttachments.forEach((item, index) => {
+            const tile = document.createElement("div");
+            tile.className = "chat-attachment-item";
+            tile.setAttribute("aria-label", item.file.name || "پیوست");
+
+            if (item.url) {
+                const image = document.createElement("img");
+                image.src = item.url;
+                image.alt = item.file.name || "تصویر انتخاب‌شده";
+                image.draggable = false;
+                tile.appendChild(image);
+            } else {
+                const fileName = item.file.name || "فایل";
+                const extension = (fileName.includes(".") ? fileName.split(".").pop() : "file").toLowerCase();
+                const fileCard = document.createElement("div");
+                fileCard.className = "chat-attachment-file-card";
+
+                const icon = document.createElement("span");
+                icon.className = "chat-attachment-file-icon";
+                const iconPaths = {
+                    txt: '<path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5v4h4M8.5 12h7M8.5 15h7M8.5 18h4"/>',
+                    html: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21M12 3C9.5 5.5 8.5 8.5 8.5 12S9.5 18.5 12 21"/>',
+                    zip: '<path d="M7 3h8l3 3v15H7z"/><path d="M15 3v4h3M12 7v2m0 2v2m0 2v2m-2 2h4"/>',
+                    file: '<path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5v4h4"/>'
+                };
+                const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 24 24");
+                svg.setAttribute("aria-hidden", "true");
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                path.setAttribute("fill", "none");
+                path.setAttribute("stroke", "currentColor");
+                path.setAttribute("stroke-width", "1.6");
+                path.setAttribute("stroke-linecap", "round");
+                path.setAttribute("stroke-linejoin", "round");
+                path.innerHTML = iconPaths[extension] || iconPaths.file;
+                svg.appendChild(path);
+                icon.appendChild(svg);
+
+                const details = document.createElement("div");
+                details.className = "chat-attachment-file-details";
+                const name = document.createElement("div");
+                name.className = "chat-attachment-file-name";
+                const visibleName = Array.from(fileName);
+                name.textContent = visibleName.length > 13 ? visibleName.slice(0, 13).join("") : fileName;
+                name.title = fileName;
+                const type = document.createElement("div");
+                type.className = "chat-attachment-file-type";
+                type.textContent = extension === "file" ? "FILE" : extension.toUpperCase() + " file";
+                details.append(name, type);
+                fileCard.append(icon, details);
+                tile.classList.add("is-file");
+                tile.appendChild(fileCard);
+            }
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "chat-attachment-remove";
+            remove.textContent = "×";
+            remove.setAttribute("aria-label", "حذف " + (item.file.name || "پیوست"));
+            remove.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                const removed = selectedAttachments.splice(index, 1)[0];
+                if (removed && removed.url) URL.revokeObjectURL(removed.url);
+                renderAttachmentPreview();
+            });
+            tile.appendChild(remove);
+            attachmentPreview.appendChild(tile);
+        });
+
+        const hasAttachments = selectedAttachments.length > 0;
+        attachmentPreview.classList.toggle("is-visible", hasAttachments);
+        bar.classList.toggle("has-attachments", hasAttachments);
+        if (hasAttachments) {
+            attachmentPreview.setAttribute("aria-label", selectedAttachments.length + " پیوست انتخاب‌شده");
+        } else {
+            attachmentPreview.removeAttribute("aria-label");
+        }
+        sync();
+    }
+
+    Object.values(filePickers).forEach(picker => {
+        if (!picker) return;
+        picker.addEventListener("change", () => {
+            Array.from(picker.files || []).forEach(file => {
+                const isImage = file.type && file.type.startsWith("image/");
+                selectedAttachments.push({
+                    file,
+                    url: isImage ? URL.createObjectURL(file) : null
+                });
+            });
+            picker.value = "";
+            renderAttachmentPreview();
+        });
+    });
 
     // Align the panel so the small droplet sits exactly above the + icon.
     function alignAttachmentPanel() {
@@ -3680,7 +3782,7 @@ body.voice-open :not(.voice-panel):not(.voice-panel *):not(.voice-shield) { anim
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    font-family: Arial, "Helvetica Neue", sans-serif !important;
+    font-family: "Noto Sans Arabic", sans-serif !important;
     font-size: 18px;
     font-weight: 750;
     line-height: 1;
@@ -5046,6 +5148,634 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
   window.addEventListener('orientationchange', () => { lastOffset = -1; setTimeout(applyOffset, 300); });
 
   if (document.activeElement === input) startTracking();
+})();
+</script>
+
+<style id="neux-chat-image-attachment-preview">
+/* Attachment previews occupy their own top layer; the original composer controls
+   stay in their normal layout flow so upload never rearranges the input or buttons. */
+html body #chatBar.menu-box.chat-bar.has-attachments {
+    height: 150px !important;
+    min-height: 150px !important;
+    padding: 6px !important;
+    align-items: flex-end !important;
+    box-sizing: border-box !important;
+    border-radius: 28px !important;
+}
+.menu-box.chat-bar.has-attachments .chat-attachment-preview {
+    position: absolute !important;
+    top: 10px !important;
+    left: 12px !important;
+    right: 12px !important;
+    z-index: 4 !important;
+    display: none;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 9px;
+    width: auto;
+    max-height: 62px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    direction: ltr;
+    scrollbar-width: none;
+    transform: none;
+    pointer-events: auto;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.menu-box.chat-bar.has-attachments .chat-attachment-preview.is-visible { display: flex; }
+.chat-attachment-preview::-webkit-scrollbar { display: none; }
+.chat-attachment-item {
+    position: relative;
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
+    overflow: visible;
+    border: 0 !important;
+    border-radius: 13px;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: neuxAttachmentIn .30s cubic-bezier(.2,1.15,.35,1) both;
+}
+.chat-attachment-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0 !important;
+    border-radius: 13px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.chat-attachment-item.is-file {
+    flex: 0 0 174px;
+    width: 174px;
+    height: 60px;
+    border-radius: 14px;
+}
+.chat-attachment-file-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 7px 10px;
+    direction: ltr;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 14px;
+    color: #17141D;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,255,255,.78));
+    border: 1px solid rgba(255,255,255,.98);
+    box-shadow: 0 3px 10px rgba(35,25,65,.08), inset 0 1px 0 rgba(255,255,255,.98);
+}
+.chat-attachment-file-icon {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: #17141D;
+}
+.chat-attachment-file-icon svg { width: 30px; height: 34px; display: block; }
+.chat-attachment-file-details {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+}
+.chat-attachment-file-name {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    text-align: left;
+    color: #17141D;
+    font: 700 11px/1.3 "Noto Sans Arabic",sans-serif;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 72%, rgba(0,0,0,.65) 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 72%, rgba(0,0,0,.65) 88%, transparent 100%);
+}
+.chat-attachment-file-type {
+    color: rgba(23,20,29,.68);
+    font: 600 9px/1 "Noto Sans Arabic",sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.chat-attachment-remove {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: 500 13px/14px "Noto Sans Arabic",sans-serif !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,.8);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.chat-attachment-remove:active { transform: scale(.88); }
+/* Do not absolutely-position controls here: preserve the exact flex/grid behavior
+   already used by the normal and multiline composer states. */
+.menu-box.chat-bar.has-attachments > .chat-plus,
+.menu-box.chat-bar.has-attachments > .chat-action {
+    position: relative !important;
+    inset: auto !important;
+    margin-bottom: var(--plus-mb, 0px) !important;
+    align-self: flex-end !important;
+}
+.menu-box.chat-bar.has-attachments > .chat-action {
+    margin-bottom: var(--act-mb, 0px) !important;
+}
+.menu-box.chat-bar.has-attachments > .chat-input {
+    position: relative !important;
+    margin-bottom: 6px !important;
+}
+@keyframes neuxAttachmentIn {
+    from { opacity: 0; transform: translateY(5px) scale(.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+    html body #chatBar.menu-box.chat-bar.has-attachments { height: 142px !important; min-height: 142px !important; padding: 6px !important; }
+    .menu-box.chat-bar.has-attachments .chat-attachment-preview { max-height: 56px; gap: 8px; }
+    .chat-attachment-item { flex-basis: 54px; width: 54px; height: 54px; border-radius: 12px; }
+    .chat-attachment-item.is-file { flex-basis: 158px; width: 158px; height: 54px; }
+    .chat-attachment-item img, .chat-attachment-file-card { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .chat-attachment-item { animation: none !important; } }
+
+
+
+/* ===== NEUX registration sheet v72: 3D grid + mascot ===== */
+#neuxRegistrationWelcome {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9999;
+    width: 100%;
+    height: min(66vh, 700px);
+    min-height: 440px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    border: 1px solid rgba(255,255,255,.99);
+    border-top: 2px solid rgba(255,255,255,1);
+    border-bottom: 0;
+    border-radius: 54px 54px 0 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.99) 0%, rgba(255,255,255,.68) 35%, transparent 70%),
+      radial-gradient(circle at 8% 88%, rgba(193,174,255,.24), transparent 36%),
+      radial-gradient(circle at 94% 18%, rgba(221,204,255,.30), transparent 34%),
+      linear-gradient(145deg, #f8f7fc 0%, #eeebf7 50%, #f9f8fc 100%);
+    box-shadow:
+      0 -34px 82px rgba(255,255,255,1),
+      0 -16px 42px rgba(255,255,255,.96),
+      0 -28px 72px rgba(35,27,58,.22),
+      0 -8px 20px rgba(45,34,76,.14),
+      inset 0 3px 0 rgba(255,255,255,1),
+      inset 0 20px 42px rgba(255,255,255,.48);
+    transform: translate3d(0, 105%, 0);
+    transition: transform .72s cubic-bezier(.18,.88,.22,1), opacity .32s ease, visibility .32s;
+    isolation: isolate;
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+#neuxRegistrationWelcome::before,
+#neuxRegistrationWelcome::after {
+    content: ""; position: absolute; pointer-events: none; border-radius: 50%; z-index: -1;
+}
+#neuxRegistrationWelcome::before {
+    width: min(82vw, 900px); aspect-ratio: 1; top: -48%; left: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(255,255,255,.96), rgba(255,255,255,0) 68%);
+    filter: blur(9px);
+}
+#neuxRegistrationWelcome::after {
+    width: min(74vw, 700px); aspect-ratio: 1; bottom: -48%; right: -18%;
+    background: radial-gradient(circle, rgba(190,171,255,.20), transparent 68%); filter: blur(13px);
+}
+#neuxRegistrationWelcome.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+}
+
+/* --- close button (unchanged look) --- */
+.neux-reg-close {
+    position: absolute; top: 20px; left: 24px; right: auto; z-index: 5; width: 48px; height: 48px;
+    border: 1px solid rgba(255,255,255,.99); border-radius: 50%; display: grid; place-items: center;
+    color: #25212e; padding: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(237,233,248,.76));
+    -webkit-backdrop-filter: blur(22px) saturate(1.55); backdrop-filter: blur(22px) saturate(1.55);
+    box-shadow: 0 12px 28px rgba(39,29,66,.15), 0 3px 8px rgba(255,255,255,.88), inset 0 2px 0 #fff, inset 0 -3px 7px rgba(120,105,160,.10);
+    cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.neux-reg-close svg { width: 19px; height: 19px; display: block; fill: currentColor; filter: drop-shadow(0 1px 0 rgba(255,255,255,.8)); }
+.neux-reg-close:hover { transform: translateY(-2px) scale(1.045); box-shadow: 0 16px 30px rgba(42,31,75,.18), 0 3px 9px rgba(255,255,255,.95), inset 0 2px 0 #fff; }
+.neux-reg-close:active { transform: translateY(1px) scale(.97); }
+
+/* --- 3D perspective grid (drawn on canvas, starts at the very top edge) --- */
+.neux-reg-grid {
+    position: absolute; top: 0; left: 0; width: 100%; height: 40%;
+    z-index: 0; pointer-events: none; display: block;
+    opacity: 0; transition: opacity 1.1s ease .25s;
+}
+#neuxRegistrationWelcome.is-open .neux-reg-grid { opacity: 1; }
+
+/* --- content --- */
+.neux-reg-card {
+    width: 100%; max-width: 680px; min-height: 100%; position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    margin: 0 auto;
+    padding: clamp(26px, 5vh, 54px) clamp(22px, 6vw, 40px) calc(clamp(26px, 5vh, 46px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* mascot */
+.neux-reg-mascot {
+    position: relative; width: min(clamp(168px, 47vw, 236px), 27vh); aspect-ratio: 1;
+    margin: 0 auto clamp(2px, 1vh, 10px); flex: 0 0 auto;
+}
+.neux-reg-mascot::before {            /* soft breathing halo behind the mascot */
+    content: ""; position: absolute; inset: -16%; border-radius: 50%; z-index: 0;
+    background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(201,184,255,.42) 38%, rgba(201,184,255,0) 70%);
+    opacity: 0; transform: scale(.6);
+}
+#neuxRegistrationWelcome.is-open .neux-reg-mascot::before { animation: neuxHalo 4.8s ease-in-out .5s infinite; }
+.neux-reg-mascot svg {
+    position: relative; z-index: 2; display: block; width: 100%; height: 100%; overflow: visible;
+    filter: drop-shadow(0 18px 22px rgba(96,70,176,.22));
+}
+.neux-reg-ripple {                    /* rings spreading across the floor under the mascot */
+    position: absolute; left: 50%; bottom: 4%; width: 150%; height: 34%; margin-left: -75%;
+    border-radius: 50%; z-index: 1; pointer-events: none;
+    border: 1.5px solid rgba(124,92,224,.34);
+    box-shadow: 0 0 22px rgba(150,120,240,.22), inset 0 0 22px rgba(150,120,240,.10);
+    opacity: 0; transform: scale(.25);
+}
+#neuxRegistrationWelcome.is-open .neux-reg-ripple { animation: neuxRipple 3.8s cubic-bezier(.2,.6,.3,1) 1s infinite; }
+#neuxRegistrationWelcome.is-open .neux-reg-ripple.r2 { animation-delay: 2.9s; }
+@keyframes neuxHalo { 0%,100% { opacity: .55; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes neuxRipple { 0% { opacity: 0; transform: scale(.25); } 18% { opacity: .9; } 100% { opacity: 0; transform: scale(1); } }
+
+/* the three main lines */
+.neux-reg-title {
+    margin: 0 0 clamp(10px, 1.6vh, 14px);
+    font: 900 clamp(27px, 7.6vw, 38px)/1.5 "Noto Sans Arabic", sans-serif; letter-spacing: 0;
+    color: #17141f;
+    background: linear-gradient(120deg, #17141f 0%, #2d2060 46%, #17141f 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 14px rgba(80,58,150,.12));
+}
+.neux-reg-title .nx {
+    display: inline-block;
+    background: linear-gradient(120deg, #6f4fe0 0%, #a98bff 50%, #6f4fe0 100%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: neuxShine 5s linear infinite;
+}
+@keyframes neuxShine { to { background-position: -220% 0; } }
+.neux-reg-copy {
+    margin: 0 0 clamp(20px, 3.4vh, 30px); width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0;
+    font: 500 clamp(12px, 3.5vw, 16px)/1.95 "Noto Sans Arabic", sans-serif; color: #5a5468; text-wrap: balance;
+}
+.neux-reg-copy .ln { display: block; }
+.neux-reg-copy .ln.l1 { white-space: nowrap; }
+.neux-reg-copy .ln.l2 { font-weight: 600; color: #3d3750; }
+.neux-reg-copy strong {
+    display: inline-block; margin: 0 2px; padding: 0 12px; line-height: 1.7; white-space: nowrap;
+    font-weight: 800; color: #4c2fb0; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(201,184,255,.42), rgba(255,255,255,.85));
+    border: 1px solid rgba(150,124,230,.32);
+    box-shadow: 0 4px 12px rgba(120,92,210,.14), inset 0 1px 0 #fff;
+}
+.neux-reg-title, .neux-reg-copy .ln { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+#neuxRegistrationWelcome.is-open .neux-reg-title { animation: neuxRise .8s cubic-bezier(.16,1,.3,1) .55s forwards; }
+#neuxRegistrationWelcome.is-open .neux-reg-copy .l1 { animation: neuxRise .8s cubic-bezier(.16,1,.3,1) .7s forwards; }
+#neuxRegistrationWelcome.is-open .neux-reg-copy .l2 { animation: neuxRise .8s cubic-bezier(.16,1,.3,1) .82s forwards; }
+#neuxRegistrationWelcome.is-open .neux-reg-start { animation: neuxRise .8s cubic-bezier(.16,1,.3,1) .98s both; }
+@keyframes neuxRise { to { opacity: 1; transform: none; filter: blur(0); } }
+.neux-reg-title { filter: none; }
+#neuxRegistrationWelcome.is-open .neux-reg-title { filter: none; }
+
+/* round pill button, natural black, no icon, no cast shadow */
+.neux-reg-start {
+    position: relative; overflow: hidden; isolation: isolate;
+    width: min(100%, 340px); min-height: 60px; padding: 0 36px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.10); cursor: pointer; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #1d1c22 0%, #0a0a0d 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 -2px 4px rgba(0,0,0,.45);
+    font: 800 16.5px/1.8 "Noto Sans Arabic", sans-serif; letter-spacing: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s ease, filter .22s ease;
+}
+.neux-reg-start span { position: relative; z-index: 2; }
+.neux-reg-start::before {            /* soft glossy top */
+    content: ""; position: absolute; z-index: 1; left: 9%; right: 9%; top: 3px; height: 42%; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); pointer-events: none;
+}
+.neux-reg-start::after {             /* moving light sweep */
+    content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 36%; left: -50%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.20), transparent);
+    transform: skewX(-18deg); pointer-events: none;
+    animation: neuxBtnSweep 4.2s ease-in-out 1.8s infinite;
+}
+@keyframes neuxBtnSweep { 0% { left: -50%; } 38%, 100% { left: 130%; } }
+.neux-reg-start:hover { transform: translateY(-2px); filter: brightness(1.18); }
+.neux-reg-start:active { transform: scale(.985); filter: brightness(1.05); }
+
+/* ---- smooth, bouncy closing ---- */
+#neuxRegistrationWelcome.is-closing {
+    opacity: 1; visibility: visible; pointer-events: none; transition: none;
+    animation: neuxSheetOut .78s linear forwards;
+}
+@keyframes neuxSheetOut {
+    0%   { transform: translate3d(0,0,0);    animation-timing-function: cubic-bezier(.2,.75,.3,1); }
+    20%  { transform: translate3d(0,-18px,0); animation-timing-function: cubic-bezier(.6,0,.85,.45); }
+    100% { transform: translate3d(0,106%,0); }
+}
+#neuxRegistrationWelcome.is-closing .neux-reg-grid { opacity: 0; transition: opacity .3s ease 0s; }
+#neuxRegistrationWelcome.is-closing .neux-reg-title,
+#neuxRegistrationWelcome.is-closing .neux-reg-copy .ln,
+#neuxRegistrationWelcome.is-closing .neux-reg-start { animation: neuxLineOut .34s cubic-bezier(.5,0,.8,.5) forwards; }
+#neuxRegistrationWelcome.is-closing .neux-reg-copy .l1 { animation-delay: .03s; }
+#neuxRegistrationWelcome.is-closing .neux-reg-copy .l2 { animation-delay: .06s; }
+#neuxRegistrationWelcome.is-closing .neux-reg-start { animation-delay: .09s; }
+@keyframes neuxLineOut { from { opacity: 1; transform: none; filter: blur(0); } to { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(5px); } }
+#neuxRegistrationWelcome.is-closing .neux-reg-mascot { animation: neuxMascotBye .7s linear forwards; }
+@keyframes neuxMascotBye {
+    0%   { transform: translateY(0) scale(1);          opacity: 1; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+    24%  { transform: translateY(-26px) scale(1.07,.96); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.5); }
+    100% { transform: translateY(70px) scale(.62);       opacity: 0; }
+}
+
+body.neux-registration-open { overflow: hidden; }
+/* Soft frosted-glass veil over the page behind the bottom sheet. */
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0; visibility: hidden;
+    background: rgba(255,255,255,.22);
+    -webkit-backdrop-filter: blur(11px) saturate(.82); backdrop-filter: blur(11px) saturate(.82);
+    transition: opacity .42s ease, visibility .42s ease;
+}
+body.neux-registration-open::before { opacity: 1; visibility: visible; }
+.top-menu { transition: opacity .34s ease, transform .46s cubic-bezier(.2,.75,.25,1), filter .34s ease; }
+body.neux-registration-open .top-menu {
+    opacity: 0 !important; transform: translate3d(0,-18px,0) scale(.985) !important; filter: blur(5px); pointer-events: none !important;
+}
+@media (max-width: 600px) {
+  #neuxRegistrationWelcome { height: 66vh; min-height: 440px; max-height: 720px; border-radius: 48px 48px 0 0; }
+  .neux-reg-close { top: 13px; left: 15px; width: 43px; height: 43px; }
+  .neux-reg-start { min-height: 58px; }
+}
+@media (max-height: 650px) {
+  #neuxRegistrationWelcome { height: 72vh; min-height: 400px; }
+  .neux-reg-card { padding-top: 22px; }
+  .neux-reg-copy { line-height: 1.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #neuxRegistrationWelcome, #neuxRegistrationWelcome.is-closing, .neux-reg-start::after, .neux-reg-title .nx,
+  #neuxRegistrationWelcome.is-open .neux-reg-mascot::before, #neuxRegistrationWelcome.is-open .neux-reg-ripple { animation: none !important; transition: none !important; }
+  .neux-reg-title, .neux-reg-copy .ln, .neux-reg-start { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+  .neux-reg-mascot::before { opacity: .8; transform: none; }
+}
+
+</style>
+
+
+<!-- ===== Pre-registration welcome screen ===== -->
+<section id="neuxRegistrationWelcome" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="neuxRegTitle">
+  <button class="neux-reg-close" type="button" data-registration-close aria-label="بازگشت">
+    <svg fill="currentColor" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M222.927 580.115l301.354 328.512c24.354 28.708 20.825 71.724-7.883 96.078s-71.724 20.825-96.078-7.883L19.576 559.963a67.846 67.846 0 01-13.784-20.022 68.03 68.03 0 01-5.977-29.488l.001-.063a68.343 68.343 0 017.265-29.134 68.28 68.28 0 011.384-2.6 67.59 67.59 0 0110.102-13.687L429.966 21.113c25.592-27.611 68.721-29.247 96.331-3.656s29.247 68.721 3.656 96.331L224.088 443.784h730.46c37.647 0 68.166 30.519 68.166 68.166s-30.519 68.166-68.166 68.166H222.927z"/></svg>
+  </button>
+  <canvas class="neux-reg-grid" id="neuxRegGrid" aria-hidden="true"></canvas>
+  <div class="neux-reg-card">
+    <div class="neux-reg-mascot" id="neuxRegMascot" aria-hidden="true">
+      <i class="neux-reg-ripple"></i><i class="neux-reg-ripple r2"></i>
+    </div>
+    <h1 class="neux-reg-title" id="neuxRegTitle">به <span class="nx">نیوکس</span> خوش آمدید</h1>
+    <p class="neux-reg-copy">
+      <span class="ln l1">کاربر گرامی. خیلی به پلتفرم هوش مصنوعی ما خوش اومدید</span>
+      <span class="ln l2">لطفا جهت شروع و استفاده از <strong>{ نیوکس }</strong> با شماره تلفن همراه خود ثبت نام نمایید</span>
+    </p>
+    <button class="neux-reg-start" type="button"><span>شروع به ثبت نام</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  const gate = document.getElementById('neuxRegistrationWelcome');
+  if (!gate) return;
+  const cv = document.getElementById('neuxRegGrid');
+  const mascotBox = document.getElementById('neuxRegMascot');
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- close handling: springy slide-down ---- */
+  let closeTimer = 0;
+  const close = () => {
+    if (!gate.classList.contains('is-open')) return;
+    gate.classList.add('is-closing');
+    gate.classList.remove('is-open');
+    gate.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('neux-registration-open');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => gate.classList.remove('is-closing'), reduce ? 50 : 820);
+  };
+  gate.querySelector('[data-registration-close]').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && gate.classList.contains('is-open')) close(); });
+
+  /* ---- mascot: reuse the home mascot (fresh copy each time so its intro animation replays) ---- */
+  let mascotTimer = 0;
+  function mountMascot() {
+    const srcSvg = document.querySelector('.mascot-stage svg');
+    if (!srcSvg || mascotBox.querySelector('svg')) return;
+    let html = srcSvg.outerHTML
+      .replace(/\bid="([^"]+)"/g, 'id="$1-r"')
+      .replace(/url\(#([^)]+)\)/g, 'url(#$1-r)')
+      .replace(/((?:xlink:)?href)="#([^"]+)"/g, '$1="#$2-r"');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    const svg = tmp.querySelector('svg');
+    if (!svg) return;
+    svg.querySelectorAll('style').forEach(s => s.remove());   // global rules already apply
+    svg.removeAttribute('class'); svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    mascotBox.appendChild(svg);
+  }
+  function unmountMascot() { const s = mascotBox.querySelector('svg'); if (s) s.remove(); }
+
+/* curved 3D grid: draw(ctx, W, H, t, opt) */
+function neuxCurvedGrid(ctx, W, H, t, o) {
+  o = o || {};
+  const reduce = !!o.reduce;
+  const cx = W / 2, F = Math.min(W, 470);
+  const cy = H * (o.cy != null ? o.cy : 0.2);
+  const th = (o.pitch != null ? o.pitch : 22) * Math.PI / 180, ct = Math.cos(th), st = Math.sin(th);
+  const camH = 1.0;
+  const d = o.cell != null ? o.cell : 0.34;                  // world cell size
+  const A = o.A != null ? o.A : 1.2, Zs = 7;                  // rise with depth
+  const B = o.B != null ? o.B : 0.1, Xs = 1;                 // rise toward the sides
+  const Zn = o.Zn != null ? o.Zn : 0.95;                       // nearest row depth
+  const speed = reduce ? 0 : 0.30;
+  const rowsF = t * speed, phase = rowsF % 1, cyc = Math.floor(rowsF);
+  const wave = (X, Z) => reduce ? 0 : 0.05 * Math.sin(Z * 1.15 - t * 1.25 + X * .5);
+  const surf = (X, Z) => A * Math.pow(Z / Zs, 2) + B * X * X + wave(X, Z);
+  const P = (X, Z) => {
+    const Y = surf(X, Z) - camH;
+    const yc = Y * ct + Z * st, zc = -Y * st + Z * ct;
+    return [cx + F * X / zc, cy - F * yc / zc, zc];
+  };
+  const NZ = 26, nRows = o.rows || 24, Xm = Math.ceil((W / 2 / F) * 9 / d) + 3;
+  const Xmax = Xm * d;
+
+  // fade profile (screen space): invisible at the very top, full around the mascot, gone at the title
+  const prof = (a) => {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, `rgba(${a[0]},0)`);
+    g.addColorStop(.10, `rgba(${a[0]},${a[1] * .55})`);
+    g.addColorStop(.30, `rgba(${a[0]},${a[1]})`);
+    g.addColorStop(.58, `rgba(${a[0]},${a[1] * .8})`);
+    g.addColorStop(.86, `rgba(${a[0]},${a[1] * .22})`);
+    g.addColorStop(1, `rgba(${a[0]},0)`);
+    return g;
+  };
+
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const rows = [];
+  for (let k = 0; k < nRows; k++) rows.push({ Z: Zn + (k - phase) * d, id: k + cyc });
+  const cols = [];
+  for (let j = -Xm; j <= Xm; j++) cols.push({ X: j * d, id: j });
+  const Zf = Zn + (nRows - 1) * d;
+
+  const lines = (grad, wMul, majorOnly) => {
+    ctx.strokeStyle = grad;
+    for (const r of rows) {
+      const major = (r.id % 4 === 0);
+      if (majorOnly && !major) continue;
+      ctx.beginPath();
+      for (let i = 0; i <= 44; i++) {
+        const X = -Xmax + (2 * Xmax) * i / 44, p = P(X, r.Z);
+        i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+      }
+      ctx.lineWidth = (major ? 1.5 : 1) * wMul; ctx.stroke();
+    }
+    for (const c of cols) {
+      const major = (c.id % 4 === 0);
+      if (majorOnly && !major) continue;
+      ctx.beginPath();
+      for (let i = 0; i <= NZ; i++) {
+        const Z = Zn - d + (Zf - Zn + d) * i / NZ, p = P(c.X, Z);
+        i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+      }
+      ctx.lineWidth = (major ? 1.5 : 1) * wMul; ctx.stroke();
+    }
+  };
+
+  lines(prof(['104,78,196', 0.34]), 1);
+
+  if (!reduce) {
+    const cycT = 6, u = (t % cycT) / 4.2;
+    if (u < 1) {
+      const e = u * u * (3 - 2 * u);
+      const yp = H * (0.02 + 0.80 * e), bw = H * 0.17;
+      const g = ctx.createLinearGradient(0, yp - bw, 0, yp + bw);
+      const al = Math.sin(Math.PI * u);
+      g.addColorStop(0, 'rgba(140,104,255,0)');
+      g.addColorStop(.5, `rgba(140,104,255,${.9 * al})`);
+      g.addColorStop(1, 'rgba(140,104,255,0)');
+      lines(g, 1.5);
+      // glowing nodes
+      for (const r of rows) for (const c of cols) {
+        const p = P(c.X, r.Z), dy = Math.abs(p[1] - yp);
+        if (dy > bw || p[0] < -5 || p[0] > W + 5) continue;
+        const a = (1 - dy / bw) * al * .9;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 1.4 + 1.4 * (1 / Math.max(.6, p[2] / 3)), 0, 6.283);
+        ctx.fillStyle = `rgba(168,140,255,${a})`; ctx.fill();
+      }
+    }
+  }
+
+  // soft side edges
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-in';
+  const hg = ctx.createLinearGradient(0, 0, W, 0);
+  hg.addColorStop(0, 'rgba(0,0,0,.25)'); hg.addColorStop(.24, 'rgba(0,0,0,1)');
+  hg.addColorStop(.76, 'rgba(0,0,0,1)'); hg.addColorStop(1, 'rgba(0,0,0,.25)');
+  ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+  /* ---- 3D curved grid ---- */
+  const card = gate.querySelector('.neux-reg-card');
+  const titleEl = document.getElementById('neuxRegTitle');
+  let W = 0, H = 0, dpr = 1, raf = 0, t0 = 0, running = false;
+
+  function layout() {
+    const h = Math.max(140, card.offsetTop + titleEl.offsetTop - 2);   // the grid ends exactly where the title begins
+    cv.style.height = h + 'px';
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return false;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = h;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    return true;
+  }
+  function draw(t) {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    neuxCurvedGrid(ctx, W, H, t, { reduce });
+  }
+  function frame(now) {
+    if (!running) return;
+    draw((now - t0) / 1000);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    running = true;
+    requestAnimationFrame(() => {
+      if (!layout()) { running = false; return; }
+      t0 = performance.now();
+      if (reduce) { draw(1.5); running = false; return; }
+      raf = requestAnimationFrame(frame);
+    });
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  new MutationObserver(() => {
+    if (gate.classList.contains('is-open')) {
+      gate.classList.remove('is-closing'); clearTimeout(closeTimer);
+      start();
+      clearTimeout(mascotTimer);
+      mascotTimer = setTimeout(mountMascot, 330);          // pop-in plays as the sheet lands
+    } else {
+      clearTimeout(mascotTimer);
+      setTimeout(() => { if (!gate.classList.contains('is-open')) { stop(); unmountMascot(); } }, 900);
+    }
+  }).observe(gate, { attributes: true, attributeFilter: ['class'] });
+
+  window.addEventListener('resize', () => { if (gate.classList.contains('is-open') && layout() && reduce) draw(1.5); });
 })();
 </script>
 
