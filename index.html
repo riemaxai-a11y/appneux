@@ -1,3 +1,9 @@
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1651,6 +1657,131 @@ html.keyboard-open .menu-box.chat-bar.has-text {
     }
 }
 
+
+
+/* ===== NEUX phone registration step v73 ===== */
+#neuxRegistrationWelcome.is-phone-step {
+    height: min(92vh, 900px); height: min(92dvh, 900px);
+    min-height: 570px; max-height: 900px;
+    transition: height .62s cubic-bezier(.2,.8,.2,1), transform .72s cubic-bezier(.18,.88,.22,1), opacity .32s ease, visibility .32s;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-card {
+    justify-content: flex-start;
+    height:100%; min-height:0;
+    padding-top: clamp(18px, 2.4vh, 26px);
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    overflow:hidden; scrollbar-width:none;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-card::-webkit-scrollbar { display:none; }
+#neuxRegistrationWelcome.is-phone-step .neux-reg-mascot {
+    width:min(34vw, 15vh, 132px); margin-bottom:2px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-title {
+    font-size:clamp(21px,5.8vw,28px); margin:0 0 1px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-copy {
+    font-size:clamp(11px,2.9vw,13px); line-height:1.6;
+    margin:0 0 7px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-copy .ln.l1 { white-space: normal; }
+#neuxRegistrationWelcome.is-phone-step .neux-reg-copy .ln.l2 { display:none; }
+#neuxRegistrationWelcome.is-phone-step .neux-reg-start { display:none !important; }
+.neux-phone-entry {
+    width: min(100%, 390px); display:none; flex-direction:column; align-items:stretch;
+    gap: 9px; margin: 0 auto; direction:rtl; position:relative; z-index:3;
+    animation: neuxPhoneIn .55s cubic-bezier(.16,1,.3,1) both;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-entry { display:flex; }
+@keyframes neuxPhoneIn { from { opacity:0; transform:translateY(16px) scale(.985); filter:blur(5px); } to { opacity:1; transform:none; filter:blur(0); } }
+.neux-phone-label { color:#494357; font:700 13px/1.6 "Noto Sans Arabic",sans-serif; text-align:right; padding:0 5px; }
+.neux-phone-display {
+    min-height:58px; width:100%; display:flex; align-items:center; justify-content:center;
+    padding:8px 16px; border-radius:20px; border:1px solid rgba(255,255,255,.96);
+    background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(247,244,255,.72));
+    box-shadow:0 10px 26px rgba(66,49,111,.09),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(141,119,194,.08);
+    color:#201b2c; font:700 22px/1.4 'Roboto',sans-serif; letter-spacing:1.5px;
+    direction:ltr; text-align:center; user-select:none; -webkit-user-select:none;
+}
+.neux-phone-display.is-empty { color:#aaa5b5; font-size:15px; font-weight:500; letter-spacing:0; }
+.neux-phone-hint { min-height:16px; color:#8a8498; font:400 10.5px/1.5 "Noto Sans Arabic",sans-serif; text-align:center; }
+.neux-phone-entry {
+    width: min(100%, 390px); display:none; flex-direction:column; align-items:stretch;
+    gap:6px; margin:0 auto; direction:rtl; position:relative; z-index:3;
+    flex:1 1 auto; min-height:0; animation:neuxPhoneIn .55s cubic-bezier(.16,1,.3,1) both;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-entry { display:flex; }
+@keyframes neuxPhoneIn { from { opacity:0; transform:translateY(12px) scale(.99); filter:blur(3px); } to { opacity:1; transform:none; filter:blur(0); } }
+.neux-phone-label { color:#494357; font:700 13px/1.5 "Noto Sans Arabic",sans-serif; text-align:right; padding:0 5px; }
+.neux-phone-display {
+    min-height:58px; width:100%; display:flex; align-items:center; justify-content:center;
+    padding:8px 16px; border-radius:22px; border:1px solid rgba(255,255,255,.98);
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,241,252,.84));
+    box-shadow:0 12px 30px rgba(66,49,111,.11),0 2px 7px rgba(255,255,255,.9),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(141,119,194,.09);
+    color:#201b2c; font:700 22px/1.4 'Roboto',sans-serif; letter-spacing:1.5px;
+    direction:ltr; text-align:center; user-select:none; -webkit-user-select:none;
+}
+.neux-phone-display.is-empty { color:#aaa5b5; font-size:15px; font-weight:500; letter-spacing:0; }
+.neux-phone-hint { min-height:14px; color:#8a8498; font:400 10px/1.4 "Noto Sans Arabic",sans-serif; text-align:center; }
+/* The keypad follows the exact 3×4 layout, labels, tones and corner treatment
+   of the user's supplied Telegram-style numeric keyboard. */
+.neux-phone-keypad {
+    width:100%; height:clamp(238px, 36dvh, 292px); flex:0 0 auto;
+    padding:0 2px; margin-top:auto; display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr));
+    gap:clamp(7px,1.35vh,11px) clamp(9px,2vw,14px); direction:ltr; touch-action:manipulation;
+}
+.neux-phone-key {
+    position:relative; border:0; cursor:pointer; overflow:hidden;
+    background:#F1F1F3; border-radius:clamp(13px,3.7vw,19px);
+    box-shadow:none; color:#101012; transition:background-color .12s cubic-bezier(.2,0,0,1);
+    -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
+    display:flex; align-items:center; justify-content:center;
+    font:400 clamp(25px,6.2vw,32px)/1 'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+.neux-phone-key[data-phone-key="1"] { border-radius:25px 14px 14px 14px; }
+.neux-phone-key[data-phone-key="3"] { border-radius:14px 25px 14px 14px; }
+.neux-phone-key[data-phone-key="del"] { border-radius:14px 14px 25px 14px; }
+@media (hover:hover) { .neux-phone-key:hover { background:#ECEDF0; } }
+.neux-phone-key:active,.neux-phone-key.pressed { background:#E2E3E7; }
+.neux-phone-key .digit { position:absolute; left:24%; top:50%; transform:translate(-50%,-50%); font-size:clamp(25px,6.2vw,32px); color:#101012; }
+.neux-phone-key .letters {
+    position:absolute; left:70%; top:50%; transform:translate(-50%,-50%);
+    margin:0; color:#A6A6AB; font:400 clamp(10px,2.8vw,13px)/1 'Roboto',sans-serif; letter-spacing:1px;
+}
+.neux-phone-key .letters.plus { font-size:clamp(12px,3vw,15px); }
+.neux-phone-key.blank { background:transparent; pointer-events:none; }
+.neux-phone-key.delete svg { width:clamp(24px,6vw,30px); height:auto; color:#17171A; }
+.neux-phone-key .tg-ripple { position:absolute; border-radius:50%; pointer-events:none; background:rgba(16,18,20,.075); transform:scale(0); }
+@media (max-height:700px) {
+  #neuxRegistrationWelcome.is-phone-step { height:96vh; height:96dvh; min-height:520px; }
+  #neuxRegistrationWelcome.is-phone-step .neux-reg-card { padding-top:12px; padding-bottom:calc(7px + env(safe-area-inset-bottom,0px)); }
+  #neuxRegistrationWelcome.is-phone-step .neux-reg-mascot { width:min(28vw,11vh,94px); }
+  .neux-phone-keypad { height:clamp(218px,35dvh,260px); gap:6px 8px; }
+  .neux-phone-display { min-height:49px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .neux-phone-entry { animation:none; }
+  #neuxRegistrationWelcome.is-phone-step { transition:transform .01ms,opacity .01ms,height .01ms; }
+}
+
+
+
+/* ===== NEUX phone-step compact height refinement v79 ===== */
+/* Shorten only the phone-entry sheet; keep the original keypad dimensions and
+   the mascot/network artwork scale unchanged. */
+#neuxRegistrationWelcome.is-phone-step {
+    height: min(84dvh, 820px) !important;
+    min-height: 540px !important;
+    max-height: 820px !important;
+}
+@media (max-height: 700px) {
+    #neuxRegistrationWelcome.is-phone-step {
+        height: 88dvh !important;
+        min-height: 500px !important;
+        max-height: 88dvh !important;
+    }
+}
+
 </style>
 </head>
 
@@ -3087,6 +3218,8 @@ document.querySelectorAll(".menu-box").forEach(box => {
             // viewport has settled, otherwise the sheet is placed against a half-resized viewport and the page locks.
             const openGate = () => {
                 gate._opening = false;
+                if (typeof gate._cancelRegistrationClose === "function") gate._cancelRegistrationClose();
+                gate.inert = false;
                 gate.classList.add("is-open");
                 gate.setAttribute("aria-hidden", "false");
                 document.body.classList.add("neux-registration-open");
@@ -5498,32 +5631,23 @@ html body #chatBar.menu-box.chat-bar.has-attachments {
 .neux-reg-title { filter: none; }
 #neuxRegistrationWelcome.is-open .neux-reg-title { filter: none; }
 
-/* round pill button, natural black, no icon, no cast shadow */
+/* matte black registration button — flat surface, absolutely no shadow */
 .neux-reg-start {
     position: relative; overflow: hidden; isolation: isolate;
     width: min(100%, 340px); min-height: 60px; padding: 0 36px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.10); cursor: pointer; color: #fff;
+    border: 1px solid #171717; cursor: pointer; color: #fff;
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(180deg, #1d1c22 0%, #0a0a0d 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 -2px 4px rgba(0,0,0,.45);
+    background: #171717;
+    box-shadow: none !important;
     font: 800 16.5px/1.8 "Noto Sans Arabic", sans-serif; letter-spacing: 0;
     -webkit-tap-highlight-color: transparent;
-    transition: transform .22s ease, filter .22s ease;
+    transition: background-color .18s ease, transform .22s ease;
 }
 .neux-reg-start span { position: relative; z-index: 2; }
-.neux-reg-start::before {            /* soft glossy top */
-    content: ""; position: absolute; z-index: 1; left: 9%; right: 9%; top: 3px; height: 42%; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); pointer-events: none;
-}
-.neux-reg-start::after {             /* moving light sweep */
-    content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 36%; left: -50%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,.20), transparent);
-    transform: skewX(-18deg); pointer-events: none;
-    animation: neuxBtnSweep 4.2s ease-in-out 1.8s infinite;
-}
-@keyframes neuxBtnSweep { 0% { left: -50%; } 38%, 100% { left: 130%; } }
-.neux-reg-start:hover { transform: translateY(-2px); filter: brightness(1.18); }
-.neux-reg-start:active { transform: scale(.985); filter: brightness(1.05); }
+.neux-reg-start::before,
+.neux-reg-start::after { content: none !important; display: none !important; }
+.neux-reg-start:hover { transform: translateY(-1px); background: #222; filter: none; box-shadow: none !important; }
+.neux-reg-start:active { transform: scale(.985); background: #101010; filter: none; box-shadow: none !important; }
 
 /* ---- smooth, bouncy closing ---- */
 #neuxRegistrationWelcome.is-closing {
@@ -5550,7 +5674,7 @@ html body #chatBar.menu-box.chat-bar.has-attachments {
     100% { transform: translateY(70px) scale(.62);       opacity: 0; }
 }
 
-body.neux-registration-open { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+body.neux-registration-open { overflow: hidden; overscroll-behavior: none; }
 .neux-reg-start, .neux-reg-close { touch-action: manipulation; }
 /* Soft frosted-glass veil over the page behind the bottom sheet. */
 body::before {
@@ -5590,6 +5714,143 @@ body.neux-registration-open .top-menu {
   .neux-reg-mascot::before { opacity: .8; transform: none; }
 }
 
+
+/* ===== NEUX phone-step refinement v75 ===== */
+:root { --neux-key-u: calc(min(100vw, 500px) / 1080); }
+/* Keep the original hero/network/mascot scale; move the composition down instead. */
+#neuxRegistrationWelcome.is-phone-step .neux-reg-card {
+    padding-top: clamp(30px, 4.2vh, 48px) !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    justify-content: flex-start !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-mascot {
+    width: min(clamp(168px, 47vw, 236px), 27vh) !important;
+    margin: 0 auto clamp(2px, 1vh, 10px) !important;
+    flex: 0 0 auto !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-reg-title { margin-top: 0 !important; }
+#neuxRegistrationWelcome.is-phone-step .neux-reg-copy { margin-bottom: 10px !important; }
+
+/* Telegram-like floating field label: it interrupts the top edge of the phone box. */
+#neuxRegistrationWelcome.is-phone-step .neux-phone-entry {
+    width: min(100%, 390px) !important; gap: 7px !important;
+    margin: 25px auto 0 !important; flex: 1 1 auto !important;
+    min-height: 0 !important; position: relative !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-label {
+    position: absolute !important; z-index: 2 !important;
+    top: 7px !important; right: 20px !important;
+    transform: translateY(-50%) !important; padding: 0 10px !important;
+    margin: 0 !important; color: #625b70 !important;
+    background: linear-gradient(180deg, #f8f7fc, #f3f0fa) !important;
+    border-radius: 20px !important;
+    font: 700 12px/1.7 "Noto Sans Arabic", sans-serif !important;
+    text-align: center !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-display {
+    min-height: 66px !important; flex: 0 0 66px !important;
+    margin-top: 7px !important; padding: 0 15px 0 18px !important;
+    display: flex !important; align-items: center !important; flex-direction: row !important;
+    direction: rtl !important; gap: 0 !important; border-radius: 21px !important;
+    border: 1px solid rgba(255,255,255,.99) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(244,241,252,.88)) !important;
+    box-shadow: 0 14px 34px rgba(66,49,111,.13), 0 2px 9px rgba(255,255,255,.96), inset 0 2px 0 #fff, inset 0 -1px 0 rgba(141,119,194,.10) !important;
+    color: #24202d !important; overflow: hidden !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-country-code {
+    flex: 0 0 auto !important; min-width: 91px !important; height: 34px !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    gap: 7px !important; direction: ltr !important; unicode-bidi: isolate !important;
+    color: #373143 !important; font: 700 15px/1 'Roboto',sans-serif !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-country-code .flag {
+    font-family: system-ui,sans-serif !important; font-size: 19px !important; line-height: 1 !important;
+    filter: drop-shadow(0 1px 1px rgba(25,20,35,.12));
+}
+#neuxRegistrationWelcome.is-phone-step .neux-country-divider {
+    align-self: center !important; flex: 0 0 1px !important; height: 31px !important;
+    margin: 0 13px 0 12px !important;
+    background: linear-gradient(180deg, transparent, rgba(113,103,133,.34) 18%, rgba(113,103,133,.34) 82%, transparent) !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-number {
+    flex: 1 1 auto !important; min-width: 0 !important; display: block !important;
+    direction: ltr !important; unicode-bidi: isolate !important; text-align: left !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important;
+    color: #25212e !important; font: 500 18px/1.3 'Roboto',sans-serif !important;
+    letter-spacing: .45px !important; font-variant-numeric: tabular-nums !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-display.is-empty .neux-phone-number::before {
+    content: '9xx xxx xxxx'; color: #aaa5b5; opacity: .66; letter-spacing: .6px;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-hint { display: none !important; }
+
+/* Exact scale, grid dimensions, spacing, key typography and corner radii from
+   the user's supplied numeric-keypad source (1080 x 2340 reference scale). */
+#neuxRegistrationWelcome.is-phone-step .neux-phone-keypad {
+    width: 100% !important;
+    height: calc(var(--neux-key-u) * 583) !important;
+    min-height: calc(var(--neux-key-u) * 583) !important;
+    max-height: calc(var(--neux-key-u) * 583) !important;
+    flex: 0 0 calc(var(--neux-key-u) * 583) !important;
+    padding: 0 calc(var(--neux-key-u) * 10) !important;
+    margin-top: auto !important; display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(4, 1fr) !important;
+    gap: calc(var(--neux-key-u) * 17) calc(var(--neux-key-u) * 19) !important;
+    direction: ltr !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key {
+    position: relative !important; border: 0 !important; padding: 0 !important;
+    overflow: hidden !important; background: #F1F1F3 !important;
+    border-radius: calc(var(--neux-key-u) * 40) !important; box-shadow: none !important;
+    transition: background-color .12s cubic-bezier(.2,0,0,1) !important;
+    -webkit-touch-callout: none !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key[data-phone-key="1"] {
+    border-radius: calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key[data-phone-key="3"] {
+    border-radius: calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key[data-phone-key="del"] {
+    border-radius: calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40) !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key .digit {
+    position: absolute !important; left: 24% !important; top: 50% !important;
+    transform: translate(-50%,-50%) !important;
+    font-size: calc(var(--neux-key-u) * 70) !important; color: #101012 !important;
+    font-family: 'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important;
+    font-weight: 400 !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key .letters {
+    position: absolute !important; left: 70% !important; top: 50% !important;
+    transform: translate(-50%,-50%) !important; margin: 0 !important;
+    font: 400 calc(var(--neux-key-u) * 38)/1 'Roboto',sans-serif !important;
+    letter-spacing: calc(var(--neux-key-u) * 2) !important; color: #A6A6AB !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key .letters.plus { font-size: calc(var(--neux-key-u) * 40) !important; }
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key.blank { background: transparent !important; pointer-events: none !important; }
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key[data-phone-key="del"] svg {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    transform: translate(-50%,-50%) !important;
+    width: calc(var(--neux-key-u) * 66) !important;
+    height: calc(var(--neux-key-u) * 48) !important; color: #17171A !important;
+}
+@media (hover:hover) { #neuxRegistrationWelcome.is-phone-step .neux-phone-key:hover { background: #ECEDF0 !important; } }
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key:active,
+#neuxRegistrationWelcome.is-phone-step .neux-phone-key.pressed { background: #E2E3E7 !important; }
+@media (max-height:520px) {
+  #neuxRegistrationWelcome.is-phone-step .neux-phone-keypad {
+    height: calc(var(--neux-key-u) * 430) !important;
+    min-height: calc(var(--neux-key-u) * 430) !important;
+    max-height: calc(var(--neux-key-u) * 430) !important;
+    flex-basis: calc(var(--neux-key-u) * 430) !important;
+    gap: calc(var(--neux-key-u) * 12) calc(var(--neux-key-u) * 16) !important;
+  }
+  #neuxRegistrationWelcome.is-phone-step .neux-phone-key .digit { font-size: calc(var(--neux-key-u) * 56) !important; }
+  #neuxRegistrationWelcome.is-phone-step .neux-phone-key .letters { font-size: calc(var(--neux-key-u) * 30) !important; }
+}
+
 </style>
 
 
@@ -5609,6 +5870,33 @@ body.neux-registration-open .top-menu {
       <span class="ln l2">لطفا جهت شروع و استفاده از <strong>{ نیوکس }</strong> با شماره تلفن همراه خود ثبت نام نمایید</span>
     </p>
     <button class="neux-reg-start" type="button"><span>شروع به ثبت نام</span></button>
+
+    <div class="neux-phone-entry" id="neuxPhoneEntry" aria-label="ورود شماره تلفن همراه">
+      <label class="neux-phone-label" for="neuxPhoneDisplay">شماره تلفن</label>
+      <div class="neux-phone-display is-empty" id="neuxPhoneDisplay" role="textbox" aria-readonly="true" aria-live="polite" dir="rtl">
+        <span class="neux-country-code" aria-label="کد کشور ایران"><span class="flag" aria-hidden="true">🇮🇷</span><b>+98</b></span>
+        <span class="neux-country-divider" aria-hidden="true"></span>
+        <span class="neux-phone-number" id="neuxPhoneNumber" dir="ltr"></span>
+      </div>
+      <div class="neux-phone-hint" id="neuxPhoneHint" aria-hidden="true"></div>
+      <div class="neux-phone-keypad" id="neuxPhoneKeypad" role="group" aria-label="Numeric keypad">
+        <button class="neux-phone-key" type="button" data-phone-key="1" aria-label="1"><span class="digit">1</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="2" aria-label="2 ABC"><span class="digit">2</span><span class="letters">ABC</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="3" aria-label="3 DEF"><span class="digit">3</span><span class="letters">DEF</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="4" aria-label="4 GHI"><span class="digit">4</span><span class="letters">GHI</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="5" aria-label="5 JKL"><span class="digit">5</span><span class="letters">JKL</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="6" aria-label="6 MNO"><span class="digit">6</span><span class="letters">MNO</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="7" aria-label="7 PQRS"><span class="digit">7</span><span class="letters">PQRS</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="8" aria-label="8 TUV"><span class="digit">8</span><span class="letters">TUV</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="9" aria-label="9 WXYZ"><span class="digit">9</span><span class="letters">WXYZ</span></button>
+        <div class="neux-phone-key blank" aria-hidden="true"></div>
+        <button class="neux-phone-key" type="button" data-phone-key="0" aria-label="0"><span class="digit">0</span><span class="letters plus">+</span></button>
+        <button class="neux-phone-key" type="button" data-phone-key="del" aria-label="Backspace, hold to clear">
+          <svg viewBox="0 0 26 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5h13.2c1.3 0 2.3 1 2.3 2.3v11.4c0 1.3-1 2.3-2.3 2.3H9c-.7 0-1.4-.3-1.8-.9L1.5 9.5l5.7-7.1c.4-.6 1.1-.9 1.8-.9Z"/><path d="m12 6.5 6 6m0-6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
   </div>
 </section>
 <script>
@@ -5620,21 +5908,44 @@ body.neux-registration-open .top-menu {
   const ctx = cv.getContext('2d');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- close handling: springy slide-down ---- */
+  /* ---- single, deterministic back/close controller ---- */
   let closeTimer = 0;
-  const close = () => {
-    if (!gate.classList.contains('is-open')) return;
+  const backToWelcome = () => {
+    if (!gate.classList.contains('is-open') || !gate.classList.contains('is-phone-step')) return false;
+    gate.dispatchEvent(new CustomEvent('neux:registration-back'));
+    return true;
+  };
+  const cancelCloseAnimation = () => {
+    clearTimeout(closeTimer);
+    closeTimer = 0;
+    gate.classList.remove('is-closing');
+  };
+  gate._cancelRegistrationClose = cancelCloseAnimation;
+  const closeSheet = () => {
+    if (!gate.classList.contains('is-open') || gate.classList.contains('is-phone-step')) return;
+    if (gate.classList.contains('is-closing')) return;
     gate.classList.add('is-closing');
     gate.classList.remove('is-open');
     gate.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('neux-registration-open');
     clearTimeout(closeTimer);
-    closeTimer = setTimeout(() => gate.classList.remove('is-closing'), reduce ? 50 : 1060);
+    closeTimer = setTimeout(() => {
+      gate.classList.remove('is-closing');
+      closeTimer = 0;
+    }, reduce ? 80 : 1080);
   };
-  gate.querySelector('[data-registration-close]').addEventListener('click', close);
-  document.addEventListener('touchmove', e => { if (gate.classList.contains('is-open')) e.preventDefault(); }, { passive: false });
-  gate.addEventListener('wheel', e => e.preventDefault(), { passive: false });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && gate.classList.contains('is-open')) close(); });
+  const backButton = gate.querySelector('[data-registration-close]');
+  if (backButton) backButton.addEventListener('click', e => {
+    e.preventDefault();
+    if (!backToWelcome()) closeSheet();
+  });
+  /* No document-wide touchmove blocker: it can cancel taps on mobile back controls. */
+  gate.addEventListener('wheel', e => { if (gate.classList.contains('is-open')) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !gate.classList.contains('is-open')) return;
+    e.preventDefault();
+    if (!backToWelcome()) closeSheet();
+  });
 
   /* ---- mascot: reuse the home mascot (fresh copy each time so its intro animation replays) ---- */
   let mascotTimer = 0;
@@ -5811,5 +6122,113 @@ function neuxCurvedGrid(ctx, W, H, t, o) {
 })();
 </script>
 
+
+<script>
+/* ===== NEUX phone keypad controller v73 ===== */
+(function(){
+  const gate = document.getElementById('neuxRegistrationWelcome');
+  if (!gate || gate.dataset.phoneFlowBound === '1') return;
+  gate.dataset.phoneFlowBound = '1';
+  const start = gate.querySelector('.neux-reg-start');
+  const close = gate.querySelector('[data-registration-close]');
+  const title = document.getElementById('neuxRegTitle');
+  const copy = gate.querySelector('.neux-reg-copy');
+  const display = document.getElementById('neuxPhoneDisplay');
+  const numberOutput = document.getElementById('neuxPhoneNumber');
+  const hint = document.getElementById('neuxPhoneHint');
+  const pad = document.getElementById('neuxPhoneKeypad');
+  if (!start || !title || !copy || !display || !numberOutput || !pad) return;
+  const originalTitle = title.innerHTML;
+  const originalCopy = copy.innerHTML;
+  let digits = '';
+  const MAX_DIGITS = 10;
+  let deleteHold = 0, holdFired = false;
+
+  function paint(){
+    const formatted = digits.length > 6
+      ? digits.slice(0,3) + ' ' + digits.slice(3,6) + ' ' + digits.slice(6)
+      : digits.length > 3 ? digits.slice(0,3) + ' ' + digits.slice(3) : digits;
+    numberOutput.textContent = formatted;
+    display.classList.toggle('is-empty', !digits);
+    display.setAttribute('aria-label', digits ? 'شماره واردشده با کد ایران +98: ' + digits.split('').join(' ') : 'کد کشور ایران +98، شماره تلفن خالی');
+  }
+  function press(key){
+    if(key === 'del') digits = digits.slice(0,-1);
+    else if(/^\d$/.test(key) && digits.length < MAX_DIGITS){
+      /* +98 is fixed in the field; discard a domestic trunk zero if the user taps it first. */
+      if(!(digits.length === 0 && key === '0')) digits += key;
+    }
+    paint();
+    try { if(navigator.vibrate) navigator.vibrate(key === 'del' ? 14 : 9); } catch(e){}
+    pad.dispatchEvent(new CustomEvent('neux:phone-input',{bubbles:true,detail:{value:'+98'+digits, nationalNumber:digits, countryCode:'+98'}}));
+  }
+  function enterPhoneStep(){
+    if(!gate.classList.contains('is-open') || gate.classList.contains('is-phone-step')) return;
+    digits = ''; paint();
+    gate.classList.remove('is-closing');
+    gate.classList.add('is-phone-step');
+    gate.setAttribute('aria-hidden','false');
+    document.body.classList.add('neux-registration-open');
+    title.innerHTML = 'شماره تلفن <span class="nx">همراه</span>';
+    const lines = copy.querySelectorAll('.ln');
+    if(lines[0]) lines[0].textContent = 'شماره تلفن همراهت رو وارد کن تا ثبت‌نام رو ادامه بدیم';
+    if(lines[1]) lines[1].textContent = '';
+    if(close) close.setAttribute('aria-label','بستن ثبت‌نام');
+    /* Keep focus off the keypad: programmatic focus can shift the sheet on mobile browsers. */
+  }
+  function resetPhoneStep(){
+    if(!gate.classList.contains('is-open') || !gate.classList.contains('is-phone-step')) return;
+    gate.classList.remove('is-phone-step', 'is-closing');
+    gate.setAttribute('aria-hidden','false');
+    document.body.classList.add('neux-registration-open');
+    title.innerHTML = originalTitle;
+    copy.innerHTML = originalCopy;
+    digits = ''; paint();
+    if(close) close.setAttribute('aria-label','بازگشت');
+  }
+  start.addEventListener('click', enterPhoneStep);
+  gate.addEventListener('neux:registration-back', resetPhoneStep);
+
+  pad.querySelectorAll('[data-phone-key]').forEach(btn=>{
+    const key = btn.getAttribute('data-phone-key');
+    btn.addEventListener('click',()=>{
+      if(key === 'del' && holdFired){ holdFired=false; return; }
+      press(key);
+    });
+    if(key === 'del'){
+      btn.addEventListener('contextmenu',e=>e.preventDefault());
+      btn.addEventListener('pointerdown',()=>{
+        holdFired=false; clearTimeout(deleteHold);
+        deleteHold=setTimeout(()=>{ holdFired=true; digits=''; paint(); try{navigator.vibrate&&navigator.vibrate(26)}catch(e){} },520);
+      });
+      ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(deleteHold)));
+    }
+    btn.addEventListener('pointerdown',e=>{
+      if(!btn.animate) return;
+      const r=btn.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+      const radius=Math.hypot(r.width,r.height);
+      const ripple=document.createElement('span'); ripple.className='tg-ripple';
+      ripple.style.cssText='width:'+radius*2+'px;height:'+radius*2+'px;left:'+(x-radius)+'px;top:'+(y-radius)+'px';
+      btn.appendChild(ripple);
+      const a=ripple.animate([{transform:'scale(0)',opacity:.9},{transform:'scale(1)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,0,0,1)'});
+      a.finished.then(()=>ripple.remove()).catch(()=>ripple.remove());
+    });
+  });
+  document.addEventListener('keydown',e=>{
+    if(!gate.classList.contains('is-open') || !gate.classList.contains('is-phone-step')) return;
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    if(/^\d$/.test(e.key)){ e.preventDefault(); press(e.key); }
+    else if(e.key==='Backspace'){ e.preventDefault(); press('del'); }
+  });
+  paint();
+  gate.addEventListener('neux:registration-reset',resetPhoneStep);
+  new MutationObserver(()=>{ if(!gate.classList.contains('is-open')) resetPhoneStep(); })
+    .observe(gate,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body>
 </html>
+
+
+
