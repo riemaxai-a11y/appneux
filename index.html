@@ -4,6 +4,7 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1782,6 +1783,230 @@ html.keyboard-open .menu-box.chat-bar.has-text {
     }
 }
 
+
+
+/* NEUX content protection: disable ordinary text/image selection and drag. */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+}
+img, svg, picture, video, canvas {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+
+/* ===== NEUX v87: animated five-digit verification screen ===== */
+#neuxRegistrationWelcome.is-otp-step {
+    height:min(92vh,900px); height:min(92dvh,900px);
+    min-height:570px; max-height:900px;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-card {
+    justify-content:flex-start !important; height:100%; min-height:0;
+    padding-top:clamp(18px,2.4vh,26px) !important;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important;
+    overflow:hidden; scrollbar-width:none;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-mascot {
+    width:min(34vw,15vh,132px); margin-bottom:2px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-title {
+    font-size:clamp(21px,5.8vw,28px); margin:0 0 1px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-copy {
+    font-size:clamp(11px,2.9vw,13px); line-height:1.6;
+    margin:0 0 7px; flex:0 0 auto;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-start,
+#neuxRegistrationWelcome.is-otp-step .neux-phone-entry { display:none !important; }
+.neux-otp-entry {
+    width:min(100%,390px); margin:0 auto; display:none; flex:1 1 auto;
+    min-height:0; flex-direction:column; align-items:stretch; gap:8px;
+    position:relative; z-index:3; direction:rtl;
+    animation:neuxPhoneIn .55s cubic-bezier(.16,1,.3,1) both;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-otp-entry { display:flex; }
+.neux-otp-caption {
+    color:#494357; font:600 12px/1.7 "Noto Sans Arabic",sans-serif;
+    text-align:center; margin:0 0 2px;
+}
+.neux-otp-caption strong { color:#292438; font-weight:800; direction:ltr; unicode-bidi:isolate; }
+.neux-otp-boxes {
+    width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:clamp(7px,2.2vw,12px); direction:ltr; margin:4px 0 2px;
+}
+.neux-otp-box {
+    height:clamp(52px,14vw,66px); min-width:0; display:flex; align-items:center;
+    justify-content:center; border-radius:17px; border:1px solid rgba(255,255,255,.98);
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,241,252,.86));
+    box-shadow:0 9px 23px rgba(66,49,111,.09),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(141,119,194,.08);
+    color:#25212e; font:600 clamp(23px,6vw,29px)/1 'Roboto',sans-serif;
+    font-variant-numeric:tabular-nums; transition:background .24s,border-color .24s,box-shadow .24s;
+    transform:translateZ(0);
+}
+.neux-otp-box.is-active { border-color:rgba(112,105,157,.42); box-shadow:0 0 0 3px rgba(145,137,190,.10),0 9px 23px rgba(66,49,111,.09),inset 0 2px 0 #fff; }
+.neux-otp-box .otp-digit { display:block; animation:neuxOtpDigitIn .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes neuxOtpDigitIn { 0%{opacity:0;transform:translateY(8px) scale(.72);filter:blur(3px)} 70%{opacity:1;transform:translateY(-1px) scale(1.08);filter:blur(0)} 100%{opacity:1;transform:none} }
+.neux-otp-box.is-pop { animation:neuxOtpBoxPop .28s cubic-bezier(.16,1,.3,1); }
+@keyframes neuxOtpBoxPop { 0%{transform:scale(1)} 45%{transform:scale(1.055)} 100%{transform:scale(1)} }
+.neux-otp-boxes.is-correct .neux-otp-box {
+    color:#16834b; border-color:rgba(41,183,111,.58);
+    background:linear-gradient(145deg,rgba(239,255,246,.99),rgba(213,248,228,.92));
+    box-shadow:0 8px 22px rgba(34,160,91,.13),inset 0 2px 0 rgba(255,255,255,.98);
+    animation:neuxOtpSuccess .42s cubic-bezier(.16,1,.3,1) both;
+}
+.neux-otp-boxes.is-correct .neux-otp-box:nth-child(2){animation-delay:.045s}
+.neux-otp-boxes.is-correct .neux-otp-box:nth-child(3){animation-delay:.09s}
+.neux-otp-boxes.is-correct .neux-otp-box:nth-child(4){animation-delay:.135s}
+.neux-otp-boxes.is-correct .neux-otp-box:nth-child(5){animation-delay:.18s}
+@keyframes neuxOtpSuccess { 0%{transform:translateY(0) scale(1)} 45%{transform:translateY(-4px) scale(1.055)} 100%{transform:translateY(0) scale(1)} }
+.neux-otp-boxes.is-wrong .neux-otp-box {
+    color:#d43e49; border-color:rgba(224,72,82,.62);
+    background:linear-gradient(145deg,rgba(255,246,247,.99),rgba(255,224,227,.94));
+    box-shadow:0 8px 20px rgba(207,55,69,.11),inset 0 2px 0 rgba(255,255,255,.98);
+    animation:neuxOtpWrong .38s ease both;
+}
+@keyframes neuxOtpWrong { 0%,100%{transform:translateX(0)} 22%{transform:translateX(-3px)} 48%{transform:translateX(3px)} 72%{transform:translateX(-2px)} }
+.neux-otp-status {
+    min-height:17px; text-align:center; color:#8a8498;
+    font:500 10.5px/1.6 "Noto Sans Arabic",sans-serif; margin:0;
+}
+.neux-otp-status.is-correct { color:#16834b; }
+.neux-otp-status.is-wrong { color:#d43e49; }
+.neux-otp-keypad {
+    width:100%; height:clamp(238px,36dvh,292px); flex:0 0 auto;
+    padding:0 calc(var(--neux-key-u) * 10); margin-top:auto; display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr));
+    gap:clamp(7px,1.35vh,11px) clamp(9px,2vw,14px); direction:ltr;
+    touch-action:manipulation; position:relative; isolation:isolate; z-index:1;
+}
+.neux-otp-keypad::before {
+    content:""; position:absolute; z-index:-1; top:-9px; bottom:-9px;
+    left:50%; width:100vw; transform:translateX(-50%); border-radius:29px;
+    pointer-events:none;
+    background:linear-gradient(145deg,rgba(255,255,255,.43),rgba(238,242,250,.22) 48%,rgba(255,255,255,.34)),rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.68);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -1px 0 rgba(255,255,255,.24),0 10px 28px rgba(53,61,86,.09);
+    -webkit-backdrop-filter:blur(22px) saturate(1.35); backdrop-filter:blur(22px) saturate(1.35);
+}
+.neux-otp-key {
+    position:relative; border:0; padding:0; cursor:pointer; overflow:hidden;
+    background:#F1F1F3; border-radius:calc(var(--neux-key-u) * 40);
+    box-shadow:none; color:#101012; transition:background-color .12s cubic-bezier(.2,0,0,1);
+    -webkit-tap-highlight-color:transparent; display:flex; align-items:center; justify-content:center;
+    font:400 clamp(25px,6.2vw,32px)/1 'Roboto',sans-serif;
+}
+.neux-otp-key[data-otp-key="1"] { border-radius:calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40); }
+.neux-otp-key[data-otp-key="3"] { border-radius:calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40); }
+.neux-otp-key[data-otp-key="del"] { border-radius:calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 40) calc(var(--neux-key-u) * 70) calc(var(--neux-key-u) * 40); }
+.neux-otp-key .digit { position:absolute; left:24%; top:50%; transform:translate(-50%,-50%); font-size:calc(var(--neux-key-u) * 70); color:#101012; }
+.neux-otp-key .letters { position:absolute; left:70%; top:50%; transform:translate(-50%,-50%); margin:0; color:#A6A6AB; font:400 calc(var(--neux-key-u) * 38)/1 'Roboto',sans-serif; letter-spacing:calc(var(--neux-key-u) * 2); }
+.neux-otp-key .letters.plus { font-size:calc(var(--neux-key-u) * 40); }
+.neux-otp-key.blank { background:transparent; pointer-events:none; }
+.neux-otp-key.delete svg { width:calc(var(--neux-key-u) * 66); height:calc(var(--neux-key-u) * 48); color:#17171A; }
+.neux-otp-key .tg-ripple { position:absolute; border-radius:50%; pointer-events:none; background:rgba(16,18,20,.075); transform:scale(0); }
+@media (hover:hover) { .neux-otp-key:hover { background:#ECEDF0; } }
+.neux-otp-key:active,.neux-otp-key.pressed { background:#E2E3E7; }
+@media (max-height:700px) {
+  #neuxRegistrationWelcome.is-otp-step { height:96vh; height:96dvh; min-height:520px; }
+  #neuxRegistrationWelcome.is-otp-step .neux-reg-card { padding-top:12px !important; padding-bottom:calc(7px + env(safe-area-inset-bottom,0px)) !important; }
+  #neuxRegistrationWelcome.is-otp-step .neux-reg-mascot { width:min(28vw,11vh,94px); }
+  .neux-otp-keypad { height:clamp(218px,35dvh,260px); gap:6px 8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .neux-otp-entry,.neux-otp-box .otp-digit,.neux-otp-box.is-pop,.neux-otp-boxes.is-correct .neux-otp-box,.neux-otp-boxes.is-wrong .neux-otp-box { animation:none !important; }
+  .neux-otp-box { transition:none !important; }
+}
+
+
+
+/* ===== NEUX v88: compact OTP layout + wider keypad keys ===== */
+#neuxRegistrationWelcome.is-otp-step {
+    height:min(88vh,840px) !important;
+    height:min(88dvh,840px) !important;
+    min-height:520px !important;
+    max-height:840px !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-card {
+    padding-top:clamp(11px,1.6vh,17px) !important;
+    padding-bottom:calc(7px + env(safe-area-inset-bottom,0px)) !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-mascot {
+    width:min(31vw,13vh,116px) !important;
+    margin-bottom:0 !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-copy { margin-bottom:4px !important; }
+#neuxRegistrationWelcome.is-otp-step .neux-otp-entry { gap:6px !important; }
+#neuxRegistrationWelcome.is-otp-step .neux-otp-keypad {
+    height:clamp(205px,31dvh,248px) !important;
+    padding-left:calc(var(--neux-key-u) * 3) !important;
+    padding-right:calc(var(--neux-key-u) * 3) !important;
+    gap:clamp(6px,1.15vh,9px) clamp(6px,1.35vw,10px) !important;
+}
+@media (max-height:700px) {
+  #neuxRegistrationWelcome.is-otp-step {
+    height:94vh !important; height:94dvh !important;
+    min-height:490px !important; max-height:94dvh !important;
+  }
+  #neuxRegistrationWelcome.is-otp-step .neux-reg-card {
+    padding-top:9px !important;
+    padding-bottom:calc(5px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  #neuxRegistrationWelcome.is-otp-step .neux-reg-mascot { width:min(27vw,10vh,88px) !important; }
+  #neuxRegistrationWelcome.is-otp-step .neux-otp-keypad { height:clamp(190px,29dvh,224px) !important; }
+}
+
+
+/* ===== NEUX v89: reduce OTP empty vertical space, widen keypad buttons ===== */
+#neuxRegistrationWelcome.is-otp-step {
+    height:min(78vh,760px) !important;
+    height:min(78dvh,760px) !important;
+    min-height:500px !important;
+    max-height:760px !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-card {
+    padding-top:6px !important;
+    padding-bottom:calc(5px + env(safe-area-inset-bottom,0px)) !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-mascot {
+    margin-top:0 !important;
+    margin-bottom:0 !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-title {
+    margin-top:0 !important;
+    margin-bottom:0 !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-reg-copy {
+    margin-top:0 !important;
+    margin-bottom:2px !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-otp-entry {
+    gap:3px !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-otp-keypad {
+    width:min(calc(100vw - 24px),480px) !important;
+    max-width:none !important;
+    align-self:center !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    /* Preserve keypad height and all key typography; only expand the three columns. */
+}
+@media (max-height:700px) {
+  #neuxRegistrationWelcome.is-otp-step {
+    height:min(80vh,600px) !important;
+    height:min(80dvh,600px) !important;
+    min-height:500px !important;
+    max-height:600px !important;
+  }
+  #neuxRegistrationWelcome.is-otp-step .neux-reg-card {
+    padding-top:5px !important;
+    padding-bottom:calc(4px + env(safe-area-inset-bottom,0px)) !important;
+  }
+}
+
 </style>
 </head>
 
@@ -1801,7 +2026,6 @@ html.keyboard-open .menu-box.chat-bar.has-text {
             class="menu-button"
             id="sidebarButton"
             aria-label="منو"
-            title="منو"
         >
 
             <!-- Original sidebar SVG -->
@@ -1838,7 +2062,6 @@ html.keyboard-open .menu-box.chat-bar.has-text {
             class="menu-button"
             id="headphoneButton"
             aria-label="هدفون"
-            title="هدفون"
         >
 
             <!-- Original headphones SVG -->
@@ -1865,7 +2088,6 @@ html.keyboard-open .menu-box.chat-bar.has-text {
             class="menu-button"
             id="editButton"
             aria-label="ویرایش"
-            title="ویرایش"
         >
 
             <!-- Original edit SVG -->
@@ -1901,7 +2123,7 @@ html.keyboard-open .menu-box.chat-bar.has-text {
 <main class="home">
     <section class="welcome" aria-label="خوش‌آمدگویی">
         <div class="mascot-stage">
-            <svg class="mascot-art" role="img" aria-label="کاراکتر سه‌بعدی بنفش متحرک نیوکس" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" xmlns:c2pa="http://c2pa.org/manifest"><title>Animated soft 3D purple cloud mascot</title><style>.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop 1.3s both}
+            <svg class="mascot-art" role="img" aria-label="کاراکتر سه‌بعدی بنفش متحرک نیوکس" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" xmlns:c2pa="http://c2pa.org/manifest"><style>.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop 1.3s both}
 .bob,.sway,.breath{transform-box:fill-box;transform-origin:50% 100%}
 .bob{animation:bob 3.6s cubic-bezier(.45,0,.55,1) infinite 1.3s;will-change:transform}
 .sway{animation:sway 7.2s cubic-bezier(.45,0,.55,1) infinite 1.3s}
@@ -2635,7 +2857,7 @@ body:has(#chatBar:focus-within) .welcome-caption {
 
       <div class="chat-attachment-preview" id="chatAttachmentPreview" aria-label="پیوست‌های انتخاب‌شده" aria-live="polite"></div>
 
-    <button class="chat-btn chat-plus" id="plusButton" type="button" aria-label="افزودن" title="افزودن">
+    <button class="chat-btn chat-plus" id="plusButton" type="button" aria-label="افزودن">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
     </button>
 
@@ -2650,7 +2872,7 @@ body:has(#chatBar:focus-within) .welcome-caption {
         aria-label="پیام به نیوکس"
     ></textarea>
 
-    <button class="chat-btn chat-action" id="actionButton" type="button" aria-label="ضبط صدا" title="ضبط صدا">
+    <button class="chat-btn chat-action" id="actionButton" type="button" aria-label="ضبط صدا">
         <svg class="ic ic-mic" viewBox="0 0 24 24">
             <rect x="9" y="3" width="6" height="11.5" rx="3"/>
             <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>
@@ -2693,12 +2915,21 @@ body:has(#chatBar:focus-within) .welcome-caption {
 const sidebarButton = document.getElementById("sidebarButton");
 const headphoneButton = document.getElementById("headphoneButton");
 const editButton = document.getElementById("editButton");
-/* Sidebar */
+/* Sidebar / open registration from the single glass box on the right */
 
 sidebarButton.addEventListener("click", () => {
     sidebarButton.classList.toggle("active");
 
-    // Visual state only: no toast or text notification for navbar controls.
+    const gate = document.getElementById("neuxRegistrationWelcome");
+    if (!gate) return;
+    if (typeof gate._cancelRegistrationClose === "function") {
+        gate._cancelRegistrationClose();
+    }
+    gate.inert = false;
+    gate.classList.remove("is-closing");
+    gate.classList.add("is-open");
+    gate.setAttribute("aria-hidden", "false");
+    document.body.classList.add("neux-registration-open");
 });
 
 /* Headphones */
@@ -2713,7 +2944,8 @@ headphoneButton.addEventListener("click", () => {
 
 editButton.addEventListener("click", () => {
     editButton.classList.toggle("active");
-    // Visual state only: no toast or text notification for navbar controls.
+
+    // Visual state only: keep the two-icon box behavior unchanged.
 });
 
 
@@ -3202,7 +3434,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
         input.style.setProperty("text-align", rtl ? "right" : "left", "important");
 
         action.setAttribute("aria-label", hasContent ? "ارسال" : "ضبط صدا");
-        action.title = hasContent ? "ارسال" : "ضبط صدا";
+        action.removeAttribute("title");
 
         if (hasContent) action.classList.remove("recording");
     }
@@ -3384,7 +3616,7 @@ document.querySelectorAll(".menu-box").forEach(box => {
                 name.className = "chat-attachment-file-name";
                 const visibleName = Array.from(fileName);
                 name.textContent = visibleName.length > 13 ? visibleName.slice(0, 13).join("") : fileName;
-                name.title = fileName;
+                name.removeAttribute("title");
                 const type = document.createElement("div");
                 type.className = "chat-attachment-file-type";
                 type.textContent = extension === "file" ? "FILE" : extension.toUpperCase() + " file";
@@ -4243,7 +4475,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
         <div class="voice-wave" id="voiceWave" aria-hidden="true"></div>
 
         <div class="voice-row">
-            <button class="voice-btn voice-delete" id="voiceDelete" type="button" aria-label="حذف ضبط" title="حذف">
+            <button class="voice-btn voice-delete" id="voiceDelete" type="button" aria-label="حذف ضبط">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <g class="t-lid">
                     <path d="M12 2.75C11.0215 2.75 10.1871 3.37503 9.87787 4.24993C9.73983 4.64047 9.31134 4.84517 8.9208 4.70713C8.53026 4.56909 8.32557 4.1406 8.46361 3.75007C8.97804 2.29459 10.3661 1.25 12 1.25C13.634 1.25 15.022 2.29459 15.5365 3.75007C15.6745 4.1406 15.4698 4.56909 15.0793 4.70713C14.6887 4.84517 14.2602 4.64047 14.1222 4.24993C13.813 3.37503 12.9785 2.75 12 2.75Z"/>
@@ -4263,7 +4495,7 @@ html body #chatBar.menu-box.chat-bar.is-multiline > .chat-action { grid-area: au
                 <span class="voice-label" id="voiceLabel"></span>
             </div>
 
-            <button class="voice-btn voice-send" id="voiceSend" type="button" aria-label="ارسال و تبدیل به متن" title="ارسال">
+            <button class="voice-btn voice-send" id="voiceSend" type="button" aria-label="ارسال و تبدیل به متن">
                 <svg viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M19.7773,4.42984 C20.8652,3.97177 22.0315,4.8917 21.8394,6.05639 L19.5705,19.8131 C19.3517,21.1395 17.8949,21.9006 16.678,21.2396 C15.6597,20.6865 14.1489,19.8352 12.7873,18.9455 C12.1074,18.5012 10.0255,17.0766 10.2814,16.0625 C10.5002,15.1954 14.0001,11.9375 16.0001,10 C16.7857,9.23893 16.4279,8.79926 15.5001,9.5 C13.1985,11.2383 9.50332,13.8812 8.28136,14.625 C7.20323,15.2812 6.64031,15.3932 5.96886,15.2812 C4.74273,15.0769 3.60596,14.7605 2.67788,14.3758 C1.42351,13.8558 1.48461,12.132 2.67703,11.63 L19.7773,4.42984 Z" fill="#ffffff" stroke="rgba(255,255,255,.9)" stroke-width=".45" stroke-linejoin="round"/>
                 </svg>
@@ -5851,6 +6083,88 @@ body.neux-registration-open .top-menu {
   #neuxRegistrationWelcome.is-phone-step .neux-phone-key .letters { font-size: calc(var(--neux-key-u) * 30) !important; }
 }
 
+
+
+/* ===== NEUX v80: glass keypad surround + lower phone display ===== */
+/* Decorative glass stays behind the existing keys; the original keypad
+   dimensions, grid, key sizes, gaps and touch targets remain unchanged. */
+#neuxRegistrationWelcome.is-phone-step .neux-phone-keypad {
+    position: relative !important;
+    isolation: isolate !important;
+    z-index: 1 !important;
+    background: transparent !important;
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-keypad::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    /* Full-bleed glass surround: extend to both viewport edges while the
+       keypad grid and every individual key retain their original dimensions. */
+    top: -9px;
+    bottom: -9px;
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    max-width: none;
+    transform: translateX(-50%);
+    border-radius: 29px;
+    pointer-events: none;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.43), rgba(238,242,250,.22) 48%, rgba(255,255,255,.34)),
+        rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.68);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.82),
+        inset 0 -1px 0 rgba(255,255,255,.24),
+        0 10px 28px rgba(53,61,86,.09);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    backdrop-filter: blur(22px) saturate(1.35);
+}
+#neuxRegistrationWelcome.is-phone-step .neux-phone-display {
+    transform: translateY(9px) !important;
+}
+/* v81: keep the glass panel full-bleed even inside the centered keypad column. */
+#neuxRegistrationWelcome.is-phone-step .neux-phone-keypad::before {
+    width: 100vw !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+}
+
+
+/* ===== NEUX v90: restore OTP keypad alignment + compact sheet ===== */
+/* Give the OTP content a wider centered lane; keep the keypad inside that lane
+   so its grid stays centered and never shifts outside the sheet. */
+#neuxRegistrationWelcome.is-otp-step .neux-otp-entry {
+    width: min(100%, 480px) !important;
+    max-width: 480px !important;
+    align-self: center !important;
+}
+#neuxRegistrationWelcome.is-otp-step .neux-otp-keypad {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+/* Shorten the OTP sheet by removing unused vertical space, not by scaling
+   down the mascot, code boxes, text, or keypad keys. */
+#neuxRegistrationWelcome.is-otp-step {
+    height: min(72vh, 700px) !important;
+    height: min(72dvh, 700px) !important;
+    min-height: 470px !important;
+    max-height: 700px !important;
+}
+@media (max-height: 700px) {
+  #neuxRegistrationWelcome.is-otp-step {
+      height: 72vh !important;
+      height: 72dvh !important;
+      min-height: 460px !important;
+      max-height: 72dvh !important;
+  }
+}
+
 </style>
 
 
@@ -5894,6 +6208,30 @@ body.neux-registration-open .top-menu {
         <button class="neux-phone-key" type="button" data-phone-key="del" aria-label="Backspace, hold to clear">
           <svg viewBox="0 0 26 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5h13.2c1.3 0 2.3 1 2.3 2.3v11.4c0 1.3-1 2.3-2.3 2.3H9c-.7 0-1.4-.3-1.8-.9L1.5 9.5l5.7-7.1c.4-.6 1.1-.9 1.8-.9Z"/><path d="m12 6.5 6 6m0-6-6 6"/></svg>
         </button>
+      </div>
+    </div>
+
+    <div class="neux-otp-entry" id="neuxOtpEntry" aria-label="تأیید کد پنج رقمی">
+      <p class="neux-otp-caption">کد تأیید ارسال‌شده به <strong id="neuxOtpPhone">+98</strong> را وارد کن</p>
+      <div class="neux-otp-boxes" id="neuxOtpBoxes" dir="ltr" aria-label="پنج رقم کد تأیید">
+        <div class="neux-otp-box" data-otp-index="0"></div><div class="neux-otp-box" data-otp-index="1"></div>
+        <div class="neux-otp-box" data-otp-index="2"></div><div class="neux-otp-box" data-otp-index="3"></div>
+        <div class="neux-otp-box" data-otp-index="4"></div>
+      </div>
+      <p class="neux-otp-status" id="neuxOtpStatus" aria-live="polite">کد پنج رقمی را با کیبورد وارد کن</p>
+      <div class="neux-otp-keypad" id="neuxOtpKeypad" role="group" aria-label="صفحه‌کلید عددی کد تأیید">
+        <button class="neux-otp-key" type="button" data-otp-key="1"><span class="digit">1</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="2"><span class="digit">2</span><span class="letters">ABC</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="3"><span class="digit">3</span><span class="letters">DEF</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="4"><span class="digit">4</span><span class="letters">GHI</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="5"><span class="digit">5</span><span class="letters">JKL</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="6"><span class="digit">6</span><span class="letters">MNO</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="7"><span class="digit">7</span><span class="letters">PQRS</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="8"><span class="digit">8</span><span class="letters">TUV</span></button>
+        <button class="neux-otp-key" type="button" data-otp-key="9"><span class="digit">9</span><span class="letters">WXYZ</span></button>
+        <div class="neux-otp-key blank" aria-hidden="true"></div>
+        <button class="neux-otp-key" type="button" data-otp-key="0"><span class="digit">0</span><span class="letters plus">+</span></button>
+        <button class="neux-otp-key delete" type="button" data-otp-key="del" aria-label="حذف رقم"><svg viewBox="0 0 26 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5h13.2c1.3 0 2.3 1 2.3 2.3v11.4c0 1.3-1 2.3-2.3 2.3H9c-.7 0-1.4-.3-1.8-.9L1.5 9.5l5.7-7.1c.4-.6 1.1-.9 1.8-.9Z"/><path d="m12 6.5 6 6m0-6-6 6"/></svg></button>
       </div>
     </div>
 
@@ -6227,8 +6565,100 @@ function neuxCurvedGrid(ctx, W, H, t, o) {
 })();
 </script>
 
+<script id="neux-otp-controller">
+(function(){
+  const gate=document.getElementById('neuxRegistrationWelcome');
+  const phonePad=document.getElementById('neuxPhoneKeypad');
+  const phoneEntry=document.getElementById('neuxPhoneEntry');
+  const otpEntry=document.getElementById('neuxOtpEntry');
+  const otpPad=document.getElementById('neuxOtpKeypad');
+  const boxes=document.getElementById('neuxOtpBoxes');
+  const status=document.getElementById('neuxOtpStatus');
+  const phoneLabel=document.getElementById('neuxOtpPhone');
+  if(!gate||!phonePad||!phoneEntry||!otpEntry||!otpPad||!boxes||!status) return;
+  const cells=Array.from(boxes.querySelectorAll('.neux-otp-box'));
+  const VERIFY_CODE='12345'; // Demo code until a real SMS verification service is connected.
+  let entered='',locked=false,resetTimer=0,deleteTimer=0,deleteHeld=false;
+  function paintDigit(index,animate){
+    const cell=cells[index]; if(!cell) return;
+    cell.innerHTML=entered[index] ? '<span class="otp-digit">'+entered[index]+'</span>' : '';
+    cell.classList.toggle('is-active',index===entered.length && entered.length<5);
+    if(animate&&entered[index]){ cell.classList.remove('is-pop'); void cell.offsetWidth; cell.classList.add('is-pop'); }
+  }
+  function paintAll(animateIndex=-1){ cells.forEach((_,i)=>paintDigit(i,i===animateIndex)); }
+  function clearState(){ clearTimeout(resetTimer); entered=''; locked=false; boxes.classList.remove('is-correct','is-wrong'); status.className='neux-otp-status'; status.textContent='کد پنج رقمی را با کیبورد وارد کن'; paintAll(); }
+  function validate(){
+    if(entered.length!==5||locked) return;
+    locked=true;
+    if(entered===VERIFY_CODE){
+      boxes.classList.remove('is-wrong'); boxes.classList.add('is-correct');
+      status.className='neux-otp-status is-correct'; status.textContent='کد تأیید با موفقیت تأیید شد';
+      cells.forEach((_,i)=>paintDigit(i,false));
+    }else{
+      boxes.classList.remove('is-correct'); boxes.classList.add('is-wrong');
+      status.className='neux-otp-status is-wrong'; status.textContent='کد واردشده اشتباه است؛ دوباره تلاش کن';
+      resetTimer=setTimeout(()=>{ entered=''; locked=false; boxes.classList.remove('is-wrong'); status.className='neux-otp-status'; status.textContent='کد پنج رقمی را دوباره وارد کن'; paintAll(); },1050);
+    }
+  }
+  function press(key){
+    if(locked) return;
+    if(key==='del'){ if(entered.length) entered=entered.slice(0,-1); }
+    else if(/^\d$/.test(key)&&entered.length<5) entered+=key;
+    paintAll(entered.length-1);
+    try{ if(navigator.vibrate) navigator.vibrate(key==='del'?12:8); }catch(e){}
+    if(entered.length===5) validate();
+  }
+  function openOtp(phone){
+    if(gate.classList.contains('is-otp-step')) return;
+    clearState();
+    phoneLabel.textContent=phone||'+98';
+    phoneEntry.style.display='none';
+    gate.classList.remove('is-phone-step'); gate.classList.add('is-otp-step');
+    const title=document.getElementById('neuxRegTitle');
+    const copy=gate.querySelector('.neux-reg-copy');
+    if(title) title.innerHTML='کد <span class="nx">تأیید</span>';
+    if(copy){ const lines=copy.querySelectorAll('.ln'); if(lines[0]) lines[0].textContent='کد پنج رقمی را وارد کن تا حساب کاربری‌ات تأیید شود'; if(lines[1]) lines[1].textContent=''; }
+  }
+  phonePad.addEventListener('neux:phone-input',e=>{
+    const d=e.detail||{};
+    if((d.nationalNumber||'').length===10) openOtp(d.value);
+  });
+  otpPad.querySelectorAll('[data-otp-key]').forEach(btn=>{
+    const key=btn.getAttribute('data-otp-key');
+    btn.addEventListener('click',()=>{ if(key==='del'&&deleteHeld){deleteHeld=false;return;} press(key); });
+    btn.addEventListener('pointerdown',e=>{
+      if(btn.animate){ const r=btn.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,rad=Math.hypot(r.width,r.height); const ripple=document.createElement('span'); ripple.className='tg-ripple'; ripple.style.cssText='width:'+(rad*2)+'px;height:'+(rad*2)+'px;left:'+(x-rad)+'px;top:'+(y-rad)+'px'; btn.appendChild(ripple); ripple.animate([{transform:'scale(0)',opacity:.9},{transform:'scale(1)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,0,0,1)'}).finished.then(()=>ripple.remove()).catch(()=>ripple.remove()); }
+      if(key==='del'){ deleteHeld=false; clearTimeout(deleteTimer); deleteTimer=setTimeout(()=>{deleteHeld=true; if(!locked){entered='';paintAll();}},520); }
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(deleteTimer)));
+  });
+  document.addEventListener('keydown',e=>{
+    if(!gate.classList.contains('is-open')||!gate.classList.contains('is-otp-step')||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(/^\d$/.test(e.key)){e.preventDefault();press(e.key);} else if(e.key==='Backspace'){e.preventDefault();press('del');}
+  });
+  gate.addEventListener('neux:registration-reset',()=>{ gate.classList.remove('is-otp-step'); phoneEntry.style.display=''; clearState(); });
+  gate.addEventListener('neux:registration-back',()=>{ gate.classList.remove('is-otp-step'); phoneEntry.style.display=''; clearState(); });
+})();
+</script>
+
+
+<script id="neux-content-protection">
+(() => {
+  const stop = (event) => { event.preventDefault(); event.stopPropagation(); };
+  ["contextmenu", "copy", "cut", "selectstart", "dragstart"].forEach((type) => {
+    document.addEventListener(type, stop, true);
+  });
+  document.addEventListener("keydown", (event) => {
+    const key = String(event.key || "").toLowerCase();
+    const mod = event.ctrlKey || event.metaKey;
+    if (mod && ["c", "x", "a"].includes(key)) stop(event);
+    if (event.shiftKey && key === "insert") stop(event);
+  }, true);
+  document.querySelectorAll("img, svg, video, canvas").forEach((node) => {
+    node.setAttribute("draggable", "false");
+  });
+})();
+</script>
+
 </body>
 </html>
-
-
-
