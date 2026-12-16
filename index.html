@@ -17,37 +17,25 @@
       --placeholder: #72726f;
       --coral: #d67756;
 
-      /* Frosted Clear iOS 26/27 Liquid Glass */
-      --lg-fill: linear-gradient(
-        175deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.22) 100%
-      );
+      /* Pure Colorless Transparent Liquid Glass (NO background color on the box!) */
+      --lg-fill: transparent;
       --lg-rim: linear-gradient(
         142deg,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(215, 238, 255, 0.68) 24%,
-        rgba(0, 0, 0, 0.06) 50%,
-        rgba(255, 234, 222, 0.55) 76%,
-        rgba(255, 255, 255, 0.98) 100%
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(220, 240, 255, 0.45) 26%,
+        rgba(0, 0, 0, 0.08) 50%,
+        rgba(255, 236, 224, 0.4) 76%,
+        rgba(255, 255, 255, 0.92) 100%
       );
       --lg-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.96),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.075),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.85),
-        inset 2px 0 4px rgba(0, 0, 0, 0.025),
-        inset -2px 0 4px rgba(0, 0, 0, 0.025),
-        0 10px 26px -5px rgba(20, 18, 15, 0.11),
-        0 2px 6px rgba(20, 18, 15, 0.05),
-        0 0 0 0.6px rgba(0, 0, 0, 0.065);
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.075),
+        0 8px 22px -5px rgba(20, 18, 15, 0.1),
+        0 2px 5px rgba(20, 18, 15, 0.045),
+        0 0 0 0.55px rgba(0, 0, 0, 0.07);
 
-      --lg-panel-fill: linear-gradient(
-        175deg,
-        rgba(255, 255, 255, 0.44) 0%,
-        rgba(255, 255, 255, 0.22) 52%,
-        rgba(255, 255, 255, 0.36) 100%
-      );
+      /* Slight subtle glass for slide-out drawer over text */
+      --lg-panel-fill: rgba(255, 255, 255, 0.12);
 
       /* Solid fixed colors for chat bar buttons */
       --soft-circle-bg: #efefed;
@@ -62,7 +50,7 @@
       --sheet-row-hover: rgba(0, 0, 0, 0.035);
       --sheet-handle: rgba(0, 0, 0, 0.22);
 
-      --glint-color: rgba(255, 255, 255, 0.45);
+      --glint-color: rgba(255, 255, 255, 0.22);
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,32 +64,22 @@
       --text-muted: #a6a5a0;
       --placeholder: #8d8c87;
 
-      --lg-fill: linear-gradient(
-        175deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.03) 50%,
-        rgba(255, 255, 255, 0.09) 100%
-      );
+      --lg-fill: transparent;
       --lg-rim: linear-gradient(
         142deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(195, 222, 255, 0.18) 28%,
-        rgba(255, 255, 255, 0.05) 52%,
-        rgba(255, 220, 200, 0.15) 76%,
-        rgba(255, 255, 255, 0.36) 100%
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(195, 222, 255, 0.14) 28%,
+        rgba(255, 255, 255, 0.04) 52%,
+        rgba(255, 220, 200, 0.12) 76%,
+        rgba(255, 255, 255, 0.32) 100%
       );
       --lg-shadow:
-        inset 0 1.5px 2.5px rgba(255, 255, 255, 0.26),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.52),
-        0 12px 28px -4px rgba(0, 0, 0, 0.55),
-        0 0 0 0.6px rgba(255, 255, 255, 0.1);
+        inset 0 1.2px 1.5px rgba(255, 255, 255, 0.24),
+        inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.52),
+        0 10px 26px -4px rgba(0, 0, 0, 0.55),
+        0 0 0 0.55px rgba(255, 255, 255, 0.1);
 
-      --lg-panel-fill: linear-gradient(
-        175deg,
-        rgba(42, 42, 40, 0.58) 0%,
-        rgba(24, 24, 22, 0.42) 52%,
-        rgba(38, 38, 36, 0.54) 100%
-      );
+      --lg-panel-fill: rgba(24, 24, 22, 0.28);
 
       --soft-circle-bg: #2b2b29;
       --soft-circle-hover: #363633;
@@ -114,7 +92,7 @@
       --sheet-row-hover: rgba(255, 255, 255, 0.05);
       --sheet-handle: rgba(255, 255, 255, 0.25);
 
-      --glint-color: rgba(255, 255, 255, 0.18);
+      --glint-color: rgba(255, 255, 255, 0.1);
     }
 
     [hidden] {
@@ -177,28 +155,29 @@
     }
 
     /* ============================================================
-       Frosted Clear Liquid Glass Surface
+       Pure Colorless Crystal Glass (No background pigment, soft blur)
        ============================================================ */
     .lg-surface {
       position: relative;
       background: var(--lg-fill);
-      backdrop-filter: blur(11px) saturate(180%) contrast(1.03);
-      -webkit-backdrop-filter: blur(11px) saturate(180%) contrast(1.03);
+      backdrop-filter: blur(7px) saturate(155%);
+      -webkit-backdrop-filter: blur(7px) saturate(155%);
       box-shadow: var(--lg-shadow);
     }
 
     .lg-surface.lg-panel {
       background: var(--lg-panel-fill);
-      backdrop-filter: blur(18px) saturate(185%);
-      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
     }
 
+    /* Ultra-thin curved glass edge rim */
     .lg-surface::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.3px;
+      padding: 1.15px;
       background: var(--lg-rim);
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -212,17 +191,18 @@
       z-index: 3;
     }
 
+    /* Whisper-subtle reactive edge sheen without whitening the interior */
     .lg-surface::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        130% 110% at var(--gx, 26%) var(--gy, 14%),
+        110% 90% at var(--gx, 26%) var(--gy, 14%),
         var(--glint-color) 0%,
-        transparent 58%
+        transparent 52%
       );
-      opacity: var(--glint-op, 0.38);
+      opacity: var(--glint-op, 0.18);
       pointer-events: none;
       transition: opacity 0.25s ease;
       z-index: 1;
@@ -263,7 +243,7 @@
 
     .circle-btn:hover {
       transform: scale(1.06);
-      --glint-op: 0.72;
+      --glint-op: 0.36;
     }
 
     .circle-btn:active {
@@ -416,7 +396,7 @@
       }
     }
 
-    /* Bottom Floating Liquid Glass Bar + Attachment Preview Chips */
+    /* Bottom Floating Liquid Glass Bar */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -512,7 +492,7 @@
 
     .composer-bar:focus-within {
       transform: translateY(-2px) scale(1.01);
-      --glint-op: 0.65;
+      --glint-op: 0.32;
     }
 
     .composer-circle {
@@ -586,7 +566,7 @@
     }
 
     /* ============================================================
-       Add to Chat Bottom Sheet (iOS Floating Half-Page Modal)
+       Add to Chat Bottom Sheet
        ============================================================ */
     .sheet-backdrop {
       position: absolute;
@@ -624,7 +604,7 @@
       overflow: hidden;
       z-index: 50;
       transform: translateY(calc(100% + 24px));
-      transition: transform 0.44s var(--sheet-ease);
+      transition: transform 0.44s var(--sheet-ease), opacity 0.3s ease;
       will-change: transform;
     }
 
@@ -717,16 +697,12 @@
       display: none;
     }
 
-    /* ============================================================
-       Rounded Inset Gallery Window (Matches screenshot pixel-for-pixel)
-       Starts inset from right edge, clips smoothly at rounded left edge
-       ============================================================ */
+    /* Rounded Inset Gallery Window */
     .gallery-window {
       margin: 2px 16px 16px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
-      /* Soft subtle inset container frame */
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
     }
 
@@ -748,7 +724,7 @@
 
     .gallery-tile {
       position: relative;
-      height: 92px;
+      height: 96px;
       flex-shrink: 0;
       scroll-snap-align: start;
       border: none;
@@ -757,39 +733,46 @@
       overflow: hidden;
       background: #e5e4e0;
       cursor: pointer;
-      transition: transform 0.28s var(--spring), filter 0.18s ease;
+      transition: transform 0.28s var(--spring);
     }
 
     .gallery-tile:active {
       transform: scale(0.96);
     }
 
-    .gallery-tile.selected {
-      filter: brightness(0.94);
-    }
-
-    .gallery-tile.selected::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 2.5px solid var(--coral);
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
     .gallery-tile img {
       height: 100%;
       width: auto;
-      min-width: 72px;
-      max-width: 142px;
+      min-width: 74px;
+      max-width: 146px;
       object-fit: cover;
       display: block;
+      transition: filter 0.22s ease, transform 0.28s ease;
+    }
+
+    /* Soft dark shadow overlay on selected image */
+    .gallery-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.16) 0%,
+        rgba(0, 0, 0, 0.34) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .gallery-tile.selected::after {
+      opacity: 1;
     }
 
     .gallery-duration {
       position: absolute;
-      right: 6px;
-      bottom: 5px;
+      left: 6px;
+      bottom: 6px;
       font-family: "Inter", sans-serif;
       font-size: 10.5px;
       font-weight: 600;
@@ -799,37 +782,36 @@
       padding: 1px 5px;
       border-radius: 6px;
       backdrop-filter: blur(4px);
+      z-index: 2;
     }
 
-    .gallery-check {
+    /* Numbered selection badge (1, 2, ...) */
+    .gallery-badge {
       position: absolute;
-      top: 6px;
-      left: 6px;
-      width: 21px;
-      height: 21px;
+      right: 7px;
+      bottom: 7px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
+      background: rgba(98, 95, 86, 0.86);
+      border: 1.6px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-fa);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      z-index: 3;
       opacity: 0;
-      transform: scale(0.75);
-      transition: opacity 0.18s ease, transform 0.28s var(--spring), background-color 0.2s ease;
+      transform: scale(0.5);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.34s var(--spring);
     }
 
-    .gallery-tile:hover .gallery-check {
-      opacity: 0.75;
-      transform: scale(0.95);
-    }
-
-    .gallery-tile.selected .gallery-check {
-      background: var(--coral);
-      border-color: #ffffff;
+    .gallery-tile.selected .gallery-badge {
       opacity: 1;
       transform: scale(1);
     }
@@ -905,6 +887,54 @@
       height: 1px;
       background: var(--sheet-divider);
       margin: 0 18px;
+    }
+
+    /* Big Black Pill "Attach X items" Button */
+    .attach-confirm-wrap {
+      padding: 2px 16px 0;
+      animation: attachBtnIn 0.3s var(--spring);
+    }
+
+    @keyframes attachBtnIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .attach-confirm-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 9999px;
+      border: none;
+      background: #131312;
+      color: #ffffff;
+      font-family: var(--font-fa);
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      transition: transform 0.3s var(--spring), background-color 0.16s ease;
+    }
+
+    .app-shell.ghost-active .attach-confirm-btn {
+      background: #f2f1ed;
+      color: #141413;
+    }
+
+    .attach-confirm-btn:hover {
+      transform: scale(1.01);
+    }
+
+    .attach-confirm-btn:active {
+      transform: scale(0.96);
     }
 
     /* Slide-out Liquid Drawer */
@@ -1040,7 +1070,7 @@
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- Top Floating Liquid Glass Bar -->
+    <!-- Top Floating Colorless Liquid Glass Bar -->
     <header class="top-bar">
       <button class="circle-btn lg-surface" id="menuBtn" aria-label="باز کردن منو">
         <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
@@ -1075,7 +1105,7 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Liquid Glass Bar -->
+    <!-- Bottom Floating Colorless Liquid Glass Bar -->
     <footer class="composer-wrap">
       <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
 
@@ -1142,7 +1172,7 @@
       </header>
 
       <div class="sheet-scroll-body">
-        <!-- Rounded Inset Gallery Box (RTL: starts inset from right edge, overflows cleanly past rounded left edge) -->
+        <!-- Rounded Inset Gallery Box -->
         <div class="gallery-window" dir="rtl">
           <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر"></div>
         </div>
@@ -1190,8 +1220,8 @@
           </button>
         </div>
 
-        <!-- Card Group 2: Plugins -->
-        <div class="sheet-group" dir="rtl">
+        <!-- Card Group 2: Plugins (shown when 0 items selected) -->
+        <div class="sheet-group" id="pluginsGroup" dir="rtl">
           <button class="sheet-row" id="pluginsRowBtn" type="button">
             <span class="sheet-row-main">
               <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
@@ -1206,10 +1236,15 @@
             </span>
           </button>
         </div>
+
+        <!-- Attach X Items Button (replaces Plugins when >=1 photo selected) -->
+        <div class="attach-confirm-wrap" id="attachConfirmWrap" dir="rtl" hidden>
+          <button class="attach-confirm-btn" id="attachConfirmBtn" type="button"></button>
+        </div>
       </div>
     </section>
 
-    <!-- Hidden native pickers for real Gallery, Camera & Files -->
+    <!-- Hidden native pickers for real device Gallery, Camera & Files -->
     <input type="file" id="galleryPicker" accept="image/*,video/*" multiple hidden />
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
     <input type="file" id="filePicker" multiple hidden />
@@ -1259,7 +1294,10 @@
     const filesRowBtn = document.getElementById("filesRowBtn");
     const projectRowBtn = document.getElementById("projectRowBtn");
     const projectValue = document.getElementById("projectValue");
+    const pluginsGroup = document.getElementById("pluginsGroup");
     const pluginsRowBtn = document.getElementById("pluginsRowBtn");
+    const attachConfirmWrap = document.getElementById("attachConfirmWrap");
+    const attachConfirmBtn = document.getElementById("attachConfirmBtn");
 
     const galleryPicker = document.getElementById("galleryPicker");
     const cameraPicker = document.getElementById("cameraPicker");
@@ -1276,8 +1314,13 @@
     let projectIndex = 0;
 
     let galleryItems = [];
+    let selectionOrder = [];
     let pendingFiles = [];
     let hasUserGallery = false;
+
+    function toPersianDigits(num) {
+      return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
 
     function bindGlint(el) {
       const updateGlint = (clientX, clientY) => {
@@ -1309,7 +1352,7 @@
     }
 
     /* ============================================================
-       Gallery Thumbnails (Starter previews + User's Real Gallery)
+       Gallery Thumbnails + Real User Gallery Integration
        ============================================================ */
     function drawRoundedBox(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -1334,7 +1377,6 @@
       galleryItems = [
         {
           id: "demo-1",
-          selected: false,
           duration: "",
           src: makeArtThumb(190, 240, (ctx, w, h) => {
             ctx.fillStyle = "#f9f9f7";
@@ -1353,7 +1395,6 @@
         },
         {
           id: "demo-2",
-          selected: false,
           duration: "",
           src: makeArtThumb(240, 240, (ctx, w, h) => {
             const g = ctx.createLinearGradient(0, 0, w, h);
@@ -1374,7 +1415,6 @@
         },
         {
           id: "demo-3",
-          selected: false,
           duration: "1:42",
           src: makeArtThumb(280, 240, (ctx, w, h) => {
             const g = ctx.createLinearGradient(0, 0, w, h);
@@ -1392,7 +1432,6 @@
         },
         {
           id: "demo-4",
-          selected: false,
           duration: "",
           src: makeArtThumb(200, 240, (ctx, w, h) => {
             const g = ctx.createLinearGradient(0, 0, 0, h);
@@ -1416,7 +1455,6 @@
         },
         {
           id: "demo-5",
-          selected: false,
           duration: "",
           src: makeArtThumb(240, 240, (ctx, w, h) => {
             const g = ctx.createLinearGradient(0, 0, w, h);
@@ -1435,31 +1473,64 @@
         },
       ];
       renderGalleryStrip();
+      updateSheetBottomAction();
+    }
+
+    function getSelectedGalleryItems() {
+      return selectionOrder
+        .map((id) => galleryItems.find((g) => g.id === id))
+        .filter(Boolean);
+    }
+
+    function toggleGallerySelection(id) {
+      const idx = selectionOrder.indexOf(id);
+      if (idx !== -1) {
+        selectionOrder.splice(idx, 1);
+      } else {
+        if (selectionOrder.length >= 20) {
+          showToast("حداکثر ۲۰ تصویر می‌توانید انتخاب کنید");
+          return;
+        }
+        selectionOrder.push(id);
+      }
+      renderGalleryStrip();
+      updateSheetBottomAction();
+      renderPendingBar();
+      updateActionButton();
     }
 
     function renderGalleryStrip() {
       galleryStrip.innerHTML = "";
       galleryItems.forEach((item) => {
+        const orderIndex = selectionOrder.indexOf(item.id);
+        const isSelected = orderIndex !== -1;
+
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `gallery-tile${item.selected ? " selected" : ""}`;
-        btn.setAttribute("aria-label", item.selected ? "لغو انتخاب تصویر" : "انتخاب تصویر");
+        btn.className = `gallery-tile${isSelected ? " selected" : ""}`;
+        btn.setAttribute("aria-label", isSelected ? "لغو انتخاب تصویر" : "انتخاب تصویر");
         btn.innerHTML = `
           <img src="${item.src}" alt="" />
           ${item.duration ? `<span class="gallery-duration">${item.duration}</span>` : ""}
-          <span class="gallery-check">${item.selected ? "✓" : ""}</span>
+          <span class="gallery-badge">${isSelected ? toPersianDigits(orderIndex + 1) : ""}</span>
         `;
-        btn.addEventListener("click", () => {
-          item.selected = !item.selected;
-          renderGalleryStrip();
-          renderPendingBar();
-          updateActionButton();
-        });
+        btn.addEventListener("click", () => toggleGallerySelection(item.id));
         galleryStrip.appendChild(btn);
       });
     }
 
-    // Smooth horizontal mouse-wheel scroll on desktop inside gallery strip
+    function updateSheetBottomAction() {
+      const count = selectionOrder.length;
+      if (count > 0) {
+        pluginsGroup.hidden = true;
+        attachConfirmWrap.hidden = false;
+        attachConfirmBtn.textContent = `پیوست ${toPersianDigits(count)} مورد`;
+      } else {
+        pluginsGroup.hidden = false;
+        attachConfirmWrap.hidden = true;
+      }
+    }
+
     galleryStrip.addEventListener("wheel", (e) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
@@ -1468,7 +1539,7 @@
     }, { passive: false });
 
     function renderPendingBar() {
-      const selectedPhotos = galleryItems.filter((g) => g.selected);
+      const selectedPhotos = getSelectedGalleryItems();
       const total = selectedPhotos.length + pendingFiles.length;
       pendingBar.hidden = total === 0;
       pendingBar.innerHTML = "";
@@ -1481,8 +1552,10 @@
           <button type="button" class="pending-remove" aria-label="حذف">×</button>
         `;
         wrap.querySelector(".pending-remove").addEventListener("click", () => {
-          item.selected = false;
+          const idx = selectionOrder.indexOf(item.id);
+          if (idx !== -1) selectionOrder.splice(idx, 1);
           renderGalleryStrip();
+          updateSheetBottomAction();
           renderPendingBar();
           updateActionButton();
         });
@@ -1513,6 +1586,7 @@
        Add-to-chat Bottom Sheet Controls + Native Swipe Down
        ============================================================ */
     function openSheet() {
+      updateSheetBottomAction();
       sheetBackdrop.classList.add("open");
       addSheet.classList.add("open");
       addSheet.setAttribute("aria-hidden", "false");
@@ -1529,6 +1603,13 @@
     attachBtn.addEventListener("click", openSheet);
     closeSheetBtn.addEventListener("click", closeSheet);
     sheetBackdrop.addEventListener("click", closeSheet);
+
+    attachConfirmBtn.addEventListener("click", () => {
+      renderPendingBar();
+      updateActionButton();
+      closeSheet();
+      showToast(`${toPersianDigits(selectionOrder.length)} تصویر پیوست شد`);
+    });
 
     let dragStartY = 0;
     let dragDelta = 0;
@@ -1562,7 +1643,9 @@
     sheetHandleZone.addEventListener("pointerup", endSheetDrag);
     sheetHandleZone.addEventListener("pointercancel", endSheetDrag);
 
-    // Real User Gallery & Camera Integration
+    /* ============================================================
+       Native Device Photo Gallery, Camera & Files Pickers
+       ============================================================ */
     sheetPhotosBtn.addEventListener("click", () => galleryPicker.click());
     cameraRowBtn.addEventListener("click", () => cameraPicker.click());
     filesRowBtn.addEventListener("click", () => filePicker.click());
@@ -1591,7 +1674,7 @@
         c.width = video.videoWidth || 240;
         c.height = video.videoHeight || 240;
         c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
-        const thumb = c.toDataURL("image/jpeg", 0.88);
+        const thumb = c.toDataURL("image/jpeg", 0.9);
         const dur = formatDuration(video.duration);
         URL.revokeObjectURL(objUrl);
         callback(thumb, dur);
@@ -1604,38 +1687,42 @@
 
       if (!hasUserGallery) {
         galleryItems = [];
+        selectionOrder = [];
         hasUserGallery = true;
       }
 
       files.forEach((file) => {
+        const itemId = `user-${Date.now()}-${Math.random()}`;
         if (file.type.startsWith("video/")) {
           createVideoThumbnail(file, (thumbUrl, dur) => {
             galleryItems.unshift({
-              id: `user-${Date.now()}-${Math.random()}`,
-              selected: true,
+              id: itemId,
               duration: dur || "0:10",
               src: thumbUrl,
             });
+            if (selectionOrder.length < 20) selectionOrder.push(itemId);
             renderGalleryStrip();
+            updateSheetBottomAction();
             renderPendingBar();
             updateActionButton();
           });
         } else {
           const url = URL.createObjectURL(file);
           galleryItems.unshift({
-            id: `user-${Date.now()}-${Math.random()}`,
-            selected: true,
+            id: itemId,
             duration: "",
             src: url,
           });
+          if (selectionOrder.length < 20) selectionOrder.push(itemId);
         }
       });
 
       renderGalleryStrip();
+      updateSheetBottomAction();
       renderPendingBar();
       updateActionButton();
       galleryStrip.scrollLeft = 0;
-      showToast(`${files.length} مورد از گالری اضافه شد`);
+      showToast(`${toPersianDigits(files.length)} مورد از گالری انتخاب شد`);
     }
 
     galleryPicker.addEventListener("change", (e) => {
@@ -1646,7 +1733,6 @@
     cameraPicker.addEventListener("change", (e) => {
       handlePickedMedia(e.target.files);
       e.target.value = "";
-      closeSheet();
     });
 
     filePicker.addEventListener("change", (e) => {
@@ -1656,7 +1742,7 @@
       renderPendingBar();
       updateActionButton();
       closeSheet();
-      showToast(`${files.length} فایل پیوست شد`);
+      showToast(`${toPersianDigits(files.length)} فایل پیوست شد`);
       e.target.value = "";
     });
 
@@ -1667,7 +1753,7 @@
     });
 
     pluginsRowBtn.addEventListener("click", () => {
-      showToast("صفحه‌ی افزونه‌ها در عکس‌های بعدی!");
+      showToast("صفحه‌ی افزونه‌ها به‌زودی!");
     });
 
     /* ============================================================
@@ -1676,7 +1762,7 @@
     function updateActionButton() {
       const hasContent =
         chatInput.value.trim().length > 0 ||
-        galleryItems.some((g) => g.selected) ||
+        selectionOrder.length > 0 ||
         pendingFiles.length > 0;
       waveIcon.hidden = hasContent;
       sendIcon.hidden = !hasContent;
@@ -1687,7 +1773,7 @@
 
     function sendMessage(text) {
       const clean = text.trim();
-      const chosenPhotos = galleryItems.filter((g) => g.selected);
+      const chosenPhotos = getSelectedGalleryItems();
       const chosenFiles = [...pendingFiles];
       if (!clean && chosenPhotos.length === 0 && chosenFiles.length === 0) return;
 
@@ -1729,9 +1815,10 @@
       chatStream.appendChild(userBubble);
 
       chatInput.value = "";
-      galleryItems.forEach((g) => (g.selected = false));
+      selectionOrder = [];
       pendingFiles = [];
       renderGalleryStrip();
+      updateSheetBottomAction();
       renderPendingBar();
       updateActionButton();
 
@@ -1759,7 +1846,7 @@
     actionBtn.addEventListener("click", () => {
       const hasContent =
         chatInput.value.trim().length > 0 ||
-        galleryItems.some((g) => g.selected) ||
+        selectionOrder.length > 0 ||
         pendingFiles.length > 0;
       if (hasContent) {
         sendMessage(chatInput.value);
