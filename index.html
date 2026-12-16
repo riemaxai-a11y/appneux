@@ -17,39 +17,42 @@
       --placeholder: #72726f;
       --coral: #d67756;
 
-      /* Pure Colorless Transparent Liquid Glass (NO background color on the box) */
+      /* Pure Colorless Transparent Liquid Glass (NO background pigment) */
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
-        142deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(220, 240, 255, 0.45) 26%,
-        rgba(0, 0, 0, 0.08) 50%,
-        rgba(255, 236, 224, 0.4) 76%,
-        rgba(255, 255, 255, 0.92) 100%
+        90deg,
+        rgba(0, 0, 0, 0.16) 0%,
+        rgba(0, 0, 0, 0.065) 14%,
+        rgba(0, 0, 0, 0.055) 50%,
+        rgba(0, 0, 0, 0.065) 86%,
+        rgba(0, 0, 0, 0.16) 100%
       );
       --lg-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
-        inset 0 -1.5px 2px rgba(0, 0, 0, 0.075),
-        0 8px 22px -5px rgba(20, 18, 15, 0.1),
-        0 2px 5px rgba(20, 18, 15, 0.045),
-        0 0 0 0.55px rgba(0, 0, 0, 0.07);
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.9),
+        inset 0 5px 9px -6px rgba(0, 0, 0, 0.04),
+        inset 0 -5px 9px -6px rgba(0, 0, 0, 0.04),
+        inset 8px 0 12px -8px rgba(0, 0, 0, 0.055),
+        inset -8px 0 12px -8px rgba(0, 0, 0, 0.055),
+        0 6px 18px -4px rgba(0, 0, 0, 0.055),
+        0 1.5px 4px rgba(0, 0, 0, 0.025);
 
       --lg-panel-fill: rgba(255, 255, 255, 0.14);
 
-      /* Solid fixed colors for chat bar buttons */
-      --soft-circle-bg: #efefed;
-      --soft-circle-hover: #e5e5e2;
-      --solid-dark-bg: #131312;
+      /* Solid fixed colors matching Image 6 (#f5f5f4 & #181818) */
+      --soft-circle-bg: #f5f5f4;
+      --soft-circle-hover: #eaeae8;
+      --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
 
-      /* Bottom Sheet tokens */
+      /* Bottom Sheet tokens (Image 2 & Image 4) */
       --sheet-bg: rgba(249, 249, 247, 0.95);
       --sheet-card-bg: #ffffff;
-      --sheet-divider: rgba(0, 0, 0, 0.075);
+      --sheet-divider: rgba(0, 0, 0, 0.07);
       --sheet-row-hover: rgba(0, 0, 0, 0.035);
       --sheet-handle: rgba(0, 0, 0, 0.22);
 
-      --glint-color: rgba(255, 255, 255, 0.22);
+      --glint-color: rgba(255, 255, 255, 0.2);
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,24 +69,25 @@
 
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
-        142deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(195, 222, 255, 0.14) 28%,
-        rgba(255, 255, 255, 0.04) 52%,
-        rgba(255, 220, 200, 0.12) 76%,
-        rgba(255, 255, 255, 0.32) 100%
+        90deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.14) 16%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.14) 84%,
+        rgba(255, 255, 255, 0.34) 100%
       );
       --lg-shadow:
-        inset 0 1.2px 1.5px rgba(255, 255, 255, 0.24),
-        inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.52),
-        0 10px 26px -4px rgba(0, 0, 0, 0.55),
-        0 0 0 0.55px rgba(255, 255, 255, 0.1);
+        inset 0 1.2px 1.5px rgba(255, 255, 255, 0.22),
+        inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.55),
+        inset 8px 0 12px -8px rgba(255, 255, 255, 0.08),
+        inset -8px 0 12px -8px rgba(255, 255, 255, 0.08),
+        0 10px 26px -4px rgba(0, 0, 0, 0.55);
 
       --lg-panel-fill: rgba(24, 24, 22, 0.34);
 
       --soft-circle-bg: #2b2b29;
       --soft-circle-hover: #363633;
-      --solid-dark-bg: #080807;
+      --solid-dark-bg: #0c0c0b;
       --solid-dark-fg: #ffffff;
 
       --sheet-bg: rgba(28, 28, 26, 0.95);
@@ -160,8 +164,8 @@
     .lg-surface {
       position: relative;
       background: var(--lg-fill);
-      backdrop-filter: blur(7px) saturate(155%);
-      -webkit-backdrop-filter: blur(7px) saturate(155%);
+      backdrop-filter: blur(8px) saturate(165%);
+      -webkit-backdrop-filter: blur(8px) saturate(165%);
       box-shadow: var(--lg-shadow);
     }
 
@@ -176,7 +180,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.15px;
+      padding: 1px;
       background: var(--lg-rim);
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -200,7 +204,7 @@
         var(--glint-color) 0%,
         transparent 52%
       );
-      opacity: var(--glint-op, 0.18);
+      opacity: var(--glint-op, 0.12);
       pointer-events: none;
       transition: opacity 0.25s ease;
       z-index: 1;
@@ -211,7 +215,7 @@
       z-index: 2;
     }
 
-    /* Top Floating Glass Bar */
+    /* Top Floating Glass Bar (Exact 44px matching Image 5) */
     .top-bar {
       position: absolute;
       top: 0;
@@ -220,15 +224,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+      padding: max(12px, env(safe-area-inset-top)) 15px 8px;
       pointer-events: none;
       z-index: 15;
     }
 
     .circle-btn {
       pointer-events: auto;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       color: var(--text-strong);
@@ -241,7 +245,7 @@
 
     .circle-btn:hover {
       transform: scale(1.06);
-      --glint-op: 0.36;
+      --glint-op: 0.28;
     }
 
     .circle-btn:active {
@@ -249,8 +253,8 @@
     }
 
     .icon-svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       display: block;
     }
 
@@ -272,14 +276,13 @@
     }
 
     /* ============================================================
-       iOS 26/27 Top-Right Liquid Glass Morphing Pill (Image 5)
-       46px Circle (Ghost) -> Morphs smoothly to 102px Pill (Compose + More)
+       iOS 26/27 Top-Right Liquid Glass Morphing Pill (44px -> 98x44px)
        ============================================================ */
     .top-right-pill {
       pointer-events: auto;
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 9999px;
       overflow: hidden;
       color: var(--text-strong);
@@ -292,17 +295,17 @@
     }
 
     .top-right-pill:hover {
-      --glint-op: 0.36;
+      --glint-op: 0.28;
     }
 
     .top-right-pill.ghost-lit:not(.morphed) {
-      background: #131312;
+      background: #181818;
       color: #ffffff;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .top-right-pill.morphed {
-      width: 102px;
+      width: 98px;
       animation: liquidMorphStretch 0.58s cubic-bezier(0.25, 1.32, 0.5, 1);
     }
 
@@ -324,7 +327,6 @@
       100% { transform: scale(1, 1); }
     }
 
-    /* IMPORTANT: Placed after .lg-surface > * so position: absolute takes precedence */
     .morph-single-btn {
       position: absolute !important;
       inset: 0;
@@ -363,7 +365,7 @@
     .morph-chat-actions {
       position: absolute !important;
       inset: 0;
-      padding: 0 5px;
+      padding: 0 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -389,8 +391,8 @@
     }
 
     .pill-icon-btn {
-      width: 42px;
-      height: 40px;
+      width: 40px;
+      height: 38px;
       border-radius: 9999px;
       border: none;
       background: transparent;
@@ -411,11 +413,11 @@
       transform: scale(0.84);
     }
 
-    /* More Options Liquid Glass Popover under top-right pill */
+    /* More Options Popover */
     .chat-more-menu {
       position: absolute;
-      top: 66px;
-      right: 16px;
+      top: 64px;
+      right: 15px;
       border-radius: 24px;
       padding: 6px;
       min-width: 174px;
@@ -474,7 +476,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: 76px 20px 114px;
+      padding: 74px 20px 112px;
       scrollbar-width: none;
     }
 
@@ -585,13 +587,17 @@
       }
     }
 
-    /* Bottom Floating Liquid Glass Bar */
+    /* ============================================================
+       Bottom Floating Concentric Liquid Glass Composer (Exact Image 6)
+       Capsule height = 56px (radius 28px), padding = 10px,
+       Inner circles = 36px (radius 18px) -> 18 + 10 = 28px concentric!
+       ============================================================ */
     .composer-wrap {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 8px 14px max(14px, env(safe-area-inset-bottom));
+      padding: 8px 15px max(14px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -659,7 +665,7 @@
       height: 18px;
       border-radius: 50%;
       border: none;
-      background: #131312;
+      background: #181818;
       color: #fff;
       font-size: 11px;
       line-height: 1;
@@ -671,22 +677,24 @@
 
     .composer-bar {
       pointer-events: auto;
+      height: 56px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       border-radius: 9999px;
-      padding: 6px;
-      transition: transform 0.36s var(--spring), box-shadow 0.25s ease;
+      padding: 10px;
+      transition: transform 0.38s var(--spring), box-shadow 0.25s ease;
     }
 
     .composer-bar:focus-within {
-      transform: translateY(-2px) scale(1.01);
-      --glint-op: 0.32;
+      transform: translateY(-1.5px) scale(1.008);
+      --glint-op: 0.24;
     }
 
+    /* Exact concentric 36x36 circles inside 56px capsule */
     .composer-circle {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: none;
       flex-shrink: 0;
@@ -694,31 +702,36 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.32s var(--spring), background-color 0.2s ease;
+      padding: 0;
+      transition: transform 0.34s var(--spring), background-color 0.2s ease;
+    }
+
+    .composer-circle .icon-svg {
+      width: 18px;
+      height: 18px;
     }
 
     .composer-circle:active {
-      transform: scale(0.9);
+      transform: scale(0.88);
     }
 
     .composer-circle.soft-circle {
       background: var(--soft-circle-bg);
-      color: var(--text-primary);
+      color: var(--text-strong);
     }
 
     .composer-circle.soft-circle:hover {
       background: var(--soft-circle-hover);
+      transform: scale(1.04);
     }
 
     .composer-circle.solid-black {
-      width: 45px;
-      height: 45px;
       background: var(--solid-dark-bg);
       color: var(--solid-dark-fg);
     }
 
     .composer-circle.solid-black:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .composer-circle.recording {
@@ -743,11 +756,11 @@
       outline: none;
       background: transparent;
       font-family: var(--font-fa);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 400;
       color: var(--text-strong);
       text-align: right;
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
     .composer-input::placeholder {
@@ -755,7 +768,7 @@
     }
 
     /* ============================================================
-       Add to Chat Bottom Sheet
+       Add to Chat Bottom Sheet (Exact concentric proportions of Image 2 & 4)
        ============================================================ */
     .sheet-backdrop {
       position: absolute;
@@ -764,14 +777,17 @@
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.34s ease;
+      transition: opacity 0.34s ease, visibility 0s linear 0.34s;
       z-index: 45;
     }
 
     .sheet-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.34s ease, visibility 0s linear 0s;
     }
 
     .add-sheet {
@@ -779,11 +795,11 @@
       left: 8px;
       right: 8px;
       bottom: max(8px, env(safe-area-inset-bottom));
-      max-height: min(64dvh, 520px);
+      max-height: min(62dvh, 496px);
       background: var(--sheet-bg);
       backdrop-filter: blur(28px) saturate(185%);
       -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border-radius: 36px;
+      border-radius: 38px;
       box-shadow:
         inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
         0 -8px 34px rgba(0, 0, 0, 0.14),
@@ -792,13 +808,26 @@
       flex-direction: column;
       overflow: hidden;
       z-index: 50;
-      transform: translateY(calc(100% + 24px));
-      transition: transform 0.44s var(--sheet-ease), opacity 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(calc(100% + 90px));
+      transition:
+        transform 0.44s var(--sheet-ease),
+        opacity 0.24s ease,
+        visibility 0s linear 0.44s;
       will-change: transform;
     }
 
     .add-sheet.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateY(0);
+      transition:
+        transform 0.44s var(--sheet-ease),
+        opacity 0.2s ease,
+        visibility 0s linear 0s;
     }
 
     .add-sheet.dragging {
@@ -824,7 +853,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 4px 16px 14px;
+      padding: 4px 16px 12px;
     }
 
     .sheet-close-wrap {
@@ -832,8 +861,8 @@
     }
 
     .sheet-close-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       color: var(--text-strong);
@@ -888,7 +917,7 @@
 
     /* Rounded Inset Gallery Window */
     .gallery-window {
-      margin: 2px 16px 16px;
+      margin: 2px 16px 14px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
@@ -913,7 +942,7 @@
 
     .gallery-tile {
       position: relative;
-      height: 96px;
+      height: 92px;
       flex-shrink: 0;
       scroll-snap-align: start;
       border: none;
@@ -932,8 +961,8 @@
     .gallery-tile img {
       height: 100%;
       width: auto;
-      min-width: 74px;
-      max-width: 146px;
+      min-width: 72px;
+      max-width: 142px;
       object-fit: cover;
       display: block;
       transition: filter 0.22s ease, transform 0.28s ease;
@@ -1003,11 +1032,11 @@
       transform: scale(1);
     }
 
-    /* Sheet Grouped Action Cards */
+    /* Sheet Grouped Action Cards (Concentric 26px inside 38px sheet) */
     .sheet-group {
-      margin: 0 16px 12px;
+      margin: 0 16px 10px;
       background: var(--sheet-card-bg);
-      border-radius: 26px;
+      border-radius: 24px;
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     }
@@ -1020,7 +1049,7 @@
       width: 100%;
       border: none;
       background: transparent;
-      padding: 15px 18px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1043,14 +1072,14 @@
     }
 
     .sheet-row-icon {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       color: var(--text-primary);
       flex-shrink: 0;
     }
 
     .sheet-row-label {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 400;
       color: var(--text-strong);
     }
@@ -1060,7 +1089,7 @@
       align-items: center;
       gap: 6px;
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .sheet-chevron {
@@ -1076,7 +1105,7 @@
       margin: 0 18px;
     }
 
-    /* Big Black Pill "Attach X items" Button */
+    /* Exact 46px Black Pill "Attach X items" Button (Image 4: 23px radius + 16px margin = ~38px concentric!) */
     .attach-confirm-wrap {
       padding: 2px 16px 0;
       animation: attachBtnIn 0.3s var(--spring);
@@ -1095,19 +1124,19 @@
 
     .attach-confirm-btn {
       width: 100%;
-      height: 54px;
+      height: 46px;
       border-radius: 9999px;
       border: none;
-      background: #131312;
+      background: #181818;
       color: #ffffff;
       font-family: var(--font-fa);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
       transition: transform 0.3s var(--spring), background-color 0.16s ease;
     }
 
@@ -1144,14 +1173,27 @@
       border-radius: 32px;
       padding: 20px 16px;
       z-index: 35;
-      transform: translateX(calc(-100% - 28px));
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(calc(-100% - 64px));
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        visibility 0s linear 0.36s;
       display: flex;
       flex-direction: column;
     }
 
     .drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateX(0);
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        visibility 0s linear 0s;
     }
 
     .drawer-header {
@@ -1234,7 +1276,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px) scale(0.9);
-      background: #131312;
+      background: #181818;
       color: #ffffff;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
       font-family: var(--font-fa);
@@ -1243,15 +1285,18 @@
       padding: 8px 16px;
       border-radius: 9999px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.36s var(--spring);
+      transition: opacity 0.22s ease, transform 0.36s var(--spring), visibility 0s linear 0.22s;
       z-index: 60;
       white-space: nowrap;
     }
 
     .toast.visible {
       opacity: 1;
+      visibility: visible;
       transform: translateX(-50%) translateY(0) scale(1);
+      transition: opacity 0.22s ease, transform 0.36s var(--spring), visibility 0s linear 0s;
     }
   </style>
 </head>
@@ -1268,9 +1313,8 @@
 
       <div class="ghost-badge lg-surface" id="ghostBadge" dir="rtl" aria-hidden="true">حالت روح</div>
 
-      <!-- Morphing Top-Right Liquid Glass Pill (Ghost Circle <-> Compose + More Pill) -->
+      <!-- Morphing Top-Right Liquid Glass Pill (44px -> 98x44px) -->
       <div class="top-right-pill lg-surface" id="topRightPill">
-        <!-- State 1: Single Ghost Button (before first message) -->
         <button class="morph-single-btn" id="ghostBtn" type="button" aria-label="تغییر حالت روح" aria-pressed="false">
           <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
             <path
@@ -1285,7 +1329,6 @@
           </svg>
         </button>
 
-        <!-- State 2: Two-Button Pill (Compose + More Dots) after first message -->
         <div class="morph-chat-actions" id="morphChatActions">
           <button class="pill-icon-btn" id="composeBtn" type="button" aria-label="گفتگوی جدید">
             <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
@@ -1319,7 +1362,7 @@
       </div>
     </header>
 
-    <!-- More Options Liquid Glass Popover (opens from •••) -->
+    <!-- More Options Liquid Glass Popover -->
     <div class="chat-more-menu lg-surface lg-panel" id="chatMoreMenu" dir="rtl" hidden>
       <button class="more-menu-item" id="moreNewChatBtn" type="button">
         <span>✏️</span><span>شروع گفتگوی جدید</span>
@@ -1341,15 +1384,15 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Colorless Liquid Glass Bar -->
+    <!-- Bottom Floating Concentric Liquid Glass Bar (56px capsule + 36px circles) -->
     <footer class="composer-wrap">
       <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
 
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-            <line x1="12" y1="6.5" x2="12" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="6.5" y1="12" x2="17.5" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="12" y1="6.2" x2="12" y2="17.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            <line x1="6.2" y1="12" x2="17.8" y2="12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
           </svg>
         </button>
 
@@ -1408,12 +1451,10 @@
       </header>
 
       <div class="sheet-scroll-body">
-        <!-- Rounded Inset Gallery Box -->
         <div class="gallery-window" dir="rtl">
           <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر"></div>
         </div>
 
-        <!-- Card Group 1: Camera, Add files, Add to project -->
         <div class="sheet-group" dir="rtl">
           <button class="sheet-row" id="cameraRowBtn" type="button">
             <span class="sheet-row-main">
@@ -1456,7 +1497,6 @@
           </button>
         </div>
 
-        <!-- Card Group 2: Plugins -->
         <div class="sheet-group" id="pluginsGroup" dir="rtl">
           <button class="sheet-row" id="pluginsRowBtn" type="button">
             <span class="sheet-row-main">
@@ -1473,14 +1513,12 @@
           </button>
         </div>
 
-        <!-- Attach X Items Button -->
         <div class="attach-confirm-wrap" id="attachConfirmWrap" dir="rtl" hidden>
           <button class="attach-confirm-btn" id="attachConfirmBtn" type="button"></button>
         </div>
       </div>
     </section>
 
-    <!-- Hidden native pickers for real device Gallery, Camera & Files -->
     <input type="file" id="galleryPicker" accept="image/*,video/*" multiple hidden />
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
     <input type="file" id="filePicker" multiple hidden />
@@ -2091,7 +2129,6 @@
       heroView.hidden = true;
       chatStream.hidden = false;
 
-      // Trigger the silky iOS 26/27 Liquid Glass morph on first message!
       setChatHeaderState(true);
 
       const userBubble = document.createElement("div");
