@@ -10,49 +10,52 @@
 
   <style>
     :root {
-      --bg: #f7f6f3;
-      --text-primary: #2a2a28;
-      --text-strong: #141413;
-      --text-muted: #595957;
-      --placeholder: #72726f;
+      /* Pure Crisp Apple Bright White (#ffffff) matching screenshots */
+      --bg: #ffffff;
+      --text-primary: #1c1c1e;
+      --text-strong: #111111;
+      --text-muted: #6e6e73;
+      --placeholder: #7c7c80;
       --coral: #d67756;
+      --ios-blue: #007aff;
 
-      /* Pure Colorless Transparent Liquid Glass (NO background pigment) */
+      /* Pure Colorless Transparent Liquid Glass over Crisp White */
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.16) 0%,
+        rgba(0, 0, 0, 0.15) 0%,
         rgba(0, 0, 0, 0.065) 14%,
         rgba(0, 0, 0, 0.055) 50%,
         rgba(0, 0, 0, 0.065) 86%,
-        rgba(0, 0, 0, 0.16) 100%
+        rgba(0, 0, 0, 0.15) 100%
       );
       --lg-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.9),
-        inset 0 5px 9px -6px rgba(0, 0, 0, 0.04),
-        inset 0 -5px 9px -6px rgba(0, 0, 0, 0.04),
-        inset 8px 0 12px -8px rgba(0, 0, 0, 0.055),
-        inset -8px 0 12px -8px rgba(0, 0, 0, 0.055),
-        0 6px 18px -4px rgba(0, 0, 0, 0.055),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 5px 9px -6px rgba(0, 0, 0, 0.035),
+        inset 0 -5px 9px -6px rgba(0, 0, 0, 0.035),
+        inset 8px 0 12px -8px rgba(0, 0, 0, 0.045),
+        inset -8px 0 12px -8px rgba(0, 0, 0, 0.045),
+        0 6px 18px -4px rgba(0, 0, 0, 0.05),
         0 1.5px 4px rgba(0, 0, 0, 0.025);
 
-      --lg-panel-fill: rgba(255, 255, 255, 0.14);
+      --lg-panel-fill: rgba(255, 255, 255, 0.72);
 
-      /* Solid fixed colors matching Image 6 (#f5f5f4 & #181818) */
-      --soft-circle-bg: #f5f5f4;
-      --soft-circle-hover: #eaeae8;
+      /* Neutral crisp colors matching Image 6 (#f6f6f6 & #181818) */
+      --soft-circle-bg: #f6f6f6;
+      --soft-circle-hover: #ececee;
       --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
 
-      /* Bottom Sheet tokens (Image 2 & Image 4) */
-      --sheet-bg: rgba(249, 249, 247, 0.95);
+      /* Bottom Sheet & Permission Modal tokens (Bright Crisp White) */
+      --sheet-bg: rgba(251, 251, 252, 0.96);
       --sheet-card-bg: #ffffff;
-      --sheet-divider: rgba(0, 0, 0, 0.07);
-      --sheet-row-hover: rgba(0, 0, 0, 0.035);
-      --sheet-handle: rgba(0, 0, 0, 0.22);
+      --sheet-divider: rgba(0, 0, 0, 0.065);
+      --sheet-row-hover: rgba(0, 0, 0, 0.03);
+      --sheet-handle: rgba(0, 0, 0, 0.2);
+      --perm-modal-bg: rgba(255, 255, 255, 0.94);
 
-      --glint-color: rgba(255, 255, 255, 0.2);
+      --glint-color: rgba(255, 255, 255, 0.28);
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -61,11 +64,11 @@
 
     /* Dark Clear Smoked Liquid Glass (Ghost Mode) */
     .app-shell.ghost-active {
-      --bg: #131312;
-      --text-primary: #f2f1ed;
+      --bg: #121212;
+      --text-primary: #f2f2f7;
       --text-strong: #ffffff;
-      --text-muted: #a6a5a0;
-      --placeholder: #8d8c87;
+      --text-muted: #98989f;
+      --placeholder: #8e8e93;
 
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
@@ -83,20 +86,21 @@
         inset -8px 0 12px -8px rgba(255, 255, 255, 0.08),
         0 10px 26px -4px rgba(0, 0, 0, 0.55);
 
-      --lg-panel-fill: rgba(24, 24, 22, 0.34);
+      --lg-panel-fill: rgba(28, 28, 30, 0.72);
 
-      --soft-circle-bg: #2b2b29;
-      --soft-circle-hover: #363633;
-      --solid-dark-bg: #0c0c0b;
+      --soft-circle-bg: #2c2c2e;
+      --soft-circle-hover: #3a3a3c;
+      --solid-dark-bg: #0a0a0a;
       --solid-dark-fg: #ffffff;
 
-      --sheet-bg: rgba(28, 28, 26, 0.95);
-      --sheet-card-bg: rgba(44, 44, 41, 0.92);
+      --sheet-bg: rgba(28, 28, 30, 0.96);
+      --sheet-card-bg: rgba(44, 44, 46, 0.94);
       --sheet-divider: rgba(255, 255, 255, 0.08);
       --sheet-row-hover: rgba(255, 255, 255, 0.05);
       --sheet-handle: rgba(255, 255, 255, 0.25);
+      --perm-modal-bg: rgba(36, 36, 38, 0.95);
 
-      --glint-color: rgba(255, 255, 255, 0.1);
+      --glint-color: rgba(255, 255, 255, 0.12);
     }
 
     [hidden] {
@@ -115,7 +119,7 @@
       margin: 0;
       padding: 0;
       height: 100%;
-      background: #e9e7e1;
+      background: #f2f2f5;
       font-family: var(--font-fa);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
@@ -132,9 +136,6 @@
       width: 100%;
       height: 100dvh;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(214, 119, 86, 0.055), transparent 38%),
-        radial-gradient(circle at 85% 92%, rgba(214, 119, 86, 0.06), transparent 42%);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -143,7 +144,7 @@
 
     .app-shell.ghost-active {
       background-image:
-        radial-gradient(circle at 18% 8%, rgba(214, 119, 86, 0.13), transparent 44%),
+        radial-gradient(circle at 18% 8%, rgba(214, 119, 86, 0.1), transparent 44%),
         radial-gradient(circle at 82% 92%, rgba(130, 165, 255, 0.08), transparent 48%);
     }
 
@@ -153,13 +154,13 @@
         height: min(94dvh, 844px);
         border-radius: 42px;
         box-shadow:
-          0 30px 75px rgba(0, 0, 0, 0.11),
-          0 0 0 1px rgba(0, 0, 0, 0.05);
+          0 28px 70px rgba(0, 0, 0, 0.09),
+          0 0 0 1px rgba(0, 0, 0, 0.04);
       }
     }
 
     /* ============================================================
-       Pure Colorless Crystal Glass (No background pigment, soft blur)
+       Pure Colorless Crystal Glass
        ============================================================ */
     .lg-surface {
       position: relative;
@@ -171,8 +172,8 @@
 
     .lg-surface.lg-panel {
       background: var(--lg-panel-fill);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
     }
 
     .lg-surface::before {
@@ -204,7 +205,7 @@
         var(--glint-color) 0%,
         transparent 52%
       );
-      opacity: var(--glint-op, 0.12);
+      opacity: var(--glint-op, 0.1);
       pointer-events: none;
       transition: opacity 0.25s ease;
       z-index: 1;
@@ -215,7 +216,7 @@
       z-index: 2;
     }
 
-    /* Top Floating Glass Bar (Exact 44px matching Image 5) */
+    /* Top Floating Glass Bar */
     .top-bar {
       position: absolute;
       top: 0;
@@ -245,7 +246,7 @@
 
     .circle-btn:hover {
       transform: scale(1.06);
-      --glint-op: 0.28;
+      --glint-op: 0.24;
     }
 
     .circle-btn:active {
@@ -275,9 +276,7 @@
       transform: translateY(0) scale(1);
     }
 
-    /* ============================================================
-       iOS 26/27 Top-Right Liquid Glass Morphing Pill (44px -> 98x44px)
-       ============================================================ */
+    /* Top-Right Liquid Glass Morphing Pill (44px -> 98x44px) */
     .top-right-pill {
       pointer-events: auto;
       position: relative;
@@ -295,7 +294,7 @@
     }
 
     .top-right-pill:hover {
-      --glint-op: 0.28;
+      --glint-op: 0.24;
     }
 
     .top-right-pill.ghost-lit:not(.morphed) {
@@ -406,7 +405,7 @@
     }
 
     .pill-icon-btn:hover {
-      background: rgba(128, 128, 120, 0.1);
+      background: rgba(0, 0, 0, 0.05);
     }
 
     .pill-icon-btn:active {
@@ -459,7 +458,7 @@
     }
 
     .more-menu-item:hover {
-      background: rgba(128, 128, 120, 0.12);
+      background: rgba(0, 0, 0, 0.05);
     }
 
     .more-menu-item:active {
@@ -501,7 +500,7 @@
       font-size: 27px;
       font-weight: 500;
       line-height: 1.45;
-      color: var(--text-primary);
+      color: var(--text-strong);
     }
 
     /* Chat Stream */
@@ -542,7 +541,7 @@
 
     .msg-file-chip {
       font-size: 12px;
-      background: rgba(128, 128, 120, 0.16);
+      background: rgba(0, 0, 0, 0.06);
       padding: 5px 10px;
       border-radius: 12px;
       display: inline-flex;
@@ -587,11 +586,7 @@
       }
     }
 
-    /* ============================================================
-       Bottom Floating Concentric Liquid Glass Composer (Exact Image 6)
-       Capsule height = 56px (radius 28px), padding = 10px,
-       Inner circles = 36px (radius 18px) -> 18 + 10 = 28px concentric!
-       ============================================================ */
+    /* Bottom Floating Concentric Liquid Glass Composer (56px + 36px) */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -688,10 +683,9 @@
 
     .composer-bar:focus-within {
       transform: translateY(-1.5px) scale(1.008);
-      --glint-op: 0.24;
+      --glint-op: 0.22;
     }
 
-    /* Exact concentric 36x36 circles inside 56px capsule */
     .composer-circle {
       width: 36px;
       height: 36px;
@@ -768,12 +762,12 @@
     }
 
     /* ============================================================
-       Add to Chat Bottom Sheet (Exact concentric proportions of Image 2 & 4)
+       Add to Chat Bottom Sheet (Pure Crisp White)
        ============================================================ */
     .sheet-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.2);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       opacity: 0;
@@ -801,9 +795,9 @@
       -webkit-backdrop-filter: blur(28px) saturate(185%);
       border-radius: 38px;
       box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-        0 -8px 34px rgba(0, 0, 0, 0.14),
-        0 0 0 0.5px rgba(0, 0, 0, 0.06);
+        inset 0 1.5px 2px rgba(255, 255, 255, 1),
+        0 -8px 34px rgba(0, 0, 0, 0.12),
+        0 0 0 0.5px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -915,13 +909,78 @@
       display: none;
     }
 
-    /* Rounded Inset Gallery Window */
+    /* Rounded Inset Gallery Window (Real user photos only) */
     .gallery-window {
       margin: 2px 16px 14px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .gallery-empty-card {
+      height: 92px;
+      background: var(--sheet-card-bg);
+      border-radius: 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-empty-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: right;
+    }
+
+    .gallery-empty-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--soft-circle-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .gallery-empty-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin-bottom: 2px;
+    }
+
+    .gallery-empty-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .gallery-grant-btn {
+      border: none;
+      background: #181818;
+      color: #ffffff;
+      font-family: var(--font-fa);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring);
+    }
+
+    .app-shell.ghost-active .gallery-grant-btn {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .gallery-grant-btn:active {
+      transform: scale(0.92);
     }
 
     .gallery-strip {
@@ -949,7 +1008,7 @@
       padding: 0;
       border-radius: 7px;
       overflow: hidden;
-      background: #e5e4e0;
+      background: #ececee;
       cursor: pointer;
       transition: transform 0.28s var(--spring);
     }
@@ -1009,8 +1068,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: rgba(98, 95, 86, 0.86);
-      border: 1.6px solid rgba(255, 255, 255, 0.96);
+      background: rgba(88, 88, 92, 0.86);
+      border: 1.6px solid #ffffff;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
@@ -1032,13 +1091,40 @@
       transform: scale(1);
     }
 
-    /* Sheet Grouped Action Cards (Concentric 26px inside 38px sheet) */
+    .gallery-add-more {
+      width: 72px;
+      height: 92px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 7px;
+      background: var(--sheet-card-bg);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-fa);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.25s var(--spring);
+    }
+
+    .gallery-add-more:hover {
+      background: var(--soft-circle-bg);
+    }
+
+    .gallery-add-more:active {
+      transform: scale(0.94);
+    }
+
+    /* Sheet Grouped Action Cards */
     .sheet-group {
       margin: 0 16px 10px;
       background: var(--sheet-card-bg);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
     }
 
     .sheet-group:last-child {
@@ -1105,7 +1191,7 @@
       margin: 0 18px;
     }
 
-    /* Exact 46px Black Pill "Attach X items" Button (Image 4: 23px radius + 16px margin = ~38px concentric!) */
+    /* Exact 46px Black Pill "Attach X items" Button */
     .attach-confirm-wrap {
       padding: 2px 16px 0;
       animation: attachBtnIn 0.3s var(--spring);
@@ -1136,13 +1222,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
       transition: transform 0.3s var(--spring), background-color 0.16s ease;
     }
 
     .app-shell.ghost-active .attach-confirm-btn {
-      background: #f2f1ed;
-      color: #141413;
+      background: #ffffff;
+      color: #111111;
     }
 
     .attach-confirm-btn:hover {
@@ -1151,6 +1237,122 @@
 
     .attach-confirm-btn:active {
       transform: scale(0.96);
+    }
+
+    /* ============================================================
+       iOS Liquid Glass Gallery Permission Modal (First "+" Tap)
+       ============================================================ */
+    .perm-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 65;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+    }
+
+    .perm-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.24s ease, visibility 0s linear 0s;
+    }
+
+    .perm-dialog {
+      width: min(100%, 296px);
+      background: var(--perm-modal-bg);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border-radius: 30px;
+      padding: 22px 18px 16px;
+      text-align: center;
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 1),
+        0 20px 46px rgba(0, 0, 0, 0.2),
+        0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      transform: scale(0.88);
+      transition: transform 0.36s var(--spring);
+    }
+
+    .perm-backdrop.open .perm-dialog {
+      transform: scale(1);
+    }
+
+    .perm-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgba(214, 119, 86, 0.14), rgba(0, 122, 255, 0.14));
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .perm-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .perm-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .perm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .perm-btn-allow {
+      width: 100%;
+      height: 44px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--ios-blue);
+      color: #ffffff;
+      font-family: var(--font-fa);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.32);
+      transition: transform 0.28s var(--spring);
+    }
+
+    .perm-btn-allow:active {
+      transform: scale(0.95);
+    }
+
+    .perm-btn-deny {
+      width: 100%;
+      height: 40px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--soft-circle-bg);
+      color: var(--text-primary);
+      font-family: var(--font-fa);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring);
+    }
+
+    .perm-btn-deny:active {
+      transform: scale(0.95);
     }
 
     /* Slide-out Liquid Drawer */
@@ -1263,7 +1465,7 @@
     }
 
     .drawer-item:hover {
-      background: rgba(128, 128, 120, 0.12);
+      background: rgba(0, 0, 0, 0.05);
     }
 
     .drawer-item:active {
@@ -1288,7 +1490,7 @@
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.36s var(--spring), visibility 0s linear 0.22s;
-      z-index: 60;
+      z-index: 80;
       white-space: nowrap;
     }
 
@@ -1451,8 +1653,20 @@
       </header>
 
       <div class="sheet-scroll-body">
+        <!-- Real User Gallery Box (Zero fake demo photos) -->
         <div class="gallery-window" dir="rtl">
-          <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر"></div>
+          <div class="gallery-empty-card" id="galleryEmptyCard">
+            <div class="gallery-empty-info">
+              <div class="gallery-empty-icon">🖼️</div>
+              <div>
+                <div class="gallery-empty-title" id="galleryEmptyTitle">دسترسی به گالری</div>
+                <div class="gallery-empty-sub" id="galleryEmptySub">عکس‌های گالری خودت اینجا نمایش داده می‌شن</div>
+              </div>
+            </div>
+            <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">اجازه دسترسی</button>
+          </div>
+
+          <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر" hidden></div>
         </div>
 
         <div class="sheet-group" dir="rtl">
@@ -1519,6 +1733,19 @@
       </div>
     </section>
 
+    <!-- First-Time iOS Gallery Permission Modal -->
+    <div class="perm-backdrop" id="permBackdrop" role="dialog" aria-modal="true" aria-labelledby="permTitle" aria-hidden="true">
+      <div class="perm-dialog" dir="rtl">
+        <div class="perm-icon">🖼️</div>
+        <h3 class="perm-title" id="permTitle">دسترسی به گالری تصاویر</h3>
+        <p class="perm-desc">«نیوکس» برای نمایش و انتخاب عکس‌ها و ویدیوهای واقعیِ گالری خودت به اجازه دسترسی نیاز دارد.</p>
+        <div class="perm-actions">
+          <button class="perm-btn-allow" id="permAllowBtn" type="button">اجازه دادن به گالری</button>
+          <button class="perm-btn-deny" id="permDenyBtn" type="button">الان نه</button>
+        </div>
+      </div>
+    </div>
+
     <input type="file" id="galleryPicker" accept="image/*,video/*" multiple hidden />
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
     <input type="file" id="filePicker" multiple hidden />
@@ -1570,6 +1797,10 @@
     const sheetHandleZone = document.getElementById("sheetHandleZone");
     const closeSheetBtn = document.getElementById("closeSheetBtn");
     const sheetPhotosBtn = document.getElementById("sheetPhotosBtn");
+    const galleryEmptyCard = document.getElementById("galleryEmptyCard");
+    const galleryEmptyTitle = document.getElementById("galleryEmptyTitle");
+    const galleryEmptySub = document.getElementById("galleryEmptySub");
+    const galleryGrantBtn = document.getElementById("galleryGrantBtn");
     const galleryStrip = document.getElementById("galleryStrip");
     const cameraRowBtn = document.getElementById("cameraRowBtn");
     const filesRowBtn = document.getElementById("filesRowBtn");
@@ -1579,6 +1810,10 @@
     const pluginsRowBtn = document.getElementById("pluginsRowBtn");
     const attachConfirmWrap = document.getElementById("attachConfirmWrap");
     const attachConfirmBtn = document.getElementById("attachConfirmBtn");
+
+    const permBackdrop = document.getElementById("permBackdrop");
+    const permAllowBtn = document.getElementById("permAllowBtn");
+    const permDenyBtn = document.getElementById("permDenyBtn");
 
     const galleryPicker = document.getElementById("galleryPicker");
     const cameraPicker = document.getElementById("cameraPicker");
@@ -1597,7 +1832,12 @@
     let galleryItems = [];
     let selectionOrder = [];
     let pendingFiles = [];
-    let hasUserGallery = false;
+
+    const PERM_KEY = "niux_gallery_permission_asked";
+    let hasAskedPermission = false;
+    try {
+      hasAskedPermission = localStorage.getItem(PERM_KEY) === "1";
+    } catch (_) {}
 
     function toPersianDigits(num) {
       return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -1630,6 +1870,59 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
       }, 2100);
+    }
+
+    /* ============================================================
+       IndexedDB Storage (Persists user's real gallery items locally)
+       ============================================================ */
+    const DB_NAME = "niux_real_gallery_db";
+    const STORE_NAME = "media";
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("no-idb"));
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function saveMediaItemToDB(record) {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+      } catch (_) {}
+    }
+
+    async function loadSavedGalleryFromDB() {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (rows.length > 0) {
+            galleryItems = rows.map((row) => ({
+              id: row.id,
+              duration: row.duration || "",
+              src: URL.createObjectURL(row.blob),
+            }));
+            renderGalleryStrip();
+            updateSheetBottomAction();
+          }
+        };
+      } catch (_) {}
     }
 
     /* ============================================================
@@ -1701,130 +1994,8 @@
     });
 
     /* ============================================================
-       Gallery Thumbnails + Real User Gallery Integration
+       Real User Gallery Strip Rendering (Zero Fake Photos)
        ============================================================ */
-    function drawRoundedBox(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function makeArtThumb(w, h, drawerFn) {
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext("2d");
-      drawerFn(ctx, w, h);
-      return c.toDataURL("image/jpeg", 0.9);
-    }
-
-    function initDemoGallery() {
-      galleryItems = [
-        {
-          id: "demo-1",
-          duration: "",
-          src: makeArtThumb(190, 240, (ctx, w, h) => {
-            ctx.fillStyle = "#f9f9f7";
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = "#d67756";
-            ctx.beginPath();
-            ctx.arc(w / 2, 92, 13, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#2a2a28";
-            drawRoundedBox(ctx, 44, 118, w - 88, 9, 4.5);
-            ctx.fill();
-            ctx.fillStyle = "#e6e5e1";
-            drawRoundedBox(ctx, 18, 188, w - 36, 28, 14);
-            ctx.fill();
-          }),
-        },
-        {
-          id: "demo-2",
-          duration: "",
-          src: makeArtThumb(240, 240, (ctx, w, h) => {
-            const g = ctx.createLinearGradient(0, 0, w, h);
-            g.addColorStop(0, "#d7dce6");
-            g.addColorStop(1, "#a7b1c2");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-            const colors = ["#5da9ff", "#e85d75", "#29d07b", "#141413", "#ff3b30", "#9b51e0", "#d67756", "#3478f6", "#f5a623"];
-            let k = 0;
-            for (let r = 0; r < 3; r++) {
-              for (let c = 0; c < 3; c++) {
-                ctx.fillStyle = colors[k++ % colors.length];
-                drawRoundedBox(ctx, 22 + c * 68, 22 + r * 68, 56, 56, 14);
-                ctx.fill();
-              }
-            }
-          }),
-        },
-        {
-          id: "demo-3",
-          duration: "1:42",
-          src: makeArtThumb(280, 240, (ctx, w, h) => {
-            const g = ctx.createLinearGradient(0, 0, w, h);
-            g.addColorStop(0, "#4f555c");
-            g.addColorStop(0.55, "#78736c");
-            g.addColorStop(1, "#b99c7b");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = "rgba(255, 245, 225, 0.85)";
-            drawRoundedBox(ctx, 112, 66, 94, 78, 12);
-            ctx.fill();
-            ctx.fillStyle = "#2b4d6e";
-            ctx.fillRect(0, 110, 112, 58);
-          }),
-        },
-        {
-          id: "demo-4",
-          duration: "",
-          src: makeArtThumb(200, 240, (ctx, w, h) => {
-            const g = ctx.createLinearGradient(0, 0, 0, h);
-            g.addColorStop(0, "#1d2742");
-            g.addColorStop(0.55, "#5c688a");
-            g.addColorStop(1, "#d98d73");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = "#fff4dc";
-            ctx.beginPath();
-            ctx.arc(140, 68, 20, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#182034";
-            ctx.beginPath();
-            ctx.moveTo(0, 182);
-            ctx.quadraticCurveTo(95, 142, w, 178);
-            ctx.lineTo(w, h);
-            ctx.lineTo(0, h);
-            ctx.fill();
-          }),
-        },
-        {
-          id: "demo-5",
-          duration: "",
-          src: makeArtThumb(240, 240, (ctx, w, h) => {
-            const g = ctx.createLinearGradient(0, 0, w, h);
-            g.addColorStop(0, "#0f4c5c");
-            g.addColorStop(1, "#2a9d8f");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = "rgba(255,255,255,0.22)";
-            ctx.beginPath();
-            ctx.arc(120, 120, 68, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = "rgba(255,255,255,0.7)";
-            ctx.lineWidth = 3;
-            ctx.stroke();
-          }),
-        },
-      ];
-      renderGalleryStrip();
-      updateSheetBottomAction();
-    }
-
     function getSelectedGalleryItems() {
       return selectionOrder
         .map((id) => galleryItems.find((g) => g.id === id))
@@ -1849,6 +2020,23 @@
     }
 
     function renderGalleryStrip() {
+      const hasPhotos = galleryItems.length > 0;
+      galleryEmptyCard.hidden = hasPhotos;
+      galleryStrip.hidden = !hasPhotos;
+
+      if (!hasPhotos) {
+        if (hasAskedPermission) {
+          galleryEmptyTitle.textContent = "انتخاب عکس از گالری";
+          galleryEmptySub.textContent = "برای نمایش عکس‌ها در این نوار، گالری را باز کنید";
+          galleryGrantBtn.textContent = "باز کردن گالری";
+        } else {
+          galleryEmptyTitle.textContent = "دسترسی به گالری";
+          galleryEmptySub.textContent = "عکس‌های گالری خودت اینجا نمایش داده می‌شن";
+          galleryGrantBtn.textContent = "اجازه دسترسی";
+        }
+        return;
+      }
+
       galleryStrip.innerHTML = "";
       galleryItems.forEach((item) => {
         const orderIndex = selectionOrder.indexOf(item.id);
@@ -1866,6 +2054,20 @@
         btn.addEventListener("click", () => toggleGallerySelection(item.id));
         galleryStrip.appendChild(btn);
       });
+
+      const addTile = document.createElement("button");
+      addTile.type = "button";
+      addTile.className = "gallery-add-more";
+      addTile.setAttribute("aria-label", "افزودن عکس‌های بیشتر از گالری");
+      addTile.innerHTML = `
+        <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+          <line x1="12" y1="6.5" x2="12" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="6.5" y1="12" x2="17.5" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>بیشتر</span>
+      `;
+      addTile.addEventListener("click", () => galleryPicker.click());
+      galleryStrip.appendChild(addTile);
     }
 
     function updateSheetBottomAction() {
@@ -1929,16 +2131,40 @@
       });
     }
 
-    initDemoGallery();
+    renderGalleryStrip();
+    updateSheetBottomAction();
+    loadSavedGalleryFromDB();
 
     /* ============================================================
-       Add-to-chat Bottom Sheet Controls + Native Swipe Down
+       First-Time Gallery Permission Flow + Bottom Sheet Controls
        ============================================================ */
+    function openPermissionModal() {
+      permBackdrop.classList.add("open");
+      permBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closePermissionModal() {
+      permBackdrop.classList.remove("open");
+      permBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function markPermissionAsked() {
+      hasAskedPermission = true;
+      try {
+        localStorage.setItem(PERM_KEY, "1");
+      } catch (_) {}
+      renderGalleryStrip();
+    }
+
     function openSheet() {
       updateSheetBottomAction();
       sheetBackdrop.classList.add("open");
       addSheet.classList.add("open");
       addSheet.setAttribute("aria-hidden", "false");
+
+      if (!hasAskedPermission && galleryItems.length === 0) {
+        setTimeout(openPermissionModal, 220);
+      }
     }
 
     function closeSheet() {
@@ -1952,6 +2178,26 @@
     attachBtn.addEventListener("click", openSheet);
     closeSheetBtn.addEventListener("click", closeSheet);
     sheetBackdrop.addEventListener("click", closeSheet);
+
+    permAllowBtn.addEventListener("click", () => {
+      markPermissionAsked();
+      closePermissionModal();
+      galleryPicker.click();
+    });
+
+    permDenyBtn.addEventListener("click", () => {
+      markPermissionAsked();
+      closePermissionModal();
+      showToast("می‌تونی هر وقت خواستی از دکمه‌ی تصاویر دسترسی بدی");
+    });
+
+    galleryGrantBtn.addEventListener("click", () => {
+      if (!hasAskedPermission) {
+        openPermissionModal();
+      } else {
+        galleryPicker.click();
+      }
+    });
 
     attachConfirmBtn.addEventListener("click", () => {
       renderPendingBar();
@@ -1995,7 +2241,14 @@
     /* ============================================================
        Native Device Photo Gallery, Camera & Files Pickers
        ============================================================ */
-    sheetPhotosBtn.addEventListener("click", () => galleryPicker.click());
+    sheetPhotosBtn.addEventListener("click", () => {
+      if (!hasAskedPermission && galleryItems.length === 0) {
+        openPermissionModal();
+      } else {
+        galleryPicker.click();
+      }
+    });
+
     cameraRowBtn.addEventListener("click", () => cameraPicker.click());
     filesRowBtn.addEventListener("click", () => filePicker.click());
 
@@ -2023,10 +2276,11 @@
         c.width = video.videoWidth || 240;
         c.height = video.videoHeight || 240;
         c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
-        const thumb = c.toDataURL("image/jpeg", 0.9);
         const dur = formatDuration(video.duration);
-        URL.revokeObjectURL(objUrl);
-        callback(thumb, dur);
+        c.toBlob((blob) => {
+          URL.revokeObjectURL(objUrl);
+          callback(blob || file, dur);
+        }, "image/jpeg", 0.88);
       });
     }
 
@@ -2034,26 +2288,23 @@
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
-      if (!hasUserGallery) {
-        galleryItems = [];
-        selectionOrder = [];
-        hasUserGallery = true;
-      }
+      markPermissionAsked();
 
-      files.forEach((file) => {
-        const itemId = `user-${Date.now()}-${Math.random()}`;
+      files.forEach((file, index) => {
+        const itemId = `user-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`;
+        const createdAt = Date.now() + index;
+
         if (file.type.startsWith("video/")) {
-          createVideoThumbnail(file, (thumbUrl, dur) => {
+          createVideoThumbnail(file, (thumbBlob, dur) => {
+            const url = URL.createObjectURL(thumbBlob);
             galleryItems.unshift({
               id: itemId,
               duration: dur || "0:10",
-              src: thumbUrl,
+              src: url,
             });
-            if (selectionOrder.length < 20) selectionOrder.push(itemId);
+            saveMediaItemToDB({ id: itemId, duration: dur || "0:10", blob: thumbBlob, createdAt });
             renderGalleryStrip();
             updateSheetBottomAction();
-            renderPendingBar();
-            updateActionButton();
           });
         } else {
           const url = URL.createObjectURL(file);
@@ -2062,16 +2313,14 @@
             duration: "",
             src: url,
           });
-          if (selectionOrder.length < 20) selectionOrder.push(itemId);
+          saveMediaItemToDB({ id: itemId, duration: "", blob: file, createdAt });
         }
       });
 
       renderGalleryStrip();
       updateSheetBottomAction();
-      renderPendingBar();
-      updateActionButton();
       galleryStrip.scrollLeft = 0;
-      showToast(`${toPersianDigits(files.length)} مورد از گالری انتخاب شد`);
+      showToast(`${toPersianDigits(files.length)} مورد به گالری اضافه شد — حالا انتخاب کن`);
     }
 
     galleryPicker.addEventListener("change", (e) => {
