@@ -10,52 +10,53 @@
 
   <style>
     :root {
-      /* Pure Crisp Apple Bright White (#ffffff) matching screenshots */
+      /* Pure Crisp Apple Bright White (#ffffff) */
       --bg: #ffffff;
+      --icon-color: #000000;
       --text-primary: #1c1c1e;
-      --text-strong: #111111;
+      --text-strong: #000000;
       --text-muted: #6e6e73;
-      --placeholder: #7c7c80;
+      --placeholder: #6e6e73;
       --coral: #d67756;
-      --ios-blue: #007aff;
 
-      /* Pure Colorless Transparent Liquid Glass over Crisp White */
+      /* True Airy Apple iOS 26/27 Liquid Glass (Light, luminous, zero dark muddy shadow) */
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.15) 0%,
-        rgba(0, 0, 0, 0.065) 14%,
-        rgba(0, 0, 0, 0.055) 50%,
-        rgba(0, 0, 0, 0.065) 86%,
-        rgba(0, 0, 0, 0.15) 100%
+        rgba(0, 0, 0, 0.12) 0%,
+        rgba(0, 0, 0, 0.06) 16%,
+        rgba(0, 0, 0, 0.05) 50%,
+        rgba(0, 0, 0, 0.06) 84%,
+        rgba(0, 0, 0, 0.12) 100%
       );
       --lg-shadow:
         inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.95),
-        inset 0 5px 9px -6px rgba(0, 0, 0, 0.035),
-        inset 0 -5px 9px -6px rgba(0, 0, 0, 0.035),
-        inset 8px 0 12px -8px rgba(0, 0, 0, 0.045),
-        inset -8px 0 12px -8px rgba(0, 0, 0, 0.045),
-        0 6px 18px -4px rgba(0, 0, 0, 0.05),
-        0 1.5px 4px rgba(0, 0, 0, 0.025);
+        inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.98),
+        inset 1.5px 0 1.5px rgba(255, 255, 255, 0.9),
+        inset -1.5px 0 1.5px rgba(255, 255, 255, 0.9),
+        inset 0 5px 8px -5px rgba(0, 0, 0, 0.022),
+        inset 0 -5px 8px -5px rgba(0, 0, 0, 0.02),
+        inset 8px 0 12px -8px rgba(0, 0, 0, 0.028),
+        inset -8px 0 12px -8px rgba(0, 0, 0, 0.028),
+        0 6px 18px -4px rgba(0, 0, 0, 0.042),
+        0 1.5px 4px rgba(0, 0, 0, 0.02);
 
-      --lg-panel-fill: rgba(255, 255, 255, 0.72);
+      --lg-panel-fill: rgba(255, 255, 255, 0.82);
 
-      /* Neutral crisp colors matching Image 6 (#f6f6f6 & #181818) */
-      --soft-circle-bg: #f6f6f6;
-      --soft-circle-hover: #ececee;
+      /* Solid fixed colors matching Image 6 (#f6f6f6 & #181818) */
+      --soft-circle-bg: #f5f5f5;
+      --soft-circle-hover: #eaeaea;
       --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
 
-      /* Bottom Sheet & Permission Modal tokens (Bright Crisp White) */
+      /* Bottom Sheet tokens */
       --sheet-bg: rgba(251, 251, 252, 0.96);
       --sheet-card-bg: #ffffff;
       --sheet-divider: rgba(0, 0, 0, 0.065);
       --sheet-row-hover: rgba(0, 0, 0, 0.03);
-      --sheet-handle: rgba(0, 0, 0, 0.2);
-      --perm-modal-bg: rgba(255, 255, 255, 0.94);
+      --sheet-handle: rgba(0, 0, 0, 0.18);
 
-      --glint-color: rgba(255, 255, 255, 0.28);
+      --glint-color: rgba(255, 255, 255, 0.35);
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,6 +66,7 @@
     /* Dark Clear Smoked Liquid Glass (Ghost Mode) */
     .app-shell.ghost-active {
       --bg: #121212;
+      --icon-color: #ffffff;
       --text-primary: #f2f2f7;
       --text-strong: #ffffff;
       --text-muted: #98989f;
@@ -73,20 +75,20 @@
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.32) 0%,
         rgba(255, 255, 255, 0.14) 16%,
-        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.11) 50%,
         rgba(255, 255, 255, 0.14) 84%,
-        rgba(255, 255, 255, 0.34) 100%
+        rgba(255, 255, 255, 0.32) 100%
       );
       --lg-shadow:
         inset 0 1.2px 1.5px rgba(255, 255, 255, 0.22),
-        inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.55),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.35),
         inset 8px 0 12px -8px rgba(255, 255, 255, 0.08),
         inset -8px 0 12px -8px rgba(255, 255, 255, 0.08),
-        0 10px 26px -4px rgba(0, 0, 0, 0.55);
+        0 8px 22px -4px rgba(0, 0, 0, 0.38);
 
-      --lg-panel-fill: rgba(28, 28, 30, 0.72);
+      --lg-panel-fill: rgba(28, 28, 30, 0.78);
 
       --soft-circle-bg: #2c2c2e;
       --soft-circle-hover: #3a3a3c;
@@ -98,7 +100,6 @@
       --sheet-divider: rgba(255, 255, 255, 0.08);
       --sheet-row-hover: rgba(255, 255, 255, 0.05);
       --sheet-handle: rgba(255, 255, 255, 0.25);
-      --perm-modal-bg: rgba(36, 36, 38, 0.95);
 
       --glint-color: rgba(255, 255, 255, 0.12);
     }
@@ -154,13 +155,13 @@
         height: min(94dvh, 844px);
         border-radius: 42px;
         box-shadow:
-          0 28px 70px rgba(0, 0, 0, 0.09),
+          0 22px 60px rgba(0, 0, 0, 0.07),
           0 0 0 1px rgba(0, 0, 0, 0.04);
       }
     }
 
     /* ============================================================
-       Pure Colorless Crystal Glass
+       Apple iOS 26/27 Liquid Glass Surface
        ============================================================ */
     .lg-surface {
       position: relative;
@@ -216,7 +217,7 @@
       z-index: 2;
     }
 
-    /* Top Floating Glass Bar */
+    /* Top Floating Glass Bar (Exact 44px matching Image 5) */
     .top-bar {
       position: absolute;
       top: 0;
@@ -236,7 +237,7 @@
       height: 44px;
       border-radius: 50%;
       border: none;
-      color: var(--text-strong);
+      color: var(--icon-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -246,7 +247,7 @@
 
     .circle-btn:hover {
       transform: scale(1.06);
-      --glint-op: 0.24;
+      --glint-op: 0.25;
     }
 
     .circle-btn:active {
@@ -254,8 +255,8 @@
     }
 
     .icon-svg {
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       display: block;
     }
 
@@ -284,7 +285,7 @@
       height: 44px;
       border-radius: 9999px;
       overflow: hidden;
-      color: var(--text-strong);
+      color: var(--icon-color);
       flex-shrink: 0;
       transition:
         width 0.56s var(--morph-ease),
@@ -294,13 +295,13 @@
     }
 
     .top-right-pill:hover {
-      --glint-op: 0.24;
+      --glint-op: 0.25;
     }
 
     .top-right-pill.ghost-lit:not(.morphed) {
       background: #181818;
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
 
     .top-right-pill.morphed {
@@ -390,12 +391,12 @@
     }
 
     .pill-icon-btn {
-      width: 40px;
+      width: 42px;
       height: 38px;
       border-radius: 9999px;
       border: none;
       background: transparent;
-      color: var(--text-strong);
+      color: var(--icon-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -405,7 +406,7 @@
     }
 
     .pill-icon-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(0, 0, 0, 0.04);
     }
 
     .pill-icon-btn:active {
@@ -458,7 +459,7 @@
     }
 
     .more-menu-item:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(0, 0, 0, 0.04);
     }
 
     .more-menu-item:active {
@@ -541,7 +542,7 @@
 
     .msg-file-chip {
       font-size: 12px;
-      background: rgba(0, 0, 0, 0.06);
+      background: rgba(0, 0, 0, 0.05);
       padding: 5px 10px;
       border-radius: 12px;
       display: inline-flex;
@@ -572,7 +573,7 @@
       background: linear-gradient(155deg, #ea9274 0%, #d67756 60%, #ba5d3e 100%);
       box-shadow:
         inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
-        0 2px 6px rgba(214, 119, 86, 0.35);
+        0 2px 6px rgba(214, 119, 86, 0.3);
     }
 
     @keyframes msgIn {
@@ -586,7 +587,7 @@
       }
     }
 
-    /* Bottom Floating Concentric Liquid Glass Composer (56px + 36px) */
+    /* Bottom Floating Concentric Liquid Glass Composer (56px capsule + 36px circles) */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -700,18 +701,13 @@
       transition: transform 0.34s var(--spring), background-color 0.2s ease;
     }
 
-    .composer-circle .icon-svg {
-      width: 18px;
-      height: 18px;
-    }
-
     .composer-circle:active {
       transform: scale(0.88);
     }
 
     .composer-circle.soft-circle {
       background: var(--soft-circle-bg);
-      color: var(--text-strong);
+      color: var(--icon-color);
     }
 
     .composer-circle.soft-circle:hover {
@@ -734,9 +730,27 @@
       animation: pulseVoice 1.15s infinite ease-in-out;
     }
 
+    .icon-plus-lg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .icon-mic-lg {
+      width: 23px;
+      height: 23px;
+      display: block;
+    }
+
+    .icon-wave-lg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+
     @keyframes pulseVoice {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(214, 119, 86, 0.45);
+        box-shadow: 0 0 0 0 rgba(214, 119, 86, 0.4);
       }
       50% {
         box-shadow: 0 0 0 9px rgba(214, 119, 86, 0);
@@ -750,7 +764,7 @@
       outline: none;
       background: transparent;
       font-family: var(--font-fa);
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 400;
       color: var(--text-strong);
       text-align: right;
@@ -762,12 +776,12 @@
     }
 
     /* ============================================================
-       Add to Chat Bottom Sheet (Pure Crisp White)
+       Add to Chat Bottom Sheet
        ============================================================ */
     .sheet-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.14);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       opacity: 0;
@@ -796,8 +810,8 @@
       border-radius: 38px;
       box-shadow:
         inset 0 1.5px 2px rgba(255, 255, 255, 1),
-        0 -8px 34px rgba(0, 0, 0, 0.12),
-        0 0 0 0.5px rgba(0, 0, 0, 0.05);
+        0 -6px 26px rgba(0, 0, 0, 0.075),
+        0 0 0 0.5px rgba(0, 0, 0, 0.045);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -859,7 +873,7 @@
       height: 44px;
       border-radius: 50%;
       border: none;
-      color: var(--text-strong);
+      color: var(--icon-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -887,7 +901,7 @@
       font-family: var(--font-fa);
       font-size: 15.5px;
       font-weight: 500;
-      color: var(--text-primary);
+      color: var(--text-strong);
       padding: 6px 4px;
       cursor: pointer;
       transition: opacity 0.15s ease, transform 0.25s var(--spring);
@@ -909,13 +923,13 @@
       display: none;
     }
 
-    /* Rounded Inset Gallery Window (Real user photos only) */
+    /* Rounded Inset Scrollable Gallery Box */
     .gallery-window {
       margin: 2px 16px 14px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.025);
     }
 
     .gallery-empty-card {
@@ -986,11 +1000,14 @@
     .gallery-strip {
       display: flex;
       flex-direction: row;
+      flex-wrap: nowrap;
       align-items: stretch;
       gap: 4px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x proximity;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
@@ -1002,7 +1019,7 @@
     .gallery-tile {
       position: relative;
       height: 92px;
-      flex-shrink: 0;
+      flex: 0 0 auto;
       scroll-snap-align: start;
       border: none;
       padding: 0;
@@ -1020,11 +1037,10 @@
     .gallery-tile img {
       height: 100%;
       width: auto;
-      min-width: 72px;
-      max-width: 142px;
+      min-width: 82px;
+      max-width: 146px;
       object-fit: cover;
       display: block;
-      transition: filter 0.22s ease, transform 0.28s ease;
     }
 
     .gallery-tile::after {
@@ -1033,8 +1049,8 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.16) 0%,
-        rgba(0, 0, 0, 0.34) 100%
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.3) 100%
       );
       opacity: 0;
       transition: opacity 0.22s ease;
@@ -1070,7 +1086,7 @@
       border-radius: 50%;
       background: rgba(88, 88, 92, 0.86);
       border: 1.6px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1091,40 +1107,13 @@
       transform: scale(1);
     }
 
-    .gallery-add-more {
-      width: 72px;
-      height: 92px;
-      flex-shrink: 0;
-      border: none;
-      border-radius: 7px;
-      background: var(--sheet-card-bg);
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: var(--font-fa);
-      font-size: 11px;
-      cursor: pointer;
-      transition: background-color 0.16s ease, transform 0.25s var(--spring);
-    }
-
-    .gallery-add-more:hover {
-      background: var(--soft-circle-bg);
-    }
-
-    .gallery-add-more:active {
-      transform: scale(0.94);
-    }
-
     /* Sheet Grouped Action Cards */
     .sheet-group {
       margin: 0 16px 10px;
       background: var(--sheet-card-bg);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
 
     .sheet-group:last-child {
@@ -1158,14 +1147,14 @@
     }
 
     .sheet-row-icon {
-      width: 21px;
-      height: 21px;
-      color: var(--text-primary);
+      width: 23px;
+      height: 23px;
+      color: var(--icon-color);
       flex-shrink: 0;
     }
 
     .sheet-row-label {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 400;
       color: var(--text-strong);
     }
@@ -1179,10 +1168,10 @@
     }
 
     .sheet-chevron {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       color: var(--text-muted);
-      opacity: 0.75;
+      opacity: 0.8;
     }
 
     .sheet-divider {
@@ -1222,7 +1211,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
       transition: transform 0.3s var(--spring), background-color 0.16s ease;
     }
 
@@ -1239,127 +1228,11 @@
       transform: scale(0.96);
     }
 
-    /* ============================================================
-       iOS Liquid Glass Gallery Permission Modal (First "+" Tap)
-       ============================================================ */
-    .perm-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.24);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 65;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.24s ease, visibility 0s linear 0.24s;
-    }
-
-    .perm-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: opacity 0.24s ease, visibility 0s linear 0s;
-    }
-
-    .perm-dialog {
-      width: min(100%, 296px);
-      background: var(--perm-modal-bg);
-      backdrop-filter: blur(30px) saturate(190%);
-      -webkit-backdrop-filter: blur(30px) saturate(190%);
-      border-radius: 30px;
-      padding: 22px 18px 16px;
-      text-align: center;
-      box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 1),
-        0 20px 46px rgba(0, 0, 0, 0.2),
-        0 0 0 0.5px rgba(0, 0, 0, 0.06);
-      transform: scale(0.88);
-      transition: transform 0.36s var(--spring);
-    }
-
-    .perm-backdrop.open .perm-dialog {
-      transform: scale(1);
-    }
-
-    .perm-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(155deg, rgba(214, 119, 86, 0.14), rgba(0, 122, 255, 0.14));
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-
-    .perm-title {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-strong);
-    }
-
-    .perm-desc {
-      margin: 0 0 18px;
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--text-muted);
-    }
-
-    .perm-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .perm-btn-allow {
-      width: 100%;
-      height: 44px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--ios-blue);
-      color: #ffffff;
-      font-family: var(--font-fa);
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.32);
-      transition: transform 0.28s var(--spring);
-    }
-
-    .perm-btn-allow:active {
-      transform: scale(0.95);
-    }
-
-    .perm-btn-deny {
-      width: 100%;
-      height: 40px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--soft-circle-bg);
-      color: var(--text-primary);
-      font-family: var(--font-fa);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.28s var(--spring);
-    }
-
-    .perm-btn-deny:active {
-      transform: scale(0.95);
-    }
-
     /* Slide-out Liquid Drawer */
     .drawer-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.1);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 30;
@@ -1465,7 +1338,7 @@
     }
 
     .drawer-item:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(0, 0, 0, 0.04);
     }
 
     .drawer-item:active {
@@ -1480,7 +1353,7 @@
       transform: translateX(-50%) translateY(-10px) scale(0.9);
       background: #181818;
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
       font-family: var(--font-fa);
       font-size: 12.5px;
       font-weight: 500;
@@ -1508,8 +1381,8 @@
     <header class="top-bar">
       <button class="circle-btn lg-surface" id="menuBtn" aria-label="باز کردن منو">
         <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-          <line x1="4.5" y1="9.2" x2="19.5" y2="9.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-          <line x1="4.5" y1="14.8" x2="13.5" y2="14.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          <line x1="3.5" y1="8.8" x2="20.5" y2="8.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          <line x1="3.5" y1="15.2" x2="13.5" y2="15.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
         </svg>
       </button>
 
@@ -1520,14 +1393,14 @@
         <button class="morph-single-btn" id="ghostBtn" type="button" aria-label="تغییر حالت روح" aria-pressed="false">
           <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
             <path
-              d="M5.8 17.2 V10.5 A6.2 6.2 0 0 1 18.2 10.5 V17.2 C18.2 18.9 16.4 19.3 15.2 17.9 C14.6 17.2 13.9 17.2 13.3 17.9 C12.5 18.9 11.5 18.9 10.7 17.9 C10.1 17.2 9.4 17.2 8.8 17.9 C7.6 19.3 5.8 18.9 5.8 17.2 Z"
+              d="M4.8 17.6 V10.2 A7.2 7.2 0 0 1 19.2 10.2 V17.6 C19.2 19.5 17.1 19.9 15.7 18.4 C15 17.6 14.2 17.6 13.5 18.4 C12.6 19.5 11.4 19.5 10.5 18.4 C9.8 17.6 9 17.6 8.3 18.4 C6.9 19.9 4.8 19.5 4.8 17.6 Z"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="2.0"
               stroke-linejoin="round"
             />
-            <circle cx="9.8" cy="11.2" r="1.15" fill="currentColor" />
-            <circle cx="14.2" cy="11.2" r="1.15" fill="currentColor" />
+            <circle cx="9.6" cy="11" r="1.3" fill="currentColor" />
+            <circle cx="14.4" cy="11" r="1.3" fill="currentColor" />
           </svg>
         </button>
 
@@ -1535,18 +1408,18 @@
           <button class="pill-icon-btn" id="composeBtn" type="button" aria-label="گفتگوی جدید">
             <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
               <path
-                d="M12.2 5.4 H7.3 A2.6 2.6 0 0 0 4.7 8 V16.7 A2.6 2.6 0 0 0 7.3 19.3 H16 A2.6 2.6 0 0 0 18.6 16.7 V11.8"
+                d="M12.2 4.6 H6.8 A2.8 2.8 0 0 0 4 7.4 V17.2 A2.8 2.8 0 0 0 6.8 20 H16.6 A2.8 2.8 0 0 0 19.4 17.2 V11.8"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
+                stroke-width="2.0"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
               <path
-                d="M16.6 4.1 A1.45 1.45 0 0 1 18.65 4.1 L19.9 5.35 A1.45 1.45 0 0 1 19.9 7.4 L12.3 15 L9 15.8 L9.8 12.5 Z"
+                d="M17.1 3.4 A1.55 1.55 0 0 1 19.3 3.4 L20.6 4.7 A1.55 1.55 0 0 1 20.6 6.9 L12.4 15.1 L8.8 16 L9.7 12.4 Z"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.75"
+                stroke-width="1.95"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
@@ -1555,9 +1428,9 @@
 
           <button class="pill-icon-btn" id="moreChatBtn" type="button" aria-label="گزینه‌های گفتگو">
             <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-              <circle cx="6.2" cy="12" r="1.55" fill="currentColor" />
-              <circle cx="12" cy="12" r="1.55" fill="currentColor" />
-              <circle cx="17.8" cy="12" r="1.55" fill="currentColor" />
+              <circle cx="5.5" cy="12" r="1.75" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.75" fill="currentColor" />
+              <circle cx="18.5" cy="12" r="1.75" fill="currentColor" />
             </svg>
           </button>
         </div>
@@ -1592,9 +1465,9 @@
 
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
-          <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-            <line x1="12" y1="6.2" x2="12" y2="17.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-            <line x1="6.2" y1="12" x2="17.8" y2="12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
+            <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+            <line x1="4.4" y1="12" x2="19.6" y2="12" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
           </svg>
         </button>
 
@@ -1608,23 +1481,23 @@
         />
 
         <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="تبدیل صدا به متن">
-          <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-            <rect x="9.5" y="4.5" width="5" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75" />
-            <path d="M6.5 11.2 A5.5 5.5 0 0 0 17.5 11.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-            <line x1="12" y1="16.8" x2="12" y2="19.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <svg viewBox="0 0 24 24" class="icon-mic-lg" aria-hidden="true">
+            <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.95" />
+            <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
+            <line x1="12" y1="17.4" x2="12" y2="20.8" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
           </svg>
         </button>
 
         <button class="composer-circle solid-black" id="actionBtn" type="button" aria-label="حالت صوتی">
-          <svg viewBox="0 0 24 24" class="icon-svg" id="waveIcon" aria-hidden="true">
-            <line x1="5.2" y1="11.6" x2="5.2" y2="12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <line x1="8.6" y1="9.2" x2="8.6" y2="14.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <line x1="12" y1="5.8" x2="12" y2="18.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <line x1="15.4" y1="9.2" x2="15.4" y2="14.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <line x1="18.8" y1="11.6" x2="18.8" y2="12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <svg viewBox="0 0 24 24" class="icon-wave-lg" id="waveIcon" aria-hidden="true">
+            <line x1="4.2" y1="11.3" x2="4.2" y2="12.7" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
+            <line x1="8.1" y1="8.2" x2="8.1" y2="15.8" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
+            <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
+            <line x1="15.9" y1="8.2" x2="15.9" y2="15.8" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
+            <line x1="19.8" y1="11.3" x2="19.8" y2="12.7" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
           </svg>
-          <svg viewBox="0 0 24 24" class="icon-svg" id="sendIcon" aria-hidden="true" hidden>
-            <path d="M12 18V6M12 6L6.8 11.2M12 6L17.2 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <svg viewBox="0 0 24 24" class="icon-plus-lg" id="sendIcon" aria-hidden="true" hidden>
+            <path d="M12 19V5M12 5L6 11M12 5L18 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
       </form>
@@ -1641,8 +1514,8 @@
         <div class="sheet-close-wrap">
           <button class="sheet-close-btn lg-surface" id="closeSheetBtn" type="button" aria-label="بستن">
             <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-              <line x1="6.5" y1="6.5" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="17.5" y1="6.5" x2="6.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+              <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
             </svg>
           </button>
         </div>
@@ -1653,17 +1526,17 @@
       </header>
 
       <div class="sheet-scroll-body">
-        <!-- Real User Gallery Box (Zero fake demo photos) -->
+        <!-- Real User Gallery Box (Zero fake photos; triggers OS native gallery directly!) -->
         <div class="gallery-window" dir="rtl">
           <div class="gallery-empty-card" id="galleryEmptyCard">
             <div class="gallery-empty-info">
               <div class="gallery-empty-icon">🖼️</div>
               <div>
-                <div class="gallery-empty-title" id="galleryEmptyTitle">دسترسی به گالری</div>
-                <div class="gallery-empty-sub" id="galleryEmptySub">عکس‌های گالری خودت اینجا نمایش داده می‌شن</div>
+                <div class="gallery-empty-title">گالری تصاویر</div>
+                <div class="gallery-empty-sub">برای نمایش عکس‌ها، گالری گوشی خود را باز کنید</div>
               </div>
             </div>
-            <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">اجازه دسترسی</button>
+            <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">انتخاب از گالری</button>
           </div>
 
           <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر" hidden></div>
@@ -1673,8 +1546,8 @@
           <button class="sheet-row" id="cameraRowBtn" type="button">
             <span class="sheet-row-main">
               <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M4.2 8.5 A2.2 2.2 0 0 1 6.4 6.3 H8.2 L9.5 4.6 H14.5 L15.8 6.3 H17.6 A2.2 2.2 0 0 1 19.8 8.5 V17.2 A2.2 2.2 0 0 1 17.6 19.4 H6.4 A2.2 2.2 0 0 1 4.2 17.2 Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
-                <circle cx="12" cy="12.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.65" />
+                <path d="M3.8 8.4 A2.2 2.2 0 0 1 6 6.2 H8 L9.4 4.4 H14.6 L16 6.2 H18 A2.2 2.2 0 0 1 20.2 8.4 V17.4 A2.2 2.2 0 0 1 18 19.6 H6 A2.2 2.2 0 0 1 3.8 17.4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="12" cy="12.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
               </svg>
               <span class="sheet-row-label">دوربین</span>
             </span>
@@ -1685,9 +1558,9 @@
           <button class="sheet-row" id="filesRowBtn" type="button">
             <span class="sheet-row-main">
               <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M6.5 4.2 H13.5 L17.5 8.2 V13.2 M13.2 4.2 V8.4 H17.4 M12.2 19.6 H6.5 A2 2 0 0 1 4.5 17.6 V6.2 A2 2 0 0 1 6.5 4.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="16.5" cy="16.8" r="3.6" fill="currentColor" />
-                <path d="M16.5 18.4 V15.2 M15.2 16.5 L16.5 15.2 L17.8 16.5" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.2 4 H13.5 L17.8 8.3 V13.4 M13.2 4 V8.5 H17.6 M12.2 20 H6.2 A2.1 2.1 0 0 1 4.1 17.9 V6.1 A2.1 2.1 0 0 1 6.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="16.6" cy="16.8" r="3.8" fill="currentColor" />
+                <path d="M16.6 18.5 V15.1 M15.2 16.5 L16.6 15.1 L18 16.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="sheet-row-label">افزودن فایل</span>
             </span>
@@ -1698,14 +1571,14 @@
           <button class="sheet-row" id="projectRowBtn" type="button">
             <span class="sheet-row-main">
               <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M8.5 4.5 H15.5 M6.5 7.6 H17.5 M5.2 10.7 H18.8 L17.9 18.2 A1.8 1.8 0 0 1 16.1 19.8 H7.9 A1.8 1.8 0 0 1 6.1 18.2 Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8.5 4.2 H15.5 M6.4 7.4 H17.6 M4.9 10.6 H19.1 L18.1 18.4 A1.9 1.9 0 0 1 16.2 20 H7.8 A1.9 1.9 0 0 1 5.9 18.4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="sheet-row-label">افزودن به پروژه</span>
             </span>
             <span class="sheet-row-meta">
               <span id="projectValue">هیچ‌کدام</span>
               <svg viewBox="0 0 24 24" class="sheet-chevron" aria-hidden="true">
-                <path d="M14.5 6.5 L9 12 L14.5 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.5 6.5 L9 12 L14.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
           </button>
@@ -1715,13 +1588,13 @@
           <button class="sheet-row" id="pluginsRowBtn" type="button">
             <span class="sheet-row-main">
               <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M13.5 6.2 L17.8 10.5 M9.8 9.9 L14.1 14.2 M16.4 4.8 L14.2 7 M19.2 7.6 L17 9.8 M14.8 11.4 L12.4 13.8 A3.4 3.4 0 0 1 7.6 13.8 L7.2 13.4 A3.4 3.4 0 0 1 7.2 8.6 L9.6 6.2 L14.8 11.4 Z M7.4 13.6 L4.6 16.4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13.5 6 L18 10.5 M9.6 9.9 L14.1 14.4 M16.5 4.5 L14.2 6.8 M19.5 7.5 L17.2 9.8 M14.8 11.4 L12.3 13.9 A3.5 3.5 0 0 1 7.3 13.9 L6.9 13.5 A3.5 3.5 0 0 1 6.9 8.5 L9.4 6 L14.8 11.4 Z M7.1 13.7 L4.2 16.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="sheet-row-label">افزونه‌ها</span>
             </span>
             <span class="sheet-row-meta">
               <svg viewBox="0 0 24 24" class="sheet-chevron" aria-hidden="true">
-                <path d="M14.5 6.5 L9 12 L14.5 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.5 6.5 L9 12 L14.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
           </button>
@@ -1732,19 +1605,6 @@
         </div>
       </div>
     </section>
-
-    <!-- First-Time iOS Gallery Permission Modal -->
-    <div class="perm-backdrop" id="permBackdrop" role="dialog" aria-modal="true" aria-labelledby="permTitle" aria-hidden="true">
-      <div class="perm-dialog" dir="rtl">
-        <div class="perm-icon">🖼️</div>
-        <h3 class="perm-title" id="permTitle">دسترسی به گالری تصاویر</h3>
-        <p class="perm-desc">«نیوکس» برای نمایش و انتخاب عکس‌ها و ویدیوهای واقعیِ گالری خودت به اجازه دسترسی نیاز دارد.</p>
-        <div class="perm-actions">
-          <button class="perm-btn-allow" id="permAllowBtn" type="button">اجازه دادن به گالری</button>
-          <button class="perm-btn-deny" id="permDenyBtn" type="button">الان نه</button>
-        </div>
-      </div>
-    </div>
 
     <input type="file" id="galleryPicker" accept="image/*,video/*" multiple hidden />
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
@@ -1798,8 +1658,6 @@
     const closeSheetBtn = document.getElementById("closeSheetBtn");
     const sheetPhotosBtn = document.getElementById("sheetPhotosBtn");
     const galleryEmptyCard = document.getElementById("galleryEmptyCard");
-    const galleryEmptyTitle = document.getElementById("galleryEmptyTitle");
-    const galleryEmptySub = document.getElementById("galleryEmptySub");
     const galleryGrantBtn = document.getElementById("galleryGrantBtn");
     const galleryStrip = document.getElementById("galleryStrip");
     const cameraRowBtn = document.getElementById("cameraRowBtn");
@@ -1810,10 +1668,6 @@
     const pluginsRowBtn = document.getElementById("pluginsRowBtn");
     const attachConfirmWrap = document.getElementById("attachConfirmWrap");
     const attachConfirmBtn = document.getElementById("attachConfirmBtn");
-
-    const permBackdrop = document.getElementById("permBackdrop");
-    const permAllowBtn = document.getElementById("permAllowBtn");
-    const permDenyBtn = document.getElementById("permDenyBtn");
 
     const galleryPicker = document.getElementById("galleryPicker");
     const cameraPicker = document.getElementById("cameraPicker");
@@ -1832,12 +1686,6 @@
     let galleryItems = [];
     let selectionOrder = [];
     let pendingFiles = [];
-
-    const PERM_KEY = "niux_gallery_permission_asked";
-    let hasAskedPermission = false;
-    try {
-      hasAskedPermission = localStorage.getItem(PERM_KEY) === "1";
-    } catch (_) {}
 
     function toPersianDigits(num) {
       return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -1994,7 +1842,7 @@
     });
 
     /* ============================================================
-       Real User Gallery Strip Rendering (Zero Fake Photos)
+       Real User Gallery Strip Rendering
        ============================================================ */
     function getSelectedGalleryItems() {
       return selectionOrder
@@ -2024,18 +1872,7 @@
       galleryEmptyCard.hidden = hasPhotos;
       galleryStrip.hidden = !hasPhotos;
 
-      if (!hasPhotos) {
-        if (hasAskedPermission) {
-          galleryEmptyTitle.textContent = "انتخاب عکس از گالری";
-          galleryEmptySub.textContent = "برای نمایش عکس‌ها در این نوار، گالری را باز کنید";
-          galleryGrantBtn.textContent = "باز کردن گالری";
-        } else {
-          galleryEmptyTitle.textContent = "دسترسی به گالری";
-          galleryEmptySub.textContent = "عکس‌های گالری خودت اینجا نمایش داده می‌شن";
-          galleryGrantBtn.textContent = "اجازه دسترسی";
-        }
-        return;
-      }
+      if (!hasPhotos) return;
 
       galleryStrip.innerHTML = "";
       galleryItems.forEach((item) => {
@@ -2054,20 +1891,6 @@
         btn.addEventListener("click", () => toggleGallerySelection(item.id));
         galleryStrip.appendChild(btn);
       });
-
-      const addTile = document.createElement("button");
-      addTile.type = "button";
-      addTile.className = "gallery-add-more";
-      addTile.setAttribute("aria-label", "افزودن عکس‌های بیشتر از گالری");
-      addTile.innerHTML = `
-        <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-          <line x1="12" y1="6.5" x2="12" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="6.5" y1="12" x2="17.5" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
-        <span>بیشتر</span>
-      `;
-      addTile.addEventListener("click", () => galleryPicker.click());
-      galleryStrip.appendChild(addTile);
     }
 
     function updateSheetBottomAction() {
@@ -2136,35 +1959,13 @@
     loadSavedGalleryFromDB();
 
     /* ============================================================
-       First-Time Gallery Permission Flow + Bottom Sheet Controls
+       Bottom Sheet Controls + Direct Native Phone Gallery Access
        ============================================================ */
-    function openPermissionModal() {
-      permBackdrop.classList.add("open");
-      permBackdrop.setAttribute("aria-hidden", "false");
-    }
-
-    function closePermissionModal() {
-      permBackdrop.classList.remove("open");
-      permBackdrop.setAttribute("aria-hidden", "true");
-    }
-
-    function markPermissionAsked() {
-      hasAskedPermission = true;
-      try {
-        localStorage.setItem(PERM_KEY, "1");
-      } catch (_) {}
-      renderGalleryStrip();
-    }
-
     function openSheet() {
       updateSheetBottomAction();
       sheetBackdrop.classList.add("open");
       addSheet.classList.add("open");
       addSheet.setAttribute("aria-hidden", "false");
-
-      if (!hasAskedPermission && galleryItems.length === 0) {
-        setTimeout(openPermissionModal, 220);
-      }
     }
 
     function closeSheet() {
@@ -2179,25 +1980,10 @@
     closeSheetBtn.addEventListener("click", closeSheet);
     sheetBackdrop.addEventListener("click", closeSheet);
 
-    permAllowBtn.addEventListener("click", () => {
-      markPermissionAsked();
-      closePermissionModal();
-      galleryPicker.click();
-    });
-
-    permDenyBtn.addEventListener("click", () => {
-      markPermissionAsked();
-      closePermissionModal();
-      showToast("می‌تونی هر وقت خواستی از دکمه‌ی تصاویر دسترسی بدی");
-    });
-
-    galleryGrantBtn.addEventListener("click", () => {
-      if (!hasAskedPermission) {
-        openPermissionModal();
-      } else {
-        galleryPicker.click();
-      }
-    });
+    sheetPhotosBtn.addEventListener("click", () => galleryPicker.click());
+    galleryGrantBtn.addEventListener("click", () => galleryPicker.click());
+    cameraRowBtn.addEventListener("click", () => cameraPicker.click());
+    filesRowBtn.addEventListener("click", () => filePicker.click());
 
     attachConfirmBtn.addEventListener("click", () => {
       renderPendingBar();
@@ -2238,20 +2024,6 @@
     sheetHandleZone.addEventListener("pointerup", endSheetDrag);
     sheetHandleZone.addEventListener("pointercancel", endSheetDrag);
 
-    /* ============================================================
-       Native Device Photo Gallery, Camera & Files Pickers
-       ============================================================ */
-    sheetPhotosBtn.addEventListener("click", () => {
-      if (!hasAskedPermission && galleryItems.length === 0) {
-        openPermissionModal();
-      } else {
-        galleryPicker.click();
-      }
-    });
-
-    cameraRowBtn.addEventListener("click", () => cameraPicker.click());
-    filesRowBtn.addEventListener("click", () => filePicker.click());
-
     function formatDuration(sec) {
       if (!sec || !isFinite(sec)) return "";
       const m = Math.floor(sec / 60);
@@ -2288,8 +2060,6 @@
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
-      markPermissionAsked();
-
       files.forEach((file, index) => {
         const itemId = `user-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`;
         const createdAt = Date.now() + index;
@@ -2320,7 +2090,7 @@
       renderGalleryStrip();
       updateSheetBottomAction();
       galleryStrip.scrollLeft = 0;
-      showToast(`${toPersianDigits(files.length)} مورد به گالری اضافه شد — حالا انتخاب کن`);
+      showToast(`${toPersianDigits(files.length)} مورد اضافه شد`);
     }
 
     galleryPicker.addEventListener("change", (e) => {
