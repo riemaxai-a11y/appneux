@@ -185,9 +185,7 @@
       }
     }
 
-    /* ============================================================
-       Apple iOS 26/27 Liquid Glass Surface
-       ============================================================ */
+    /* Apple iOS 26/27 Liquid Glass Surface */
     .lg-surface {
       position: relative;
       background: var(--lg-fill);
@@ -455,14 +453,8 @@
     }
 
     @keyframes morePopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.86) translateY(-8px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.86) translateY(-8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .more-menu-item {
@@ -605,19 +597,11 @@
     }
 
     @keyframes msgIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ============================================================
-       Bottom Floating Morphing Liquid Glass Composer (Images 6, 7, 9, 12)
-       ============================================================ */
+    /* Bottom Floating Morphing Liquid Glass Composer */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -748,14 +732,8 @@
     }
 
     @keyframes thumbPopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.84);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      from { opacity: 0; transform: scale(0.84); }
+      to   { opacity: 1; transform: scale(1); }
     }
 
     .composer-media-card img {
@@ -821,7 +799,6 @@
       display: block;
     }
 
-    /* Word-boundary clean line wrapping (never splits words mid-word!) */
     .composer-ta-mirror {
       position: absolute !important;
       top: 0;
@@ -897,7 +874,6 @@
     #micBtn { right: 54px; }
     #actionBtn { right: 10px; }
 
-    /* Smoothly rotate "+" by 45deg to become "×" (Cancel Recording!) */
     #attachBtn .icon-plus-lg {
       transition: transform 0.38s var(--spring);
     }
@@ -929,7 +905,6 @@
       transform: scale(1.05);
     }
 
-    /* Terracotta Coral Send state (#c66546 exact match to Image 12) */
     .composer-circle.is-send {
       background: var(--coral);
       color: #ffffff;
@@ -941,18 +916,9 @@
       transform: scale(1.05);
     }
 
-    /* Rounded Stop Square Icon inside #micBtn when recording (Image 12) */
-    .icon-plus-lg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .icon-mic-lg {
-      width: 23px;
-      height: 23px;
-      display: block;
-    }
+    .icon-plus-lg { width: 22px; height: 22px; display: block; }
+    .icon-mic-lg  { width: 23px; height: 23px; display: block; }
+    .icon-wave-lg { width: 25px; height: 25px; display: block; }
 
     .icon-stop-sq {
       width: 12px;
@@ -968,15 +934,7 @@
       to   { transform: scale(1); opacity: 1; }
     }
 
-    .icon-wave-lg {
-      width: 25px;
-      height: 25px;
-      display: block;
-    }
-
-    /* ============================================================
-       Live Dotted Waveform Bar (Exact match to Image 12)
-       ============================================================ */
+    /* Live Dotted Waveform Bar */
     .voice-dots-wave {
       position: absolute !important;
       bottom: 10px;
@@ -1087,9 +1045,7 @@
       font-size: 12px;
     }
 
-    /* ============================================================
-       Shared Floating Bottom Sheet Base
-       ============================================================ */
+    /* Shared Floating Bottom Sheet Base */
     .sheet-backdrop {
       position: absolute;
       inset: 0;
@@ -1257,7 +1213,6 @@
       display: none;
     }
 
-    /* Rounded Inset Scrollable Gallery Box */
     .gallery-window {
       margin: 2px 16px 12px;
       border-radius: 22px;
@@ -1392,11 +1347,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.14) 0%,
-        rgba(0, 0, 0, 0.3) 100%
-      );
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%);
       opacity: 0;
       transition: opacity 0.22s ease;
       pointer-events: none;
@@ -2021,21 +1972,14 @@
       transform: scale(1);
     }
 
-    /* Exact 46px Black Pill Button (Attach X items / Continue) */
     .attach-confirm-wrap {
       padding: 12px 16px 0;
       animation: attachBtnIn 0.3s var(--spring);
     }
 
     @keyframes attachBtnIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .attach-confirm-btn {
@@ -2218,7 +2162,6 @@
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- Top Floating Colorless Liquid Glass Bar -->
     <header class="top-bar">
       <button class="circle-btn lg-surface" id="menuBtn" aria-label="باز کردن منو">
         <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
@@ -2229,17 +2172,10 @@
 
       <div class="ghost-badge lg-surface" id="ghostBadge" dir="rtl" aria-hidden="true">حالت روح</div>
 
-      <!-- Morphing Top-Right Liquid Glass Pill (44px -> 98x44px) -->
       <div class="top-right-pill lg-surface" id="topRightPill">
         <button class="morph-single-btn" id="ghostBtn" type="button" aria-label="تغییر حالت روح" aria-pressed="false">
           <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-            <path
-              d="M4.8 17.6 V10.2 A7.2 7.2 0 0 1 19.2 10.2 V17.6 C19.2 19.5 17.1 19.9 15.7 18.4 C15 17.6 14.2 17.6 13.5 18.4 C12.6 19.5 11.4 19.5 10.5 18.4 C9.8 17.6 9 17.6 8.3 18.4 C6.9 19.9 4.8 19.5 4.8 17.6 Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.0"
-              stroke-linejoin="round"
-            />
+            <path d="M4.8 17.6 V10.2 A7.2 7.2 0 0 1 19.2 10.2 V17.6 C19.2 19.5 17.1 19.9 15.7 18.4 C15 17.6 14.2 17.6 13.5 18.4 C12.6 19.5 11.4 19.5 10.5 18.4 C9.8 17.6 9 17.6 8.3 18.4 C6.9 19.9 4.8 19.5 4.8 17.6 Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round" />
             <circle cx="9.6" cy="11" r="1.3" fill="currentColor" />
             <circle cx="14.4" cy="11" r="1.3" fill="currentColor" />
           </svg>
@@ -2248,22 +2184,8 @@
         <div class="morph-chat-actions" id="morphChatActions">
           <button class="pill-icon-btn" id="composeBtn" type="button" aria-label="گفتگوی جدید">
             <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
-              <path
-                d="M12.2 4.6 H6.8 A2.8 2.8 0 0 0 4 7.4 V17.2 A2.8 2.8 0 0 0 6.8 20 H16.6 A2.8 2.8 0 0 0 19.4 17.2 V11.8"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.0"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M17.1 3.4 A1.55 1.55 0 0 1 19.3 3.4 L20.6 4.7 A1.55 1.55 0 0 1 20.6 6.9 L12.4 15.1 L8.8 16 L9.7 12.4 Z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.95"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+              <path d="M12.2 4.6 H6.8 A2.8 2.8 0 0 0 4 7.4 V17.2 A2.8 2.8 0 0 0 6.8 20 H16.6 A2.8 2.8 0 0 0 19.4 17.2 V11.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M17.1 3.4 A1.55 1.55 0 0 1 19.3 3.4 L20.6 4.7 A1.55 1.55 0 0 1 20.6 6.9 L12.4 15.1 L8.8 16 L9.7 12.4 Z" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
 
@@ -2278,32 +2200,20 @@
       </div>
     </header>
 
-    <!-- More Options Liquid Glass Popover -->
     <div class="chat-more-menu lg-surface lg-panel" id="chatMoreMenu" dir="rtl" hidden>
-      <button class="more-menu-item" id="moreNewChatBtn" type="button">
-        <span>✏️</span><span>شروع گفتگوی جدید</span>
-      </button>
-      <button class="more-menu-item" id="moreVoiceLangBtn" type="button">
-        <span>🎙️</span><span>زبان صوت و گفتار</span>
-      </button>
-      <button class="more-menu-item" id="moreToggleGhostBtn" type="button">
-        <span>👻</span><span>تغییر حالت روح</span>
-      </button>
-      <button class="more-menu-item danger" id="moreClearBtn" type="button">
-        <span>🗑️</span><span>پاک کردن پیام‌ها</span>
-      </button>
+      <button class="more-menu-item" id="moreNewChatBtn" type="button"><span>✏️</span><span>شروع گفتگوی جدید</span></button>
+      <button class="more-menu-item" id="moreVoiceLangBtn" type="button"><span>🎙️</span><span>زبان صوت و گفتار</span></button>
+      <button class="more-menu-item" id="moreToggleGhostBtn" type="button"><span>👻</span><span>تغییر حالت روح</span></button>
+      <button class="more-menu-item danger" id="moreClearBtn" type="button"><span>🗑️</span><span>پاک کردن پیام‌ها</span></button>
     </div>
 
-    <!-- Main Stage -->
     <main class="main-stage" id="mainStage">
       <section class="hero-view" id="heroView">
         <h1 class="hero-title" dir="rtl">چجوری میتونم کمک کنم؟</h1>
       </section>
-
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Morphing Liquid Glass Composer (Images 6, 7, 9, 12) -->
     <footer class="composer-wrap">
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <div class="composer-top-fade" aria-hidden="true"></div>
@@ -2311,18 +2221,9 @@
 
         <div class="composer-scroll-area" id="composerScrollArea">
           <div class="composer-media" id="composerMedia" dir="rtl"></div>
-          <textarea
-            id="chatInput"
-            class="composer-input"
-            dir="rtl"
-            rows="1"
-            enterkeyhint="enter"
-            placeholder="از نیوکس بپرس !"
-            aria-label="از نیوکس بپرس !"
-          ></textarea>
+          <textarea id="chatInput" class="composer-input" dir="rtl" rows="1" enterkeyhint="enter" placeholder="از نیوکس بپرس !" aria-label="از نیوکس بپرس !"></textarea>
         </div>
 
-        <!-- Left Circle: "+" (rotates 45deg to "×" Cancel while recording!) -->
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
             <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
@@ -2330,16 +2231,13 @@
           </svg>
         </button>
 
-        <!-- Model Pill (Expanded text mode) -->
         <button class="model-pill" id="modelPill" type="button" dir="rtl" aria-label="انتخاب مدل">
           <bdi dir="ltr" class="model-pill-name" id="modelPillName">Neux 4 Coler</bdi>
           <span class="model-pill-tier" id="modelPillTier">متوسط</span>
         </button>
 
-        <!-- Live Dotted Waveform (Recording mode - Image 12!) -->
         <div class="voice-dots-wave" id="voiceDotsWave" aria-hidden="true"></div>
 
-        <!-- Right-Inner Circle: Mic <-> Stop Rounded Square (■) -->
         <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="تبدیل صدا به متن">
           <svg viewBox="0 0 24 24" class="icon-mic-lg" id="micIcon" aria-hidden="true">
             <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.95" />
@@ -2349,7 +2247,6 @@
           <span class="icon-stop-sq" id="stopIcon" aria-hidden="true" hidden></span>
         </button>
 
-        <!-- Rightmost Circle: Black Wave <-> Coral Send Arrow (↑) -->
         <button class="composer-circle solid-black" id="actionBtn" type="button" aria-label="حالت صوتی">
           <svg viewBox="0 0 24 24" class="icon-wave-lg" id="waveIcon" aria-hidden="true">
             <line x1="4.2" y1="11.3" x2="4.2" y2="12.7" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
@@ -2365,15 +2262,11 @@
       </form>
     </footer>
 
-    <!-- Shared Backdrop for Bottom Sheets -->
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
 
     <!-- Bottom Sheet 1: Add to Chat -->
     <section class="bottom-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
-      <div class="sheet-handle-zone" id="sheetHandleZone">
-        <span class="sheet-handle"></span>
-      </div>
-
+      <div class="sheet-handle-zone" id="sheetHandleZone"><span class="sheet-handle"></span></div>
       <header class="sheet-header">
         <div class="sheet-close-wrap">
           <button class="sheet-close-btn lg-surface" id="closeSheetBtn" type="button" aria-label="بستن">
@@ -2383,9 +2276,7 @@
             </svg>
           </button>
         </div>
-
         <h2 class="sheet-title" id="sheetTitle" dir="rtl">افزودن به چت</h2>
-
         <button class="sheet-photos-btn" id="sheetPhotosBtn" type="button">تصاویر</button>
       </header>
 
@@ -2405,7 +2296,6 @@
             </div>
             <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">اجازه دادن به گالری</button>
           </div>
-
           <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر" hidden></div>
         </div>
 
@@ -2461,10 +2351,7 @@
 
     <!-- Bottom Sheet 2: Select Model -->
     <section class="bottom-sheet model-sheet" id="modelSheet" role="dialog" aria-modal="true" aria-labelledby="modelSheetTitle" aria-hidden="true">
-      <div class="sheet-handle-zone" id="modelHandleZone">
-        <span class="sheet-handle"></span>
-      </div>
-
+      <div class="sheet-handle-zone" id="modelHandleZone"><span class="sheet-handle"></span></div>
       <header class="sheet-header">
         <div class="sheet-close-wrap">
           <button class="sheet-close-btn lg-surface" id="closeModelSheetBtn" type="button" aria-label="بستن">
@@ -2474,9 +2361,7 @@
             </svg>
           </button>
         </div>
-
         <h2 class="sheet-title" id="modelSheetTitle" dir="rtl">انتخاب مدل</h2>
-
         <div></div>
       </header>
 
@@ -2491,9 +2376,7 @@
               <span class="model-row-desc">قدرتمندترین مدل برای سخت‌ترین چالش‌های شما</span>
             </span>
             <span class="model-check-slot" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="model-check-svg">
-                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <svg viewBox="0 0 24 24" class="model-check-svg"><path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
           </button>
 
@@ -2506,9 +2389,7 @@
               <span class="model-row-desc">مناسب برای کارهای پیچیده و پروژه‌های حرفه‌ای</span>
             </span>
             <span class="model-check-slot" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="model-check-svg">
-                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <svg viewBox="0 0 24 24" class="model-check-svg"><path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
           </button>
 
@@ -2520,9 +2401,7 @@
               <span class="model-row-desc">بهینه‌ترین تعادل سرعت و دقت برای کارهای روزمره</span>
             </span>
             <span class="model-check-slot" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="model-check-svg">
-                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <svg viewBox="0 0 24 24" class="model-check-svg"><path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
           </button>
 
@@ -2534,9 +2413,7 @@
               <span class="model-row-desc">سریع‌ترین مدل برای پاسخ‌های فوری و سبک</span>
             </span>
             <span class="model-check-slot" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="model-check-svg">
-                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <svg viewBox="0 0 24 24" class="model-check-svg"><path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
           </button>
         </div>
@@ -2548,12 +2425,9 @@
       </div>
     </section>
 
-    <!-- Bottom Sheet 3: Voice Setup + In-Place Morphing Language Selector -->
+    <!-- Bottom Sheet 3: Voice Setup -->
     <section class="bottom-sheet voice-sheet" id="voiceSetupSheet" role="dialog" aria-modal="true" aria-labelledby="voiceSetupTitle" aria-hidden="true">
-      <div class="sheet-handle-zone" id="voiceHandleZone">
-        <span class="sheet-handle"></span>
-      </div>
-
+      <div class="sheet-handle-zone" id="voiceHandleZone"><span class="sheet-handle"></span></div>
       <header class="sheet-header">
         <div class="sheet-close-wrap">
           <button class="sheet-close-btn lg-surface" id="closeVoiceSetupBtn" type="button" aria-label="بستن یا بازگشت">
@@ -2563,14 +2437,11 @@
             </svg>
           </button>
         </div>
-
         <h2 class="voice-header-title" id="voiceHeaderTitle" dir="rtl">انتخاب زبان</h2>
-
         <div></div>
       </header>
 
       <div class="voice-stages-wrap">
-        <!-- Stage 1: Voice Onboarding Main -->
         <div class="voice-stage voice-stage-main" id="voiceStageMain">
           <div class="voice-hero" dir="rtl">
             <div class="voice-mic-badge" aria-hidden="true">
@@ -2580,9 +2451,7 @@
                 <line x1="12" y1="17.4" x2="12" y2="20.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
               </svg>
             </div>
-            <h2 class="voice-hero-title" id="voiceSetupTitle">
-              ارسال پیام به نیوکس با<br />صدای شما.
-            </h2>
+            <h2 class="voice-hero-title" id="voiceSetupTitle">ارسال پیام به نیوکس با<br />صدای شما.</h2>
           </div>
 
           <div class="voice-lang-card" dir="rtl">
@@ -2616,7 +2485,6 @@
           </div>
         </div>
 
-        <!-- Stage 2: In-Place Morphing Language Picker -->
         <div class="voice-stage voice-stage-langs" id="voiceStageLangs">
           <div class="lang-search-wrap" dir="rtl">
             <div class="lang-search-pill lg-surface">
@@ -2632,7 +2500,6 @@
             <div class="lang-scroll-pane" id="dictationLangScroll" dir="rtl">
               <div class="lang-list-card" id="dictationLangList"></div>
             </div>
-
             <div class="lang-scroll-pane" id="voiceLangScroll" dir="rtl" hidden>
               <div class="lang-list-card" id="voiceLangList"></div>
             </div>
@@ -2645,7 +2512,6 @@
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
     <input type="file" id="filePicker" multiple hidden />
 
-    <!-- Slide-out Liquid Drawer -->
     <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
     <aside class="drawer lg-surface lg-panel" id="drawer" dir="rtl" aria-hidden="true">
       <div class="drawer-header">
@@ -2660,7 +2526,6 @@
       </ul>
     </aside>
 
-    <!-- Status Toast -->
     <div class="toast" id="toast" dir="rtl" role="status" aria-live="polite"></div>
   </div>
 
@@ -2744,6 +2609,7 @@
 
     let toastTimer = null;
     let isRecordingBar = false;
+    let isDictating = false;
     let isComposerExpanded = false;
     let activeBottomSheet = null;
     let pendingVoiceTrigger = null;
@@ -2788,11 +2654,11 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
-      }, 2200);
+      }, 2600);
     }
 
     /* ============================================================
-       Build 32-Dot Live Equalizer Waveform (Image 12)
+       Build 32-Dot Live Equalizer Waveform
        ============================================================ */
     const WAVE_COUNT = 32;
     const waveBars = [];
@@ -2815,7 +2681,6 @@
 
     function injectSpeechPulse(strength = 0.85) {
       speechPulseEnergy = Math.max(speechPulseEnergy, strength);
-      // Create a natural multi-peak ripple across random active positions (like Image 12!)
       const center = Math.floor(4 + Math.random() * (WAVE_COUNT - 8));
       for (let i = 0; i < WAVE_COUNT; i++) {
         const dist = Math.abs(i - center);
@@ -2827,7 +2692,6 @@
     }
 
     async function startAudioVisualizer() {
-      // Optional real microphone FFT analyzer (safe fallback on iOS Safari if mic is held by SpeechRecognition)
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         runWaveAnimationLoop();
         return;
@@ -2888,7 +2752,6 @@
           waveTargets[i] = Math.max(waveTargets[i] * 0.7, Math.min(1, norm));
         }
       } else {
-        // Decay synthetic speech pulses smoothly
         speechPulseEnergy *= 0.92;
         if (speechPulseEnergy > 0.15 && Math.random() < 0.35) {
           injectSpeechPulse(speechPulseEnergy * (0.7 + Math.random() * 0.4));
@@ -2898,7 +2761,7 @@
       for (let i = 0; i < WAVE_COUNT; i++) {
         waveLevels[i] += (waveTargets[i] - waveLevels[i]) * 0.32;
         waveTargets[i] *= 0.86;
-        const h = 2.6 + waveLevels[i] * 17.5; // 2.6px dot -> up to 20px bar!
+        const h = 2.6 + waveLevels[i] * 17.5;
         waveBars[i].style.height = `${h.toFixed(1)}px`;
         waveBars[i].classList.toggle("active", h > 4.2);
       }
@@ -2907,7 +2770,7 @@
     }
 
     /* ============================================================
-       Complete Google Cloud / Web Speech Recognition Language Catalog
+       Speech Recognition Language Catalog
        ============================================================ */
     const GOOGLE_SPEECH_LANGUAGES = [
       { code: "auto", label: "خودکار", native: "Auto-detect (تشخیص هوشمند)" },
@@ -2990,7 +2853,7 @@
       { code: "gl-ES", label: "گالیسی", native: "Galego · gl-ES" },
       { code: "lt-LT", label: "لیتوانیایی", native: "Lietuvių · lt-LT" },
       { code: "lv-LV", label: "لتونیایی", native: "Latviešu · lv-LV" },
-      { code: "et-EE", label: "استونیایی", native: "Eesti · et-EE" },
+      { code: "et-EE", label: "استونیایی", native: "Eesti · et-EE" }
     ];
 
     const VOICE_SETUP_KEY = "niux_voice_setup_done";
@@ -3018,9 +2881,6 @@
 
     syncVoiceLabels();
 
-    /* ============================================================
-       Dual Independent Language Lists & In-Place Morph
-       ============================================================ */
     function buildLanguageList(target, containerEl, query = "") {
       const q = query.trim().toLowerCase();
       const currentCode = target === "dictation" ? dictationLangCode : voiceLangCode;
@@ -3128,7 +2988,7 @@
     });
 
     /* ============================================================
-       Real Google Speech-to-Text + Image 12 Recording Bar
+       Google Speech-to-Text + Non-Conflicting Mic Permission Flow
        ============================================================ */
     const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let recognition = null;
@@ -3141,6 +3001,34 @@
       const nav = (navigator.language || "").trim();
       if (nav.toLowerCase().startsWith("fa")) return "fa-IR";
       return nav || "fa-IR";
+    }
+
+    async function handleMicDeniedDiagnostic() {
+      if (!window.isSecureContext) {
+        showToast("میکروفون فقط روی HTTPS یا localhost کار می‌کند");
+        return;
+      }
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const perm = await navigator.permissions.query({ name: "microphone" });
+          if (perm.state === "denied") {
+            showToast("دسترسی میکروفون در تنظیمات مرورگر برای این سایت مسدود است");
+            return;
+          }
+        } catch (_) {}
+      }
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach((t) => t.stop());
+          showToast("دسترسی میکروفون داده شد؛ دوباره دکمه را بزنید");
+          return;
+        } catch (_) {
+          showToast("دسترسی میکروفون رد شد یا در مرورگر داخلی بسته است");
+          return;
+        }
+      }
+      showToast("لطفاً دسترسی میکروفون را مجاز کنید");
     }
 
     function stopRecordingMode(discardDraft = false) {
@@ -3163,7 +3051,6 @@
           collapseComposer();
         }
       } else {
-        // Keep dictated text & leave composer expanded if there is text
         if (chatInput.value.trim().length > 0 || hasAttachments()) {
           isComposerExpanded = true;
         }
@@ -3187,9 +3074,9 @@
       composerForm.classList.add("is-recording", "expanded");
       updateActionButton();
       layoutComposer();
-      startAudioVisualizer();
 
       if (!SpeechRecClass) {
+        startAudioVisualizer();
         showToast("در حال ضبط صدا (تبدیل خودکار متن در این مرورگر پشتیبانی نمی‌شود)");
         return;
       }
@@ -3201,6 +3088,19 @@
         recognition.interimResults = true;
         recognition.continuous = true;
         isDictating = true;
+
+        let visualizerStarted = false;
+        recognition.onstart = () => {
+          if (!visualizerStarted) {
+            visualizerStarted = true;
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (!isMobile) {
+              startAudioVisualizer();
+            } else {
+              runWaveAnimationLoop();
+            }
+          }
+        };
 
         recognition.onsoundstart = () => injectSpeechPulse(0.75);
         recognition.onspeechstart = () => injectSpeechPulse(0.95);
@@ -3226,17 +3126,21 @@
         };
 
         recognition.onerror = (event) => {
-          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-            showToast("لطفاً دسترسی میکروفون را مجاز کنید");
+          if (event.error === "not-allowed") {
             stopRecordingMode(false);
+            handleMicDeniedDiagnostic();
+          } else if (event.error === "service-not-allowed") {
+            stopRecordingMode(false);
+            showToast("سرویس تشخیص گفتار در این مرورگر یا تنظیمات گوشی غیرفعال است");
+          } else if (event.error === "audio-capture") {
+            stopRecordingMode(false);
+            showToast("میکروفون در دسترس نیست یا در اختیار برنامه دیگری است");
           } else if (event.error !== "aborted" && event.error !== "no-speech") {
-            showToast("خطا در تشخیص گفتار");
+            showToast(`خطا در تشخیص گفتار: ${event.error}`);
           }
         };
 
         recognition.onend = () => {
-          // Keep recording bar smoothly active until user taps Stop / Send / Cancel,
-          // or auto-restart if still recording on Chrome!
           if (isRecordingBar) {
             baseTextBeforeDictate = chatInput.value.trimEnd();
             try {
@@ -3250,6 +3154,7 @@
         recognition.start();
       } catch (_) {
         showToast("خطا در فعال‌سازی میکروفون");
+        stopRecordingMode(false);
       }
     }
 
@@ -3265,7 +3170,6 @@
       pendingVoiceTrigger = null;
       closeAllSheets();
 
-      // Immediately morph composer bar to Image 12 Recording Bar & start live Speech-to-Text!
       startRecordingMode(trigger);
     });
 
@@ -3497,7 +3401,7 @@
     }
 
     /* ============================================================
-       iOS 26/27 Top-Right Liquid Glass Morph (Circle <-> Pill)
+       Top-Right Liquid Glass Morph (Circle <-> Pill)
        ============================================================ */
     function setChatHeaderState(inChat) {
       if (inChat) {
@@ -3702,7 +3606,7 @@
     loadSavedGalleryFromDB();
 
     /* ============================================================
-       Bottom Sheet Engine (Add, Model, Voice Setup)
+       Bottom Sheet Engine
        ============================================================ */
     function openBottomSheet(sheetEl, kind) {
       clearTimeout(closeHopTimer);
@@ -3772,7 +3676,6 @@
 
     attachBtn.addEventListener("click", () => {
       if (isRecordingBar) {
-        // "+" rotated into "×" -> Cancel recording & restore previous text!
         stopRecordingMode(true);
         showToast("ضبط صدا لغو شد");
         return;
@@ -3972,15 +3875,12 @@
         selectionOrder.length > 0 ||
         pendingFiles.length > 0;
 
-      // Update left "+" / "×" aria-label
       attachBtn.setAttribute("aria-label", isRecordingBar ? "لغو ضبط صدا" : "افزودن پیوست");
 
-      // Update mic <-> stop rounded square icon
       micIcon.hidden = isRecordingBar;
       stopIcon.hidden = !isRecordingBar;
       micBtn.setAttribute("aria-label", isRecordingBar ? "توقف ضبط" : "تبدیل صدا به متن");
 
-      // Right button shows Coral Send arrow if recording OR has content
       const showSend = isRecordingBar || hasContent;
       waveIcon.hidden = showSend;
       sendIcon.hidden = !showSend;
@@ -4092,7 +3992,6 @@
 
     micBtn.addEventListener("click", () => {
       if (isRecordingBar) {
-        // Stop square tapped -> keep dictated text & switch smoothly back to text composer!
         stopRecordingMode(false);
         return;
       }
