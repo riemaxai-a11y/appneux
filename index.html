@@ -2658,13 +2658,13 @@
 
     document.querySelectorAll(".lg-surface").forEach(bindGlint);
 
-    function showToast(message) {
+    function showToast(message, ms = 3200) {
       toast.textContent = message;
       toast.classList.add("visible");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
-      }, 3200);
+      }, ms);
     }
 
     /* ============================================================
@@ -2703,7 +2703,8 @@
 
     /* Uses the live mic stream (desktop only) for a real analyser,
        otherwise falls back to a speech-event driven wave. */
-    function startAudioVisualizer() {
+    function attachAnalyser() {
+      if (analyserNode) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (micStream && AC) {
         try {
@@ -2718,6 +2719,10 @@
           analyserNode = null;
         }
       }
+    }
+
+    function startAudioVisualizer() {
+      attachAnalyser();
       runWaveAnimationLoop();
     }
 
@@ -3011,6 +3016,142 @@
     let micBlocked = false;
     let restartTimer = null;
     let starting = false;
+    let speechBroken = false;      // native speech service unavailable -> use Whisper fallback
+    let fallbackMode = false;
+    let mediaRecorder = null;
+    let recChunks = [];
+    let lastTrigger = "voice";
+    let transcribing = false;
+    let whisperPipe = null;
+
+    const WHISPER_LANGS = {
+      fa: "persian", en: "english", ar: "arabic", tr: "turkish", az: "azerbaijani", ur: "urdu",
+      hi: "hindi", de: "german", fr: "french", es: "spanish", it: "italian", pt: "portuguese",
+      ru: "russian", zh: "chinese", ja: "japanese", ko: "korean", nl: "dutch", sv: "swedish",
+      pl: "polish", uk: "ukrainian", he: "hebrew", el: "greek", cs: "czech", ro: "romanian",
+      hu: "hungarian", da: "danish", fi: "finnish", id: "indonesian", vi: "vietnamese", th: "thai"
+    };
+
+    function whisperLangFor(triggerMode) {
+      const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
+      if (!chosen || chosen === "auto") return null;
+      return WHISPER_LANGS[chosen.split("-")[0].toLowerCase()] || null;
+    }
+
+    function startFallbackRecording() {
+      fallbackMode = true;
+      recChunks = [];
+      if (!window.MediaRecorder || !micStream) {
+        showToast("این مرورگر ضبط صدا را پشتیبانی نمی‌کند");
+        stopRecordingMode(true);
+        return;
+      }
+      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"];
+      const mime = types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+      try {
+        mediaRecorder = new MediaRecorder(micStream, mime ? { mimeType: mime } : undefined);
+      } catch (_) {
+        showToast("خطا در شروع ضبط صدا");
+        stopRecordingMode(true);
+        return;
+      }
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size) recChunks.push(e.data);
+      };
+      mediaRecorder.start(250);
+      showToast("حالت جایگزین فعال شد؛ بعد از توقف، متن نوشته می‌شود", 3800);
+    }
+
+    async function switchToFallback() {
+      if (fallbackMode) return;
+      speechBroken = true;
+      clearTimeout(restartTimer);
+      if (recognition) {
+        try {
+          recognition.onend = null;
+          recognition.onerror = null;
+          recognition.abort();
+        } catch (_) {}
+        recognition = null;
+      }
+      isDictating = false;
+      if (!micStream) {
+        await new Promise((r) => setTimeout(r, 300));
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (_) {
+          showToast("میکروفون در دسترس نیست");
+          stopRecordingMode(true);
+          return;
+        }
+      }
+      if (!isRecordingBar) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+        return;
+      }
+      attachAnalyser();
+      startFallbackRecording();
+    }
+
+    async function blobToMono16k(blob) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+      try { ctx.close(); } catch (_) {}
+      const len = Math.max(1, Math.ceil(buf.duration * 16000));
+      const off = new OfflineAudioContext(1, len, 16000);
+      const src = off.createBufferSource();
+      src.buffer = buf;
+      src.connect(off.destination);
+      src.start();
+      const rendered = await off.startRendering();
+      return rendered.getChannelData(0);
+    }
+
+    async function loadWhisper() {
+      if (whisperPipe) return whisperPipe;
+      const mod = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
+      mod.env.allowLocalModels = false;
+      whisperPipe = await mod.pipeline("automatic-speech-recognition", "Xenova/whisper-base", {
+        progress_callback: (p) => {
+          if (p && p.status === "progress" && typeof p.progress === "number") {
+            chatInput.placeholder = `دانلود مدل تبدیل گفتار… ${toPersianDigits(Math.round(p.progress))}٪`;
+          }
+        }
+      });
+      return whisperPipe;
+    }
+
+    async function transcribeBlob(blob) {
+      if (transcribing) return;
+      transcribing = true;
+      const oldPlaceholder = chatInput.placeholder;
+      chatInput.placeholder = "در حال تبدیل صدا به متن…";
+      expandComposer();
+      try {
+        const audio = await blobToMono16k(blob);
+        const pipe = await loadWhisper();
+        chatInput.placeholder = "در حال تبدیل صدا به متن…";
+        const lang = whisperLangFor(lastTrigger);
+        const opts = { task: "transcribe", chunk_length_s: 30, stride_length_s: 5 };
+        if (lang) opts.language = lang;
+        const out = await pipe(audio, opts);
+        const text = ((out && out.text) || "").trim();
+        if (text) {
+          chatInput.value = (chatInput.value.trimEnd() + " " + text).trim();
+          updateActionButton();
+          layoutComposer();
+        } else {
+          showToast("صدایی تشخیص داده نشد");
+        }
+      } catch (err) {
+        showToast("تبدیل صدا به متن انجام نشد؛ اینترنت را بررسی کنید");
+      } finally {
+        transcribing = false;
+        chatInput.placeholder = "از نیوکس بپرس !";
+      }
+    }
 
     function resolveSpeechLangCode(triggerMode) {
       const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
@@ -3068,6 +3209,21 @@
     }
 
     function stopRecordingMode(discardDraft = false) {
+      const mr = mediaRecorder;
+      mediaRecorder = null;
+      fallbackMode = false;
+      if (mr && mr.state !== "inactive") {
+        const mime = mr.mimeType;
+        mr.onstop = () => {
+          const chunks = recChunks;
+          recChunks = [];
+          if (!discardDraft && chunks.length) {
+            transcribeBlob(new Blob(chunks, { type: mime || "audio/webm" }));
+          }
+        };
+        try { mr.stop(); } catch (_) {}
+      }
+
       isRecordingBar = false;
       isDictating = false;
       clearTimeout(restartTimer);
@@ -3122,14 +3278,13 @@
       };
 
       rec.onerror = (event) => {
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        if (event.error === "service-not-allowed" || event.error === "language-not-supported") {
+          micBlocked = true;
+          switchToFallback();
+        } else if (event.error === "not-allowed") {
           micBlocked = true;
           stopRecordingMode(false);
-          showToast(
-            event.error === "not-allowed"
-              ? "مجوز میکروفون رد شد؛ از تنظیمات سایت مجازش کنید"
-              : "سرویس تشخیص گفتار در این مرورگر فعال نیست"
-          );
+          showToast("مجوز میکروفون رد شد؛ از تنظیمات سایت مجازش کنید");
         } else if (event.error === "audio-capture") {
           micBlocked = true;
           stopRecordingMode(false);
@@ -3156,12 +3311,17 @@
         return;
       }
       if (starting) return;
+      if (transcribing) {
+        showToast("لطفاً تا پایان تبدیل صدای قبلی صبر کنید");
+        return;
+      }
       starting = true;
+      lastTrigger = triggerMode;
 
       try {
+        const useFallback = !SpeechRecClass || speechBroken;
         // 1) Get the permission first (the browser prompt appears here)
-        const wantAnalyser = !IS_MOBILE;
-        const allowed = await ensureMicPermission(wantAnalyser);
+        const allowed = await ensureMicPermission(!IS_MOBILE || useFallback);
         if (!allowed) return;
 
         micBlocked = false;
@@ -3176,8 +3336,8 @@
         layoutComposer();
         startAudioVisualizer();
 
-        if (!SpeechRecClass) {
-          showToast("این مرورگر تبدیل گفتار به متن را پشتیبانی نمی‌کند (Chrome یا Safari)");
+        if (useFallback) {
+          startFallbackRecording();
           return;
         }
 
@@ -3186,8 +3346,7 @@
           isDictating = true;
           recognition.start();
         } catch (_) {
-          showToast("خطا در فعال‌سازی تشخیص گفتار");
-          stopRecordingMode(false);
+          switchToFallback();
         }
       } finally {
         starting = false;
@@ -3926,6 +4085,10 @@
     }
 
     function sendMessage(text) {
+      if (isRecordingBar && fallbackMode) {
+        stopRecordingMode(false);
+        return;
+      }
       if (isRecordingBar) {
         stopRecordingMode(false);
         text = chatInput.value;
