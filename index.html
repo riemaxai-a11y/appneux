@@ -588,11 +588,7 @@
       }
     }
 
-    /* ============================================================
-       Bottom Floating Morphing Liquid Glass Composer (Image 6 <-> Image 7)
-       Collapsed: 56px tall, border-radius: 28px
-       Expanded:  110px tall, border-radius: 28px (exact concentric!)
-       ============================================================ */
+    /* Bottom Floating Morphing Liquid Glass Composer (Image 6 <-> Image 7) */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -710,7 +706,6 @@
       100% { transform: scale(1, 1); }
     }
 
-    /* Absolute anchored controls inside .composer-bar so transitions NEVER snap! */
     .composer-circle {
       position: absolute !important;
       bottom: 10px;
@@ -726,17 +721,9 @@
       transition: transform 0.34s var(--spring), background-color 0.2s ease;
     }
 
-    #attachBtn {
-      left: 10px;
-    }
-
-    #micBtn {
-      right: 54px;
-    }
-
-    #actionBtn {
-      right: 10px;
-    }
+    #attachBtn { left: 10px; }
+    #micBtn { right: 54px; }
+    #actionBtn { right: 10px; }
 
     .composer-circle:active {
       transform: scale(0.88);
@@ -794,7 +781,7 @@
       }
     }
 
-    /* Model Selector Pill ("نیوکس ۳.۵ متوسط" - Image 7 exact 36px pill next to +) */
+    /* Model Selector Pill */
     .model-pill {
       position: absolute !important;
       bottom: 10px;
@@ -855,7 +842,6 @@
       font-weight: 400;
     }
 
-    /* Model Selector Popover Menu */
     .model-menu {
       position: absolute;
       left: 54px;
@@ -912,7 +898,7 @@
       font-weight: 600;
     }
 
-    /* Morphing Textarea (Glides seamlessly from middle row to top row!) */
+    /* Morphing Textarea */
     .composer-input {
       position: absolute !important;
       top: 10px;
@@ -1118,18 +1104,19 @@
       height: 92px;
       background: var(--sheet-card-bg);
       border-radius: 22px;
-      padding: 0 16px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .gallery-empty-info {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-align: right;
+      min-width: 0;
     }
 
     .gallery-empty-icon {
@@ -1152,22 +1139,27 @@
     }
 
     .gallery-empty-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
+      line-height: 1.4;
     }
 
+    /* Solid Black Permission Button requested */
     .gallery-grant-btn {
       border: none;
-      background: #181818;
+      background: #111111;
       color: #ffffff;
       font-family: var(--font-fa);
       font-size: 12.5px;
-      font-weight: 500;
-      padding: 8px 14px;
+      font-weight: 600;
+      height: 38px;
+      padding: 0 14px;
       border-radius: 9999px;
       flex-shrink: 0;
       cursor: pointer;
-      transition: transform 0.3s var(--spring);
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.3s var(--spring), background-color 0.16s ease;
     }
 
     .app-shell.ghost-active .gallery-grant-btn {
@@ -1641,11 +1633,10 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Morphing Liquid Glass Composer (56px <-> 110px Image 7) -->
+    <!-- Bottom Floating Morphing Liquid Glass Composer -->
     <footer class="composer-wrap">
       <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
 
-      <!-- Model Selector Popover Menu -->
       <div class="model-menu lg-surface lg-panel" id="modelMenu" dir="rtl" hidden>
         <button class="model-option" data-name="نیوکس ۳.۵" data-tier="سریع" type="button">
           <span>نیوکس ۳.۵</span><span class="model-pill-tier">سریع</span>
@@ -1675,7 +1666,6 @@
           </svg>
         </button>
 
-        <!-- Model Pill (Reveals smoothly when composer expands on focus!) -->
         <button class="model-pill" id="modelPill" type="button" dir="rtl" aria-label="انتخاب مدل">
           <span class="model-pill-name" id="modelPillName">نیوکس ۳.۵</span>
           <span class="model-pill-tier" id="modelPillTier">متوسط</span>
@@ -1732,11 +1722,11 @@
             <div class="gallery-empty-info">
               <div class="gallery-empty-icon">🖼️</div>
               <div>
-                <div class="gallery-empty-title">گالری تصاویر</div>
-                <div class="gallery-empty-sub">برای نمایش عکس‌ها، گالری گوشی خود را باز کنید</div>
+                <div class="gallery-empty-title">دسترسی به گالری</div>
+                <div class="gallery-empty-sub">اجازه بده عکس‌ها یکجا اینجا بیان</div>
               </div>
             </div>
-            <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">انتخاب از گالری</button>
+            <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">اجازه دادن به گالری</button>
           </div>
 
           <div class="gallery-strip" id="galleryStrip" aria-label="گالری تصاویر" hidden></div>
@@ -1971,7 +1961,6 @@
       }
     });
 
-    // Enter sends, Shift+Enter makes newline
     chatInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -1979,7 +1968,6 @@
       }
     });
 
-    // Collapse gracefully when tapping outside composer while input is empty
     document.addEventListener("pointerdown", (e) => {
       if (!isComposerExpanded) return;
       const clickedInsideComposer = composerForm.contains(e.target) || modelMenu.contains(e.target);
@@ -1989,7 +1977,6 @@
       }
     });
 
-    // Model selector pill & menu
     modelPill.addEventListener("click", (e) => {
       e.stopPropagation();
       modelMenu.hidden = !modelMenu.hidden;
@@ -2014,10 +2001,11 @@
     });
 
     /* ============================================================
-       IndexedDB Storage (Persists user's real gallery items locally)
+       IndexedDB Storage (Media Cache + Directory Handle when supported)
        ============================================================ */
-    const DB_NAME = "niux_real_gallery_db";
-    const STORE_NAME = "media";
+    const DB_NAME = "niux_real_gallery_v2";
+    const MEDIA_STORE = "media";
+    const HANDLE_STORE = "handles";
 
     function openMediaDB() {
       return new Promise((resolve, reject) => {
@@ -2026,8 +2014,11 @@
           const req = indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+              db.createObjectStore(MEDIA_STORE, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(HANDLE_STORE)) {
+              db.createObjectStore(HANDLE_STORE, { keyPath: "key" });
             }
           };
           req.onsuccess = () => resolve(req.result);
@@ -2041,16 +2032,68 @@
     async function saveMediaItemToDB(record) {
       try {
         const db = await openMediaDB();
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        tx.objectStore(STORE_NAME).put(record);
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).put(record);
       } catch (_) {}
+    }
+
+    async function saveDirHandleToDB(handle) {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(HANDLE_STORE, "readwrite");
+        tx.objectStore(HANDLE_STORE).put({ key: "galleryDir", handle });
+      } catch (_) {}
+    }
+
+    async function getSavedDirHandle() {
+      try {
+        const db = await openMediaDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(HANDLE_STORE, "readonly");
+          const req = tx.objectStore(HANDLE_STORE).get("galleryDir");
+          req.onsuccess = () => resolve(req.result ? req.result.handle : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function loadDirectoryHandleFiles(dirHandle) {
+      const files = [];
+      for await (const entry of dirHandle.values()) {
+        if (entry.kind !== "file") continue;
+        const lower = entry.name.toLowerCase();
+        if (/\.(jpe?g|png|webp|gif|heic|avif|mp4|mov|webm)$/i.test(lower)) {
+          const file = await entry.getFile();
+          files.push(file);
+          if (files.length >= 40) break;
+        }
+      }
+      if (files.length > 0) {
+        files.sort((a, b) => (b.lastModified || 0) - (a.lastModified || 0));
+        handlePickedMedia(files, false);
+        return true;
+      }
+      return false;
     }
 
     async function loadSavedGalleryFromDB() {
       try {
+        // 1. Check saved browser DirectoryHandle first (if granted previously)
+        const dirHandle = await getSavedDirHandle();
+        if (dirHandle && typeof dirHandle.queryPermission === "function") {
+          const perm = await dirHandle.queryPermission({ mode: "read" });
+          if (perm === "granted") {
+            const loaded = await loadDirectoryHandleFiles(dirHandle);
+            if (loaded) return;
+          }
+        }
+
+        // 2. Fallback: load cached gallery media from IndexedDB
         const db = await openMediaDB();
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).getAll();
+        const tx = db.transaction(MEDIA_STORE, "readonly");
+        const req = tx.objectStore(MEDIA_STORE).getAll();
         req.onsuccess = () => {
           const rows = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           if (rows.length > 0) {
@@ -2252,7 +2295,7 @@
     loadSavedGalleryFromDB();
 
     /* ============================================================
-       Bottom Sheet Controls + Direct Native Phone Gallery Access
+       Bottom Sheet Controls + Native Browser Gallery Permission
        ============================================================ */
     function openSheet() {
       updateSheetBottomAction();
@@ -2274,8 +2317,42 @@
     closeSheetBtn.addEventListener("click", closeSheet);
     sheetBackdrop.addEventListener("click", closeSheet);
 
+    // Black "Allow Gallery" button:
+    // Uses Browser Directory Permission API (loads ALL folder photos automatically!)
+    // and falls back seamlessly to native OS multi-select gallery on iOS/Android.
+    async function requestRealGalleryPermission() {
+      if (typeof window.showDirectoryPicker === "function") {
+        try {
+          const saved = await getSavedDirHandle();
+          if (saved && typeof saved.requestPermission === "function") {
+            const state = await saved.requestPermission({ mode: "read" });
+            if (state === "granted") {
+              const ok = await loadDirectoryHandleFiles(saved);
+              if (ok) {
+                showToast("گالری با موفقیت بارگذاری شد");
+                return;
+              }
+            }
+          }
+          const dirHandle = await window.showDirectoryPicker({ mode: "read" });
+          await saveDirHandleToDB(dirHandle);
+          const loaded = await loadDirectoryHandleFiles(dirHandle);
+          if (loaded) {
+            showToast("همه‌ی عکس‌های گالری اضافه شدند");
+          } else {
+            showToast("عکسی در پوشه پیدا نشد");
+          }
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          // Fall back to OS multi-select picker if DirectoryPicker is restricted
+        }
+      }
+      galleryPicker.click();
+    }
+
+    galleryGrantBtn.addEventListener("click", requestRealGalleryPermission);
     sheetPhotosBtn.addEventListener("click", () => galleryPicker.click());
-    galleryGrantBtn.addEventListener("click", () => galleryPicker.click());
     cameraRowBtn.addEventListener("click", () => cameraPicker.click());
     filesRowBtn.addEventListener("click", () => filePicker.click());
 
@@ -2350,7 +2427,7 @@
       });
     }
 
-    function handlePickedMedia(fileList) {
+    function handlePickedMedia(fileList, persistToBlobStore = true) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
@@ -2366,7 +2443,9 @@
               duration: dur || "0:10",
               src: url,
             });
-            saveMediaItemToDB({ id: itemId, duration: dur || "0:10", blob: thumbBlob, createdAt });
+            if (persistToBlobStore) {
+              saveMediaItemToDB({ id: itemId, duration: dur || "0:10", blob: thumbBlob, createdAt });
+            }
             renderGalleryStrip();
             updateSheetBottomAction();
           });
@@ -2377,23 +2456,27 @@
             duration: "",
             src: url,
           });
-          saveMediaItemToDB({ id: itemId, duration: "", blob: file, createdAt });
+          if (persistToBlobStore) {
+            saveMediaItemToDB({ id: itemId, duration: "", blob: file, createdAt });
+          }
         }
       });
 
       renderGalleryStrip();
       updateSheetBottomAction();
       galleryStrip.scrollLeft = 0;
-      showToast(`${toPersianDigits(files.length)} مورد اضافه شد`);
+      if (persistToBlobStore) {
+        showToast(`${toPersianDigits(files.length)} مورد اضافه شد`);
+      }
     }
 
     galleryPicker.addEventListener("change", (e) => {
-      handlePickedMedia(e.target.files);
+      handlePickedMedia(e.target.files, true);
       e.target.value = "";
     });
 
     cameraPicker.addEventListener("change", (e) => {
-      handlePickedMedia(e.target.files);
+      handlePickedMedia(e.target.files, true);
       e.target.value = "";
     });
 
