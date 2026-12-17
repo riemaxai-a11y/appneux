@@ -19,7 +19,7 @@
       --placeholder: #6e6e73;
       --coral: #d67756;
 
-      /* True Airy Apple iOS 26/27 Liquid Glass (Light, luminous, zero dark muddy shadow) */
+      /* Airy Apple iOS 26/27 Liquid Glass */
       --lg-fill: transparent;
       --lg-rim: linear-gradient(
         90deg,
@@ -41,9 +41,9 @@
         0 6px 18px -4px rgba(0, 0, 0, 0.042),
         0 1.5px 4px rgba(0, 0, 0, 0.02);
 
-      --lg-panel-fill: rgba(255, 255, 255, 0.82);
+      --lg-panel-fill: rgba(255, 255, 255, 0.85);
 
-      /* Solid fixed colors matching Image 6 (#f6f6f6 & #181818) */
+      /* Solid fixed colors matching Image 6 & 7 */
       --soft-circle-bg: #f5f5f5;
       --soft-circle-hover: #eaeaea;
       --solid-dark-bg: #181818;
@@ -60,7 +60,7 @@
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --morph-ease: cubic-bezier(0.28, 1.34, 0.54, 1);
+      --morph-ease: cubic-bezier(0.26, 1.28, 0.52, 1);
     }
 
     /* Dark Clear Smoked Liquid Glass (Ghost Mode) */
@@ -88,7 +88,7 @@
         inset -8px 0 12px -8px rgba(255, 255, 255, 0.08),
         0 8px 22px -4px rgba(0, 0, 0, 0.38);
 
-      --lg-panel-fill: rgba(28, 28, 30, 0.78);
+      --lg-panel-fill: rgba(28, 28, 30, 0.84);
 
       --soft-circle-bg: #2c2c2e;
       --soft-circle-hover: #3a3a3c;
@@ -217,7 +217,7 @@
       z-index: 2;
     }
 
-    /* Top Floating Glass Bar (Exact 44px matching Image 5) */
+    /* Top Floating Glass Bar */
     .top-bar {
       position: absolute;
       top: 0;
@@ -476,7 +476,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: 74px 20px 112px;
+      padding: 74px 20px 140px;
       scrollbar-width: none;
     }
 
@@ -521,6 +521,7 @@
       font-size: 14.5px;
       line-height: 1.65;
       text-align: right;
+      white-space: pre-wrap;
       animation: msgIn 0.3s var(--spring);
     }
 
@@ -587,13 +588,17 @@
       }
     }
 
-    /* Bottom Floating Concentric Liquid Glass Composer (56px capsule + 36px circles) */
+    /* ============================================================
+       Bottom Floating Morphing Liquid Glass Composer (Image 6 <-> Image 7)
+       Collapsed: 56px tall, border-radius: 28px
+       Expanded:  110px tall, border-radius: 28px (exact concentric!)
+       ============================================================ */
     .composer-wrap {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 8px 15px max(14px, env(safe-area-inset-bottom));
+      padding: 8px 10px max(12px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -673,32 +678,64 @@
 
     .composer-bar {
       pointer-events: auto;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 9999px;
-      padding: 10px;
-      transition: transform 0.38s var(--spring), box-shadow 0.25s ease;
+      position: relative;
+      height: var(--composer-h, 56px);
+      border-radius: 28px;
+      transition:
+        height 0.46s var(--morph-ease),
+        transform 0.38s var(--spring),
+        box-shadow 0.25s ease;
     }
 
-    .composer-bar:focus-within {
-      transform: translateY(-1.5px) scale(1.008);
+    .composer-bar.expanded {
       --glint-op: 0.22;
+      animation: composerExpandSquish 0.48s cubic-bezier(0.24, 1.26, 0.5, 1);
     }
 
+    .composer-bar.collapsing {
+      animation: composerCollapseSquish 0.42s cubic-bezier(0.24, 1.2, 0.5, 1);
+    }
+
+    @keyframes composerExpandSquish {
+      0%   { transform: scale(1, 1); }
+      34%  { transform: scale(1.012, 0.965); }
+      70%  { transform: scale(0.996, 1.015); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @keyframes composerCollapseSquish {
+      0%   { transform: scale(1, 1); }
+      35%  { transform: scale(0.99, 1.04); }
+      72%  { transform: scale(1.005, 0.985); }
+      100% { transform: scale(1, 1); }
+    }
+
+    /* Absolute anchored controls inside .composer-bar so transitions NEVER snap! */
     .composer-circle {
+      position: absolute !important;
+      bottom: 10px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: none;
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
       transition: transform 0.34s var(--spring), background-color 0.2s ease;
+    }
+
+    #attachBtn {
+      left: 10px;
+    }
+
+    #micBtn {
+      right: 54px;
+    }
+
+    #actionBtn {
+      right: 10px;
     }
 
     .composer-circle:active {
@@ -757,18 +794,163 @@
       }
     }
 
+    /* Model Selector Pill ("نیوکس ۳.۵ متوسط" - Image 7 exact 36px pill next to +) */
+    .model-pill {
+      position: absolute !important;
+      bottom: 10px;
+      left: 54px;
+      height: 36px;
+      max-width: calc(100% - 156px);
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--soft-circle-bg);
+      font-family: var(--font-fa);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.68) translateX(-12px);
+      filter: blur(4px);
+      pointer-events: none;
+      transition:
+        opacity 0.18s ease,
+        transform 0.24s ease,
+        filter 0.18s ease,
+        background-color 0.16s ease;
+    }
+
+    .composer-bar.expanded .model-pill {
+      opacity: 1;
+      transform: scale(1) translateX(0);
+      filter: blur(0px);
+      pointer-events: auto;
+      transition:
+        opacity 0.28s ease 0.1s,
+        transform 0.42s var(--spring) 0.08s,
+        filter 0.26s ease 0.08s,
+        background-color 0.16s ease;
+    }
+
+    .model-pill:hover {
+      background: var(--soft-circle-hover);
+    }
+
+    .model-pill:active {
+      transform: scale(0.94);
+    }
+
+    .model-pill-name {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+    .model-pill-tier {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Model Selector Popover Menu */
+    .model-menu {
+      position: absolute;
+      left: 54px;
+      bottom: 62px;
+      border-radius: 22px;
+      padding: 6px;
+      min-width: 176px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 30;
+      transform-origin: bottom left;
+      animation: popUpLeft 0.24s var(--spring);
+    }
+
+    @keyframes popUpLeft {
+      from {
+        opacity: 0;
+        transform: scale(0.86) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .model-option {
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: var(--font-fa);
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .model-option:hover {
+      background: rgba(0, 0, 0, 0.045);
+    }
+
+    .model-option-tier {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .model-option.active {
+      background: var(--soft-circle-bg);
+      font-weight: 600;
+    }
+
+    /* Morphing Textarea (Glides seamlessly from middle row to top row!) */
     .composer-input {
-      flex: 1;
-      min-width: 0;
+      position: absolute !important;
+      top: 10px;
+      left: 54px;
+      right: 98px;
+      height: 36px;
       border: none;
       outline: none;
+      resize: none;
       background: transparent;
       font-family: var(--font-fa);
       font-size: 16px;
       font-weight: 400;
+      line-height: 28px;
       color: var(--text-strong);
       text-align: right;
-      padding: 0 6px;
+      padding: 4px 6px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      transition:
+        top 0.42s var(--morph-ease),
+        left 0.42s var(--morph-ease),
+        right 0.42s var(--morph-ease),
+        height 0.42s var(--morph-ease),
+        padding 0.42s var(--morph-ease);
+    }
+
+    .composer-input::-webkit-scrollbar {
+      display: none;
+    }
+
+    .composer-bar.expanded .composer-input {
+      top: 13px;
+      left: 18px;
+      right: 18px;
+      height: var(--ta-h, 42px);
+      line-height: 24px;
+      padding: 2px 0;
     }
 
     .composer-input::placeholder {
@@ -1459,11 +1641,33 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Concentric Liquid Glass Bar (56px capsule + 36px circles) -->
+    <!-- Bottom Floating Morphing Liquid Glass Composer (56px <-> 110px Image 7) -->
     <footer class="composer-wrap">
       <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
 
+      <!-- Model Selector Popover Menu -->
+      <div class="model-menu lg-surface lg-panel" id="modelMenu" dir="rtl" hidden>
+        <button class="model-option" data-name="نیوکس ۳.۵" data-tier="سریع" type="button">
+          <span>نیوکس ۳.۵</span><span class="model-pill-tier">سریع</span>
+        </button>
+        <button class="model-option active" data-name="نیوکس ۳.۵" data-tier="متوسط" type="button">
+          <span>نیوکس ۳.۵</span><span class="model-pill-tier">متوسط</span>
+        </button>
+        <button class="model-option" data-name="نیوکس ۳.۵" data-tier="عمیق" type="button">
+          <span>نیوکس ۳.۵</span><span class="model-pill-tier">عمیق</span>
+        </button>
+      </div>
+
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
+        <textarea
+          id="chatInput"
+          class="composer-input"
+          dir="rtl"
+          rows="1"
+          placeholder="از نیوکس بپرس !"
+          aria-label="از نیوکس بپرس !"
+        ></textarea>
+
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
             <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
@@ -1471,14 +1675,11 @@
           </svg>
         </button>
 
-        <input
-          type="text"
-          id="chatInput"
-          class="composer-input"
-          dir="rtl"
-          placeholder="از نیوکس بپرس !"
-          aria-label="از نیوکس بپرس !"
-        />
+        <!-- Model Pill (Reveals smoothly when composer expands on focus!) -->
+        <button class="model-pill" id="modelPill" type="button" dir="rtl" aria-label="انتخاب مدل">
+          <span class="model-pill-name" id="modelPillName">نیوکس ۳.۵</span>
+          <span class="model-pill-tier" id="modelPillTier">متوسط</span>
+        </button>
 
         <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="تبدیل صدا به متن">
           <svg viewBox="0 0 24 24" class="icon-mic-lg" aria-hidden="true">
@@ -1526,7 +1727,6 @@
       </header>
 
       <div class="sheet-scroll-body">
-        <!-- Real User Gallery Box (Zero fake photos; triggers OS native gallery directly!) -->
         <div class="gallery-window" dir="rtl">
           <div class="gallery-empty-card" id="galleryEmptyCard">
             <div class="gallery-empty-info">
@@ -1646,6 +1846,10 @@
     const composerForm = document.getElementById("composerForm");
     const chatInput = document.getElementById("chatInput");
     const attachBtn = document.getElementById("attachBtn");
+    const modelPill = document.getElementById("modelPill");
+    const modelPillName = document.getElementById("modelPillName");
+    const modelPillTier = document.getElementById("modelPillTier");
+    const modelMenu = document.getElementById("modelMenu");
     const pendingBar = document.getElementById("pendingBar");
     const micBtn = document.getElementById("micBtn");
     const actionBtn = document.getElementById("actionBtn");
@@ -1680,6 +1884,7 @@
 
     let toastTimer = null;
     let isVoiceListening = false;
+    let isComposerExpanded = false;
     const projectOptions = ["هیچ‌کدام", "طراحی اپ", "ایده‌های نیوکس", "پروژه‌ی شخصی"];
     let projectIndex = 0;
 
@@ -1719,6 +1924,94 @@
         toast.classList.remove("visible");
       }, 2100);
     }
+
+    /* ============================================================
+       Composer Expand / Collapse Morph (Image 6 <-> Image 7)
+       ============================================================ */
+    function syncExpandedHeights() {
+      if (!isComposerExpanded) {
+        composerForm.style.removeProperty("--composer-h");
+        composerForm.style.removeProperty("--ta-h");
+        return;
+      }
+      chatInput.style.height = "auto";
+      const scrollH = Math.max(40, Math.min(108, chatInput.scrollHeight));
+      chatInput.style.height = "";
+      composerForm.style.setProperty("--ta-h", `${scrollH}px`);
+      composerForm.style.setProperty("--composer-h", `${scrollH + 68}px`);
+    }
+
+    function expandComposer() {
+      if (isComposerExpanded) return;
+      isComposerExpanded = true;
+      composerForm.classList.remove("collapsing");
+      composerForm.classList.add("expanded");
+      syncExpandedHeights();
+    }
+
+    function collapseComposer() {
+      if (!isComposerExpanded) return;
+      isComposerExpanded = false;
+      modelMenu.hidden = true;
+      composerForm.classList.remove("expanded");
+      composerForm.classList.add("collapsing");
+      composerForm.style.removeProperty("--composer-h");
+      composerForm.style.removeProperty("--ta-h");
+      setTimeout(() => composerForm.classList.remove("collapsing"), 440);
+    }
+
+    chatInput.addEventListener("focus", expandComposer);
+
+    chatInput.addEventListener("input", () => {
+      updateActionButton();
+      if (!isComposerExpanded && chatInput.value.length > 0) {
+        expandComposer();
+      } else {
+        syncExpandedHeights();
+      }
+    });
+
+    // Enter sends, Shift+Enter makes newline
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(chatInput.value);
+      }
+    });
+
+    // Collapse gracefully when tapping outside composer while input is empty
+    document.addEventListener("pointerdown", (e) => {
+      if (!isComposerExpanded) return;
+      const clickedInsideComposer = composerForm.contains(e.target) || modelMenu.contains(e.target);
+      if (!clickedInsideComposer && chatInput.value.trim().length === 0) {
+        chatInput.blur();
+        collapseComposer();
+      }
+    });
+
+    // Model selector pill & menu
+    modelPill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      modelMenu.hidden = !modelMenu.hidden;
+    });
+
+    modelMenu.addEventListener("click", (e) => {
+      const opt = e.target.closest(".model-option");
+      if (!opt) return;
+      modelMenu.querySelectorAll(".model-option").forEach((b) => b.classList.remove("active"));
+      opt.classList.add("active");
+      modelPillName.textContent = opt.dataset.name;
+      modelPillTier.textContent = opt.dataset.tier;
+      modelMenu.hidden = true;
+      chatInput.focus();
+      showToast(`مدل: ${opt.dataset.name} (${opt.dataset.tier})`);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!modelMenu.hidden && !modelMenu.contains(e.target) && !modelPill.contains(e.target)) {
+        modelMenu.hidden = true;
+      }
+    });
 
     /* ============================================================
        IndexedDB Storage (Persists user's real gallery items locally)
@@ -1963,6 +2256,7 @@
        ============================================================ */
     function openSheet() {
       updateSheetBottomAction();
+      modelMenu.hidden = true;
       sheetBackdrop.classList.add("open");
       addSheet.classList.add("open");
       addSheet.setAttribute("aria-hidden", "false");
@@ -2125,7 +2419,7 @@
     });
 
     /* ============================================================
-       Chat Composer & Messaging (Triggers iOS 26/27 Top-Right Morph)
+       Chat Composer & Messaging
        ============================================================ */
     function updateActionButton() {
       const hasContent =
@@ -2136,8 +2430,6 @@
       sendIcon.hidden = !hasContent;
       actionBtn.setAttribute("aria-label", hasContent ? "ارسال پیام" : "حالت صوتی");
     }
-
-    chatInput.addEventListener("input", updateActionButton);
 
     function sendMessage(text) {
       const clean = text.trim();
@@ -2185,6 +2477,8 @@
       chatStream.appendChild(userBubble);
 
       chatInput.value = "";
+      chatInput.blur();
+      collapseComposer();
       selectionOrder = [];
       pendingFiles = [];
       renderGalleryStrip();
@@ -2202,7 +2496,7 @@
             ? "حالت روح فعاله — این گفتگو ذخیره نمی‌شه."
             : chosenPhotos.length > 0
               ? "تصاویر رو دریافت کردم! هر وقت آماده‌ای عکس بعدی طراحی رو بفرست."
-              : "من آماده‌ام! هر وقت خواستی عکس بعدی رو بفرست تا ادامه بدیم.";
+              : `پیام با ${modelPillName.textContent} (${modelPillTier.textContent}) دریافت شد! هر وقت خواستی عکس بعدی رو بفرست.`;
         chatStream.appendChild(reply);
         reply.scrollIntoView({ behavior: "smooth", block: "end" });
       }, 360);
