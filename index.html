@@ -17,7 +17,8 @@
       --text-strong: #000000;
       --text-muted: #6e6e73;
       --placeholder: #6e6e73;
-      --coral: #d67756;
+      --coral: #c66546;
+      --coral-hover: #b85a3b;
 
       /* Airy Apple iOS 26/27 Liquid Glass */
       --lg-fill: transparent;
@@ -48,6 +49,8 @@
       --soft-circle-hover: #eaeaea;
       --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
+      --wave-dot-idle: #6b6b6e;
+      --wave-dot-active: #000000;
 
       /* Bottom Sheet tokens */
       --sheet-bg: rgba(251, 251, 252, 0.96);
@@ -55,6 +58,7 @@
       --sheet-divider: rgba(0, 0, 0, 0.065);
       --sheet-row-hover: rgba(0, 0, 0, 0.038);
       --sheet-handle: rgba(0, 0, 0, 0.18);
+      --sheet-mist-rgb: 251, 251, 252;
 
       /* Model Select Sheet tokens */
       --model-badge-bg: #cfe3fa;
@@ -64,6 +68,7 @@
       --model-check: #2b5a94;
       --model-link: #4a6f9c;
 
+      --scroll-mist: rgba(0, 0, 0, 0.045);
       --glint-color: rgba(255, 255, 255, 0.35);
       --font-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -103,12 +108,15 @@
       --soft-circle-hover: #3a3a3c;
       --solid-dark-bg: #0a0a0a;
       --solid-dark-fg: #ffffff;
+      --wave-dot-idle: #76767a;
+      --wave-dot-active: #ffffff;
 
       --sheet-bg: rgba(28, 28, 30, 0.96);
       --sheet-card-bg: rgba(44, 44, 46, 0.94);
       --sheet-divider: rgba(255, 255, 255, 0.08);
       --sheet-row-hover: rgba(255, 255, 255, 0.06);
       --sheet-handle: rgba(255, 255, 255, 0.25);
+      --sheet-mist-rgb: 28, 28, 30;
 
       --model-badge-bg: rgba(66, 133, 244, 0.22);
       --model-badge-fg: #8ab8ff;
@@ -117,6 +125,7 @@
       --model-check: #66aaff;
       --model-link: #8ab8ff;
 
+      --scroll-mist: rgba(255, 255, 255, 0.06);
       --glint-color: rgba(255, 255, 255, 0.12);
     }
 
@@ -436,7 +445,7 @@
       right: 15px;
       border-radius: 24px;
       padding: 6px;
-      min-width: 174px;
+      min-width: 184px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -492,7 +501,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: 74px 20px 140px;
+      padding: 74px 20px 180px;
       scrollbar-width: none;
     }
 
@@ -538,6 +547,8 @@
       line-height: 1.65;
       text-align: right;
       white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
       animation: msgIn 0.3s var(--spring);
     }
 
@@ -604,88 +615,17 @@
       }
     }
 
-    /* Bottom Floating Morphing Liquid Glass Composer */
+    /* ============================================================
+       Bottom Floating Morphing Liquid Glass Composer (Images 6, 7, 9, 12)
+       ============================================================ */
     .composer-wrap {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       padding: 8px 10px max(12px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
       pointer-events: none;
       z-index: 15;
-    }
-
-    .pending-bar {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      align-self: flex-end;
-      max-width: 100%;
-      animation: msgIn 0.26s var(--spring);
-    }
-
-    .pending-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pending-thumb-wrap {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-    }
-
-    .pending-thumb {
-      width: 100%;
-      height: 100%;
-      border-radius: 13px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pending-file-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--soft-circle-bg);
-      color: var(--text-strong);
-      font-size: 12px;
-      padding: 7px 10px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      max-width: 140px;
-    }
-
-    .pending-file-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .pending-remove {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: #181818;
-      color: #fff;
-      font-size: 11px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
     }
 
     .composer-bar {
@@ -693,33 +633,246 @@
       position: relative;
       height: var(--composer-h, 56px);
       border-radius: 28px;
+      overflow: hidden;
       transition:
-        height 0.46s var(--morph-ease),
+        height 0.4s var(--morph-ease),
         transform 0.38s var(--spring),
         box-shadow 0.25s ease;
     }
 
-    .composer-bar.expanded {
+    .composer-bar.expanded,
+    .composer-bar.has-media,
+    .composer-bar.is-recording {
       --glint-op: 0.22;
-      animation: composerExpandSquish 0.48s cubic-bezier(0.24, 1.26, 0.5, 1);
     }
 
-    .composer-bar.collapsing {
-      animation: composerCollapseSquish 0.42s cubic-bezier(0.24, 1.2, 0.5, 1);
+    .composer-top-fade {
+      position: absolute !important;
+      top: 0;
+      left: 12px;
+      right: 12px;
+      height: 18px;
+      border-radius: 28px 28px 0 0;
+      background: linear-gradient(180deg, var(--scroll-mist) 0%, transparent 100%);
+      border-top: 1px solid rgba(0, 0, 0, 0.045);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 4;
     }
 
-    @keyframes composerExpandSquish {
-      0%   { transform: scale(1, 1); }
-      34%  { transform: scale(1.012, 0.965); }
-      70%  { transform: scale(0.996, 1.015); }
-      100% { transform: scale(1, 1); }
+    .app-shell.ghost-active .composer-top-fade {
+      border-top-color: rgba(255, 255, 255, 0.08);
     }
 
-    @keyframes composerCollapseSquish {
-      0%   { transform: scale(1, 1); }
-      35%  { transform: scale(0.99, 1.04); }
-      72%  { transform: scale(1.005, 0.985); }
-      100% { transform: scale(1, 1); }
+    .composer-bar.has-top-fade .composer-top-fade {
+      opacity: 1;
+    }
+
+    .composer-scroll-area {
+      position: absolute !important;
+      top: var(--sa-top, 10px);
+      left: var(--sa-left, 54px);
+      right: var(--sa-right, 98px);
+      height: var(--sa-h, 36px);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      transition:
+        top 0.4s var(--morph-ease),
+        left 0.4s var(--morph-ease),
+        right 0.4s var(--morph-ease),
+        height 0.26s ease;
+    }
+
+    .composer-scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    .composer-bar.expanded .composer-scroll-area,
+    .composer-bar.has-media .composer-scroll-area,
+    .composer-bar.is-recording .composer-scroll-area {
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .composer-bar.has-top-fade .composer-scroll-area {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.55) 10px, #000 24px, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.55) 10px, #000 24px, #000 100%);
+    }
+
+    .composer-media {
+      display: none;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      height: 82px;
+      flex: 0 0 auto;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .composer-media::-webkit-scrollbar {
+      display: none;
+    }
+
+    .composer-bar.has-media .composer-media {
+      display: flex;
+    }
+
+    .composer-media-card {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f5f5f5;
+      border: 1px solid rgba(0, 0, 0, 0.085);
+      animation: thumbPopIn 0.28s var(--spring);
+    }
+
+    .app-shell.ghost-active .composer-media-card {
+      background: #222224;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    @keyframes thumbPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .composer-media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .composer-file-card {
+      position: relative;
+      height: 82px;
+      min-width: 112px;
+      max-width: 152px;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      background: var(--soft-circle-bg);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      color: var(--text-strong);
+      animation: thumbPopIn 0.28s var(--spring);
+    }
+
+    .composer-file-name {
+      font-size: 11.5px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .composer-media-remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #141413;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+      transition: transform 0.25s var(--spring);
+    }
+
+    .composer-media-remove:active {
+      transform: scale(0.84);
+    }
+
+    .composer-media-remove svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    /* Word-boundary clean line wrapping (never splits words mid-word!) */
+    .composer-ta-mirror {
+      position: absolute !important;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      visibility: hidden;
+      pointer-events: none;
+      font-family: var(--font-fa);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      padding: 2px 0;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+      direction: rtl;
+      text-align: right;
+      height: auto;
+      z-index: -1;
+    }
+
+    .composer-input {
+      width: 100%;
+      height: var(--ta-h, 36px);
+      flex: 0 0 auto;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-family: var(--font-fa);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 28px;
+      color: var(--text-strong);
+      text-align: right;
+      padding: 4px 6px;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+      overflow: hidden;
+    }
+
+    .composer-bar.expanded .composer-input,
+    .composer-bar.has-media .composer-input,
+    .composer-bar.is-recording .composer-input {
+      line-height: 24px;
+      padding: 2px 8px;
+    }
+
+    .composer-input::placeholder {
+      color: var(--placeholder);
     }
 
     .composer-circle {
@@ -734,12 +887,24 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      transition: transform 0.34s var(--spring), background-color 0.2s ease;
+      transition:
+        transform 0.34s var(--spring),
+        background-color 0.22s ease,
+        color 0.2s ease;
     }
 
     #attachBtn { left: 10px; }
     #micBtn { right: 54px; }
     #actionBtn { right: 10px; }
+
+    /* Smoothly rotate "+" by 45deg to become "×" (Cancel Recording!) */
+    #attachBtn .icon-plus-lg {
+      transition: transform 0.38s var(--spring);
+    }
+
+    .composer-bar.is-recording #attachBtn .icon-plus-lg {
+      transform: rotate(45deg);
+    }
 
     .composer-circle:active {
       transform: scale(0.88);
@@ -764,12 +929,19 @@
       transform: scale(1.05);
     }
 
-    .composer-circle.recording {
-      background: #d67756;
+    /* Terracotta Coral Send state (#c66546 exact match to Image 12) */
+    .composer-circle.is-send {
+      background: var(--coral);
       color: #ffffff;
-      animation: pulseVoice 1.15s infinite ease-in-out;
+      box-shadow: 0 3px 10px rgba(198, 101, 70, 0.3);
     }
 
+    .composer-circle.is-send:hover {
+      background: var(--coral-hover);
+      transform: scale(1.05);
+    }
+
+    /* Rounded Stop Square Icon inside #micBtn when recording (Image 12) */
     .icon-plus-lg {
       width: 22px;
       height: 22px;
@@ -782,22 +954,74 @@
       display: block;
     }
 
+    .icon-stop-sq {
+      width: 12px;
+      height: 12px;
+      border-radius: 3.5px;
+      background: var(--icon-color);
+      display: block;
+      animation: stopPopIn 0.28s var(--spring);
+    }
+
+    @keyframes stopPopIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
     .icon-wave-lg {
       width: 25px;
       height: 25px;
       display: block;
     }
 
-    @keyframes pulseVoice {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(214, 119, 86, 0.4);
-      }
-      50% {
-        box-shadow: 0 0 0 9px rgba(214, 119, 86, 0);
-      }
+    /* ============================================================
+       Live Dotted Waveform Bar (Exact match to Image 12)
+       ============================================================ */
+    .voice-dots-wave {
+      position: absolute !important;
+      bottom: 10px;
+      left: 58px;
+      right: 100px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      opacity: 0;
+      transform: scaleX(0.75);
+      filter: blur(4px);
+      pointer-events: none;
+      transition:
+        opacity 0.2s ease,
+        transform 0.32s ease,
+        filter 0.2s ease;
     }
 
-    /* Model Selector Pill (Crisp bilingual balance) */
+    .composer-bar.is-recording .voice-dots-wave {
+      opacity: 1;
+      transform: scaleX(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.28s ease 0.08s,
+        transform 0.42s var(--spring) 0.06s,
+        filter 0.24s ease 0.06s;
+    }
+
+    .voice-dot-bar {
+      width: 2.6px;
+      height: 2.6px;
+      border-radius: 9999px;
+      background: var(--wave-dot-idle);
+      flex-shrink: 0;
+      will-change: height, background-color;
+      transition: background-color 0.12s ease;
+    }
+
+    .voice-dot-bar.active {
+      background: var(--wave-dot-active);
+    }
+
+    /* Model Selector Pill */
     .model-pill {
       position: absolute !important;
       bottom: 10px;
@@ -828,15 +1052,16 @@
         background-color 0.16s ease;
     }
 
-    .composer-bar.expanded .model-pill {
+    .composer-bar.expanded:not(.is-recording) .model-pill,
+    .composer-bar.has-media:not(.is-recording) .model-pill {
       opacity: 1;
       transform: scale(1) translateX(0);
       filter: blur(0px);
       pointer-events: auto;
       transition:
-        opacity 0.28s ease 0.1s,
-        transform 0.42s var(--spring) 0.08s,
-        filter 0.26s ease 0.08s,
+        opacity 0.28s ease 0.08s,
+        transform 0.42s var(--spring) 0.06s,
+        filter 0.26s ease 0.06s,
         background-color 0.16s ease;
     }
 
@@ -860,51 +1085,6 @@
       color: var(--text-muted);
       font-weight: 400;
       font-size: 12px;
-    }
-
-    /* Morphing Textarea */
-    .composer-input {
-      position: absolute !important;
-      top: 10px;
-      left: 54px;
-      right: 98px;
-      height: 36px;
-      border: none;
-      outline: none;
-      resize: none;
-      background: transparent;
-      font-family: var(--font-fa);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 28px;
-      color: var(--text-strong);
-      text-align: right;
-      padding: 4px 6px;
-      overflow-y: auto;
-      scrollbar-width: none;
-      transition:
-        top 0.42s var(--morph-ease),
-        left 0.42s var(--morph-ease),
-        right 0.42s var(--morph-ease),
-        height 0.42s var(--morph-ease),
-        padding 0.42s var(--morph-ease);
-    }
-
-    .composer-input::-webkit-scrollbar {
-      display: none;
-    }
-
-    .composer-bar.expanded .composer-input {
-      top: 13px;
-      left: 18px;
-      right: 18px;
-      height: var(--ta-h, 42px);
-      line-height: 24px;
-      padding: 2px 0;
-    }
-
-    .composer-input::placeholder {
-      color: var(--placeholder);
     }
 
     /* ============================================================
@@ -963,6 +1143,11 @@
       max-height: min(74dvh, 520px);
     }
 
+    .bottom-sheet.voice-sheet {
+      height: min(64dvh, 442px);
+      max-height: min(64dvh, 442px);
+    }
+
     .bottom-sheet.open {
       opacity: 1;
       visibility: visible;
@@ -976,6 +1161,19 @@
 
     .bottom-sheet.dragging {
       transition: none;
+    }
+
+    .bottom-sheet.closing-hop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: none;
+      animation: sheetCloseHop 0.48s cubic-bezier(0.26, 0.12, 0.28, 1) forwards;
+    }
+
+    @keyframes sheetCloseHop {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      28%  { transform: translateY(-10px) scale(1.012); opacity: 1; }
+      100% { transform: translateY(calc(100% + 90px)) scale(0.985); opacity: 0; }
     }
 
     .sheet-handle-zone {
@@ -1323,9 +1521,7 @@
       margin: 0 18px;
     }
 
-    /* ============================================================
-       Select Model Sheet Rows (Flush top & bottom 26px rounding ONLY!)
-       ============================================================ */
+    /* Select Model Sheet Rows */
     .model-list-card {
       margin: 2px 16px 0;
       background: var(--sheet-card-bg);
@@ -1351,7 +1547,6 @@
       transition: background-color 0.14s ease;
     }
 
-    /* Only top corners rounded on first row; only bottom corners rounded on last row */
     .model-row:first-child {
       padding-top: 17px;
       border-top-left-radius: 26px;
@@ -1477,7 +1672,356 @@
       cursor: pointer;
     }
 
-    /* Exact 46px Black Pill "Attach X items" Button */
+    /* Voice Setup Sheet */
+    .voice-header-title {
+      margin: 0;
+      font-family: var(--font-fa);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-strong);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px) scale(0.95);
+      transition: opacity 0.24s ease, transform 0.32s var(--spring);
+      pointer-events: none;
+    }
+
+    .voice-sheet.showing-langs .voice-header-title {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .voice-stages-wrap {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .voice-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 0.44s var(--morph-ease),
+        opacity 0.28s ease,
+        filter 0.28s ease;
+    }
+
+    .voice-stage-main {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      filter: blur(0px);
+      pointer-events: auto;
+      overflow-y: auto;
+      padding-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .voice-stage-main::-webkit-scrollbar {
+      display: none;
+    }
+
+    .voice-sheet.showing-langs .voice-stage-main {
+      opacity: 0;
+      transform: translateX(-34px) scale(0.95);
+      filter: blur(5px);
+      pointer-events: none;
+    }
+
+    .voice-stage-langs {
+      opacity: 0;
+      transform: translateX(34px) scale(0.95);
+      filter: blur(5px);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .voice-sheet.showing-langs .voice-stage-langs {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+
+    .voice-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2px 24px 20px;
+    }
+
+    .voice-mic-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--soft-circle-bg);
+      color: var(--icon-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .voice-mic-badge svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .voice-hero-title {
+      margin: 0;
+      font-family: var(--font-fa);
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-strong);
+    }
+
+    .voice-lang-card {
+      margin: 0 16px;
+      background: var(--sheet-card-bg);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .voice-lang-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-fa);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .voice-lang-row:first-child {
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+    }
+
+    .voice-lang-row:last-child {
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .voice-lang-row:hover,
+    .voice-lang-row:active {
+      background: var(--sheet-row-hover);
+    }
+
+    .voice-lang-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-strong);
+    }
+
+    .voice-lang-value-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 400;
+    }
+
+    .voice-chevron-svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .voice-continue-wrap {
+      padding: 18px 16px 2px;
+    }
+
+    .lang-search-wrap {
+      position: relative;
+      padding: 0 16px 4px;
+      z-index: 6;
+      flex-shrink: 0;
+    }
+
+    .lang-search-pill {
+      display: flex;
+      align-items: center;
+      border-radius: 9999px;
+      height: 42px;
+      padding: 0 14px;
+      gap: 8px;
+    }
+
+    .lang-search-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .lang-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: var(--font-fa);
+      font-size: 14px;
+      outline: none;
+      text-align: right;
+    }
+
+    .lang-search-input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .lang-scroll-area {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .lang-scroll-area::before,
+    .lang-scroll-area::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .lang-scroll-area::before {
+      top: 0;
+      height: 30px;
+      background: linear-gradient(
+        180deg,
+        rgba(var(--sheet-mist-rgb), 0.92) 0%,
+        rgba(var(--sheet-mist-rgb), 0.45) 55%,
+        rgba(var(--sheet-mist-rgb), 0) 100%
+      );
+    }
+
+    .lang-scroll-area::after {
+      bottom: 0;
+      height: 34px;
+      background: linear-gradient(
+        0deg,
+        rgba(var(--sheet-mist-rgb), 0.95) 0%,
+        rgba(var(--sheet-mist-rgb), 0.5) 55%,
+        rgba(var(--sheet-mist-rgb), 0) 100%
+      );
+    }
+
+    .lang-scroll-pane {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 16px 28px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      will-change: scroll-position;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.5) 14px,
+        #000 32px,
+        #000 calc(100% - 34px),
+        rgba(0, 0, 0, 0.5) calc(100% - 14px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.5) 14px,
+        #000 32px,
+        #000 calc(100% - 34px),
+        rgba(0, 0, 0, 0.5) calc(100% - 14px),
+        transparent 100%
+      );
+    }
+
+    .lang-scroll-pane::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lang-list-card {
+      background: var(--sheet-card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      contain: layout style paint;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .lang-option-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-fa);
+      text-align: right;
+      cursor: pointer;
+      border-bottom: 1px solid var(--sheet-divider);
+    }
+
+    .lang-option-row:last-child {
+      border-bottom: none;
+    }
+
+    .lang-option-row:hover,
+    .lang-option-row:active {
+      background: var(--sheet-row-hover);
+    }
+
+    .lang-option-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .lang-option-fa {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .lang-option-native {
+      font-family: var(--font-en);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .lang-option-check {
+      width: 20px;
+      height: 20px;
+      color: var(--model-check);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.16s ease, transform 0.25s var(--spring);
+    }
+
+    .lang-option-row.selected .lang-option-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Exact 46px Black Pill Button (Attach X items / Continue) */
     .attach-confirm-wrap {
       padding: 12px 16px 0;
       animation: attachBtnIn 0.3s var(--spring);
@@ -1502,7 +2046,7 @@
       background: #181818;
       color: #ffffff;
       font-family: var(--font-fa);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1739,6 +2283,9 @@
       <button class="more-menu-item" id="moreNewChatBtn" type="button">
         <span>✏️</span><span>شروع گفتگوی جدید</span>
       </button>
+      <button class="more-menu-item" id="moreVoiceLangBtn" type="button">
+        <span>🎙️</span><span>زبان صوت و گفتار</span>
+      </button>
       <button class="more-menu-item" id="moreToggleGhostBtn" type="button">
         <span>👻</span><span>تغییر حالت روح</span>
       </button>
@@ -1756,20 +2303,26 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <!-- Bottom Floating Morphing Liquid Glass Composer -->
+    <!-- Bottom Floating Morphing Liquid Glass Composer (Images 6, 7, 9, 12) -->
     <footer class="composer-wrap">
-      <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
-
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
-        <textarea
-          id="chatInput"
-          class="composer-input"
-          dir="rtl"
-          rows="1"
-          placeholder="از نیوکس بپرس !"
-          aria-label="از نیوکس بپرس !"
-        ></textarea>
+        <div class="composer-top-fade" aria-hidden="true"></div>
+        <div class="composer-ta-mirror" id="taMirror" aria-hidden="true"></div>
 
+        <div class="composer-scroll-area" id="composerScrollArea">
+          <div class="composer-media" id="composerMedia" dir="rtl"></div>
+          <textarea
+            id="chatInput"
+            class="composer-input"
+            dir="rtl"
+            rows="1"
+            enterkeyhint="enter"
+            placeholder="از نیوکس بپرس !"
+            aria-label="از نیوکس بپرس !"
+          ></textarea>
+        </div>
+
+        <!-- Left Circle: "+" (rotates 45deg to "×" Cancel while recording!) -->
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
             <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
@@ -1777,20 +2330,26 @@
           </svg>
         </button>
 
-        <!-- Opens the Select Model Bottom Sheet -->
+        <!-- Model Pill (Expanded text mode) -->
         <button class="model-pill" id="modelPill" type="button" dir="rtl" aria-label="انتخاب مدل">
           <bdi dir="ltr" class="model-pill-name" id="modelPillName">Neux 4 Coler</bdi>
           <span class="model-pill-tier" id="modelPillTier">متوسط</span>
         </button>
 
+        <!-- Live Dotted Waveform (Recording mode - Image 12!) -->
+        <div class="voice-dots-wave" id="voiceDotsWave" aria-hidden="true"></div>
+
+        <!-- Right-Inner Circle: Mic <-> Stop Rounded Square (■) -->
         <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="تبدیل صدا به متن">
-          <svg viewBox="0 0 24 24" class="icon-mic-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon-mic-lg" id="micIcon" aria-hidden="true">
             <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.95" />
             <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
             <line x1="12" y1="17.4" x2="12" y2="20.8" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
           </svg>
+          <span class="icon-stop-sq" id="stopIcon" aria-hidden="true" hidden></span>
         </button>
 
+        <!-- Rightmost Circle: Black Wave <-> Coral Send Arrow (↑) -->
         <button class="composer-circle solid-black" id="actionBtn" type="button" aria-label="حالت صوتی">
           <svg viewBox="0 0 24 24" class="icon-wave-lg" id="waveIcon" aria-hidden="true">
             <line x1="4.2" y1="11.3" x2="4.2" y2="12.7" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
@@ -1900,7 +2459,7 @@
       </div>
     </section>
 
-    <!-- Bottom Sheet 2: Select Model (Top-to-Bottom exact hierarchy + flush top/bottom rounding) -->
+    <!-- Bottom Sheet 2: Select Model -->
     <section class="bottom-sheet model-sheet" id="modelSheet" role="dialog" aria-modal="true" aria-labelledby="modelSheetTitle" aria-hidden="true">
       <div class="sheet-handle-zone" id="modelHandleZone">
         <span class="sheet-handle"></span>
@@ -1923,7 +2482,6 @@
 
       <div class="sheet-scroll-body">
         <div class="model-list-card" id="modelListCard" dir="rtl">
-          <!-- 1. Neux Max 5.1 (Requires Ultra) -->
           <button class="model-row" data-model="Neux Max 5.1" data-tier="Ultra" type="button">
             <span class="model-row-info">
               <span class="model-row-top">
@@ -1939,7 +2497,6 @@
             </span>
           </button>
 
-          <!-- 2. Neux 4.7 Tetron (Requires Pro or Max) -->
           <button class="model-row" data-model="Neux 4.7 Tetron" data-tier="پیشرفته" type="button">
             <span class="model-row-info">
               <span class="model-row-top">
@@ -1955,7 +2512,6 @@
             </span>
           </button>
 
-          <!-- 3. Neux 4 Coler (Default Selected) -->
           <button class="model-row selected" data-model="Neux 4 Coler" data-tier="متوسط" type="button">
             <span class="model-row-info">
               <span class="model-row-top">
@@ -1970,7 +2526,6 @@
             </span>
           </button>
 
-          <!-- 4. Neux 3.8 Caler (Bottom / Fastest) -->
           <button class="model-row" data-model="Neux 3.8 Caler" data-tier="سریع" type="button">
             <span class="model-row-info">
               <span class="model-row-top">
@@ -1993,6 +2548,99 @@
       </div>
     </section>
 
+    <!-- Bottom Sheet 3: Voice Setup + In-Place Morphing Language Selector -->
+    <section class="bottom-sheet voice-sheet" id="voiceSetupSheet" role="dialog" aria-modal="true" aria-labelledby="voiceSetupTitle" aria-hidden="true">
+      <div class="sheet-handle-zone" id="voiceHandleZone">
+        <span class="sheet-handle"></span>
+      </div>
+
+      <header class="sheet-header">
+        <div class="sheet-close-wrap">
+          <button class="sheet-close-btn lg-surface" id="closeVoiceSetupBtn" type="button" aria-label="بستن یا بازگشت">
+            <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+              <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+              <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <h2 class="voice-header-title" id="voiceHeaderTitle" dir="rtl">انتخاب زبان</h2>
+
+        <div></div>
+      </header>
+
+      <div class="voice-stages-wrap">
+        <!-- Stage 1: Voice Onboarding Main -->
+        <div class="voice-stage voice-stage-main" id="voiceStageMain">
+          <div class="voice-hero" dir="rtl">
+            <div class="voice-mic-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="12" y1="17.4" x2="12" y2="20.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h2 class="voice-hero-title" id="voiceSetupTitle">
+              ارسال پیام به نیوکس با<br />صدای شما.
+            </h2>
+          </div>
+
+          <div class="voice-lang-card" dir="rtl">
+            <button class="voice-lang-row" id="dictationLangRow" type="button">
+              <span class="voice-lang-label">زبان تایپ صوتی</span>
+              <span class="voice-lang-value-wrap">
+                <span id="dictationLangLabel">خودکار</span>
+                <svg viewBox="0 0 16 16" class="voice-chevron-svg" aria-hidden="true">
+                  <path d="M4.5 6.2 L8 2.8 L11.5 6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4.5 9.8 L8 13.2 L11.5 9.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="sheet-divider"></div>
+
+            <button class="voice-lang-row" id="voiceLangRow" type="button">
+              <span class="voice-lang-label">زبان حالت صوتی</span>
+              <span class="voice-lang-value-wrap">
+                <span id="voiceLangLabel">فارسی</span>
+                <svg viewBox="0 0 16 16" class="voice-chevron-svg" aria-hidden="true">
+                  <path d="M4.5 6.2 L8 2.8 L11.5 6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4.5 9.8 L8 13.2 L11.5 9.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="voice-continue-wrap" dir="rtl">
+            <button class="attach-confirm-btn" id="voiceContinueBtn" type="button">ادامه</button>
+          </div>
+        </div>
+
+        <!-- Stage 2: In-Place Morphing Language Picker -->
+        <div class="voice-stage voice-stage-langs" id="voiceStageLangs">
+          <div class="lang-search-wrap" dir="rtl">
+            <div class="lang-search-pill lg-surface">
+              <svg viewBox="0 0 24 24" class="lang-search-icon" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9" />
+                <line x1="16" y1="16" x2="20.2" y2="20.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <input type="text" id="langSearchInput" class="lang-search-input" placeholder="جستجوی زبان (فارسی، English، عربی)..." />
+            </div>
+          </div>
+
+          <div class="lang-scroll-area">
+            <div class="lang-scroll-pane" id="dictationLangScroll" dir="rtl">
+              <div class="lang-list-card" id="dictationLangList"></div>
+            </div>
+
+            <div class="lang-scroll-pane" id="voiceLangScroll" dir="rtl" hidden>
+              <div class="lang-list-card" id="voiceLangList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <input type="file" id="galleryPicker" accept="image/*,video/*" multiple hidden />
     <input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden />
     <input type="file" id="filePicker" multiple hidden />
@@ -2008,7 +2656,7 @@
       <ul class="drawer-list" id="drawerList">
         <li><button class="drawer-item" type="button">ایده‌پردازی طراحی رابط کاربری</button></li>
         <li><button class="drawer-item" type="button">یادداشت‌های تایپوگرافی مینیمال</button></li>
-        <li><button class="drawer-item" type="button">فهرست مطالعه آخر هفته</button></li>
+        <li><button class="drawer-item" type="button">تنظیمات زبان صوت و گفتار</button></li>
       </ul>
     </aside>
 
@@ -2025,19 +2673,25 @@
     const moreChatBtn = document.getElementById("moreChatBtn");
     const chatMoreMenu = document.getElementById("chatMoreMenu");
     const moreNewChatBtn = document.getElementById("moreNewChatBtn");
+    const moreVoiceLangBtn = document.getElementById("moreVoiceLangBtn");
     const moreToggleGhostBtn = document.getElementById("moreToggleGhostBtn");
     const moreClearBtn = document.getElementById("moreClearBtn");
 
     const heroView = document.getElementById("heroView");
     const chatStream = document.getElementById("chatStream");
     const composerForm = document.getElementById("composerForm");
+    const composerScrollArea = document.getElementById("composerScrollArea");
+    const composerMedia = document.getElementById("composerMedia");
+    const taMirror = document.getElementById("taMirror");
     const chatInput = document.getElementById("chatInput");
     const attachBtn = document.getElementById("attachBtn");
     const modelPill = document.getElementById("modelPill");
     const modelPillName = document.getElementById("modelPillName");
     const modelPillTier = document.getElementById("modelPillTier");
-    const pendingBar = document.getElementById("pendingBar");
+    const voiceDotsWave = document.getElementById("voiceDotsWave");
     const micBtn = document.getElementById("micBtn");
+    const micIcon = document.getElementById("micIcon");
+    const stopIcon = document.getElementById("stopIcon");
     const actionBtn = document.getElementById("actionBtn");
     const waveIcon = document.getElementById("waveIcon");
     const sendIcon = document.getElementById("sendIcon");
@@ -2057,12 +2711,27 @@
     const attachConfirmWrap = document.getElementById("attachConfirmWrap");
     const attachConfirmBtn = document.getElementById("attachConfirmBtn");
 
-    // Select Model Sheet Elements
     const modelSheet = document.getElementById("modelSheet");
     const modelHandleZone = document.getElementById("modelHandleZone");
     const closeModelSheetBtn = document.getElementById("closeModelSheetBtn");
     const modelListCard = document.getElementById("modelListCard");
     const modelLearnMoreBtn = document.getElementById("modelLearnMoreBtn");
+
+    const voiceSetupSheet = document.getElementById("voiceSetupSheet");
+    const voiceHandleZone = document.getElementById("voiceHandleZone");
+    const closeVoiceSetupBtn = document.getElementById("closeVoiceSetupBtn");
+    const voiceHeaderTitle = document.getElementById("voiceHeaderTitle");
+    const dictationLangRow = document.getElementById("dictationLangRow");
+    const voiceLangRow = document.getElementById("voiceLangRow");
+    const dictationLangLabel = document.getElementById("dictationLangLabel");
+    const voiceLangLabel = document.getElementById("voiceLangLabel");
+    const voiceContinueBtn = document.getElementById("voiceContinueBtn");
+
+    const langSearchInput = document.getElementById("langSearchInput");
+    const dictationLangScroll = document.getElementById("dictationLangScroll");
+    const voiceLangScroll = document.getElementById("voiceLangScroll");
+    const dictationLangList = document.getElementById("dictationLangList");
+    const voiceLangList = document.getElementById("voiceLangList");
 
     const galleryPicker = document.getElementById("galleryPicker");
     const cameraPicker = document.getElementById("cameraPicker");
@@ -2074,9 +2743,14 @@
     const toast = document.getElementById("toast");
 
     let toastTimer = null;
-    let isVoiceListening = false;
+    let isRecordingBar = false;
     let isComposerExpanded = false;
     let activeBottomSheet = null;
+    let pendingVoiceTrigger = null;
+    let editingLangTarget = "dictation";
+    let closeHopTimer = null;
+    let preRecordText = "";
+
     const projectOptions = ["هیچ‌کدام", "طراحی اپ", "ایده‌های نیوکس", "پروژه‌ی شخصی"];
     let projectIndex = 0;
 
@@ -2114,41 +2788,571 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
-      }, 2100);
+      }, 2200);
     }
 
     /* ============================================================
-       Composer Expand / Collapse Morph (Image 6 <-> Image 7)
+       Build 32-Dot Live Equalizer Waveform (Image 12)
        ============================================================ */
-    function syncExpandedHeights() {
-      if (!isComposerExpanded) {
-        composerForm.style.removeProperty("--composer-h");
-        composerForm.style.removeProperty("--ta-h");
+    const WAVE_COUNT = 32;
+    const waveBars = [];
+    const waveLevels = new Float32Array(WAVE_COUNT);
+    const waveTargets = new Float32Array(WAVE_COUNT);
+
+    for (let i = 0; i < WAVE_COUNT; i++) {
+      const dot = document.createElement("span");
+      dot.className = "voice-dot-bar";
+      voiceDotsWave.appendChild(dot);
+      waveBars.push(dot);
+    }
+
+    let audioCtx = null;
+    let analyserNode = null;
+    let micStream = null;
+    let freqData = null;
+    let waveAnimId = null;
+    let speechPulseEnergy = 0;
+
+    function injectSpeechPulse(strength = 0.85) {
+      speechPulseEnergy = Math.max(speechPulseEnergy, strength);
+      // Create a natural multi-peak ripple across random active positions (like Image 12!)
+      const center = Math.floor(4 + Math.random() * (WAVE_COUNT - 8));
+      for (let i = 0; i < WAVE_COUNT; i++) {
+        const dist = Math.abs(i - center);
+        if (dist <= 3) {
+          const factor = (1 - dist / 4) * strength * (0.6 + Math.random() * 0.45);
+          waveTargets[i] = Math.max(waveTargets[i], factor);
+        }
+      }
+    }
+
+    async function startAudioVisualizer() {
+      // Optional real microphone FFT analyzer (safe fallback on iOS Safari if mic is held by SpeechRecognition)
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        runWaveAnimationLoop();
         return;
       }
-      chatInput.style.height = "auto";
-      const scrollH = Math.max(40, Math.min(108, chatInput.scrollHeight));
-      chatInput.style.height = "";
-      composerForm.style.setProperty("--ta-h", `${scrollH}px`);
-      composerForm.style.setProperty("--composer-h", `${scrollH + 68}px`);
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (!isIOS) {
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+            const src = audioCtx.createMediaStreamSource(micStream);
+            analyserNode = audioCtx.createAnalyser();
+            analyserNode.fftSize = 128;
+            analyserNode.smoothingTimeConstant = 0.72;
+            src.connect(analyserNode);
+            freqData = new Uint8Array(analyserNode.frequencyBinCount);
+          }
+        } catch (_) {
+          // Graceful fallback to speech-event reactive wave
+        }
+      }
+      runWaveAnimationLoop();
+    }
+
+    function stopAudioVisualizer() {
+      if (waveAnimId) {
+        cancelAnimationFrame(waveAnimId);
+        waveAnimId = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (_) {}
+        audioCtx = null;
+      }
+      analyserNode = null;
+      freqData = null;
+      speechPulseEnergy = 0;
+      for (let i = 0; i < WAVE_COUNT; i++) {
+        waveLevels[i] = 0;
+        waveTargets[i] = 0;
+        waveBars[i].style.height = "2.6px";
+        waveBars[i].classList.remove("active");
+      }
+    }
+
+    function runWaveAnimationLoop() {
+      if (!isRecordingBar) return;
+
+      if (analyserNode && freqData) {
+        analyserNode.getByteFrequencyData(freqData);
+        for (let i = 0; i < WAVE_COUNT; i++) {
+          const bin = Math.min(freqData.length - 1, Math.floor((i / WAVE_COUNT) * (freqData.length * 0.65)) + 1);
+          const norm = Math.max(0, (freqData[bin] - 18) / 200);
+          waveTargets[i] = Math.max(waveTargets[i] * 0.7, Math.min(1, norm));
+        }
+      } else {
+        // Decay synthetic speech pulses smoothly
+        speechPulseEnergy *= 0.92;
+        if (speechPulseEnergy > 0.15 && Math.random() < 0.35) {
+          injectSpeechPulse(speechPulseEnergy * (0.7 + Math.random() * 0.4));
+        }
+      }
+
+      for (let i = 0; i < WAVE_COUNT; i++) {
+        waveLevels[i] += (waveTargets[i] - waveLevels[i]) * 0.32;
+        waveTargets[i] *= 0.86;
+        const h = 2.6 + waveLevels[i] * 17.5; // 2.6px dot -> up to 20px bar!
+        waveBars[i].style.height = `${h.toFixed(1)}px`;
+        waveBars[i].classList.toggle("active", h > 4.2);
+      }
+
+      waveAnimId = requestAnimationFrame(runWaveAnimationLoop);
+    }
+
+    /* ============================================================
+       Complete Google Cloud / Web Speech Recognition Language Catalog
+       ============================================================ */
+    const GOOGLE_SPEECH_LANGUAGES = [
+      { code: "auto", label: "خودکار", native: "Auto-detect (تشخیص هوشمند)" },
+      { code: "fa-IR", label: "فارسی", native: "Persian (Iran) · fa-IR" },
+      { code: "en-US", label: "انگلیسی (آمریکا)", native: "English (United States) · en-US" },
+      { code: "en-GB", label: "انگلیسی (بریتانیا)", native: "English (United Kingdom) · en-GB" },
+      { code: "en-AU", label: "انگلیسی (استرالیا)", native: "English (Australia) · en-AU" },
+      { code: "en-CA", label: "انگلیسی (کانادا)", native: "English (Canada) · en-CA" },
+      { code: "en-IN", label: "انگلیسی (هند)", native: "English (India) · en-IN" },
+      { code: "ar-SA", label: "عربی (عربستان)", native: "العربية (السعودية) · ar-SA" },
+      { code: "ar-AE", label: "عربی (امارات)", native: "العربية (الإمارات) · ar-AE" },
+      { code: "ar-IQ", label: "عربی (عراق)", native: "العربية (العراق) · ar-IQ" },
+      { code: "ar-EG", label: "عربی (مصر)", native: "العربية (مصر) · ar-EG" },
+      { code: "ar-LB", label: "عربی (لبنان)", native: "العربية (لبنان) · ar-LB" },
+      { code: "ar-JO", label: "عربی (اردن)", native: "العربية (الأردن) · ar-JO" },
+      { code: "ar-KW", label: "عربی (کویت)", native: "العربية (الكويت) · ar-KW" },
+      { code: "ar-QA", label: "عربی (قطر)", native: "العربية (قطر) · ar-QA" },
+      { code: "ar-MA", label: "عربی (مراکش)", native: "العربية (المغرب) · ar-MA" },
+      { code: "tr-TR", label: "ترکی استانبولی", native: "Türkçe (Türkiye) · tr-TR" },
+      { code: "az-AZ", label: "ترکی آذربایجانی", native: "Azərbaycan dili · az-AZ" },
+      { code: "ur-PK", label: "اردو (پاکستان)", native: "اردو (پاکستان) · ur-PK" },
+      { code: "ur-IN", label: "اردو (هند)", native: "اردو (بھارت) · ur-IN" },
+      { code: "hi-IN", label: "هندی", native: "हिन्दी · hi-IN" },
+      { code: "de-DE", label: "آلمانی", native: "Deutsch (Deutschland) · de-DE" },
+      { code: "de-AT", label: "آلمانی (اتریش)", native: "Deutsch (Österreich) · de-AT" },
+      { code: "de-CH", label: "آلمانی (سوئیس)", native: "Deutsch (Schweiz) · de-CH" },
+      { code: "fr-FR", label: "فرانسوی", native: "Français (France) · fr-FR" },
+      { code: "fr-CA", label: "فرانسوی (کانادا)", native: "Français (Canada) · fr-CA" },
+      { code: "es-ES", label: "اسپانیایی (اسپانیا)", native: "Español (España) · es-ES" },
+      { code: "es-MX", label: "اسپانیایی (مکزیک)", native: "Español (México) · es-MX" },
+      { code: "es-AR", label: "اسپانیایی (آرژانتین)", native: "Español (Argentina) · es-AR" },
+      { code: "it-IT", label: "ایتالیایی", native: "Italiano · it-IT" },
+      { code: "pt-BR", label: "پرتغالی (برزیل)", native: "Português (Brasil) · pt-BR" },
+      { code: "pt-PT", label: "پرتغالی (پرتغال)", native: "Português (Portugal) · pt-PT" },
+      { code: "ru-RU", label: "روسی", native: "Русский · ru-RU" },
+      { code: "zh-CN", label: "چینی (ساده‌شده)", native: "中文 (简体) · zh-CN" },
+      { code: "zh-TW", label: "چینی (سنتی)", native: "中文 (繁體) · zh-TW" },
+      { code: "yue-Hant-HK", label: "چینی کانتونی", native: "廣東話 · yue-HK" },
+      { code: "ja-JP", label: "ژاپنی", native: "日本語 · ja-JP" },
+      { code: "ko-KR", label: "کره‌ای", native: "한국어 · ko-KR" },
+      { code: "nl-NL", label: "هلندی", native: "Nederlands · nl-NL" },
+      { code: "sv-SE", label: "سوئدی", native: "Svenska · sv-SE" },
+      { code: "nb-NO", label: "نروژی", native: "Norsk bokmål · nb-NO" },
+      { code: "da-DK", label: "دانمارکی", native: "Dansk · da-DK" },
+      { code: "fi-FI", label: "فنلاندی", native: "Suomi · fi-FI" },
+      { code: "pl-PL", label: "لهستانی", native: "Polski · pl-PL" },
+      { code: "cs-CZ", label: "چک", native: "Čeština · cs-CZ" },
+      { code: "sk-SK", label: "اسلواکی", native: "Slovenčina · sk-SK" },
+      { code: "el-GR", label: "یونانی", native: "Ελληνικά · el-GR" },
+      { code: "he-IL", label: "عبری", native: "עברית · he-IL" },
+      { code: "uk-UA", label: "اوکراینی", native: "Українська · uk-UA" },
+      { code: "ro-RO", label: "رومانیایی", native: "Română · ro-RO" },
+      { code: "hu-HU", label: "مجاری", native: "Magyar · hu-HU" },
+      { code: "bg-BG", label: "بلغاری", native: "Български · bg-BG" },
+      { code: "hr-HR", label: "کرواتی", native: "Hrvatski · hr-HR" },
+      { code: "sr-RS", label: "صربی", native: "Српски · sr-RS" },
+      { code: "sl-SI", label: "اسلوونیایی", native: "Slovenščina · sl-SI" },
+      { code: "hy-AM", label: "ارمنی", native: "Հայերեն · hy-AM" },
+      { code: "ka-GE", label: "گرجی", native: "ქართული · ka-GE" },
+      { code: "uz-UZ", label: "ازبکی", native: "Oʻzbek · uz-UZ" },
+      { code: "kk-KZ", label: "قزاقی", native: "Қазақ тілі · kk-KZ" },
+      { code: "bn-BD", label: "بنگالی (بنگلادش)", native: "বাংলা · bn-BD" },
+      { code: "bn-IN", label: "بنگالی (هند)", native: "বাংলা (ভারত) · bn-IN" },
+      { code: "ta-IN", label: "تامیلی", native: "தமிழ் · ta-IN" },
+      { code: "te-IN", label: "تلوگو", native: "తెలుగు · te-IN" },
+      { code: "mr-IN", label: "مراتی", native: "मराठी · mr-IN" },
+      { code: "gu-IN", label: "گجراتی", native: "ગુજરાતી · gu-IN" },
+      { code: "pa-Guru-IN", label: "پنجابی", native: "ਪੰਜਾਬੀ · pa-IN" },
+      { code: "th-TH", label: "تایلندی", native: "ไทย · th-TH" },
+      { code: "vi-VN", label: "ویتنامی", native: "Tiếng Việt · vi-VN" },
+      { code: "id-ID", label: "اندونزیایی", native: "Bahasa Indonesia · id-ID" },
+      { code: "ms-MY", label: "مالایی", native: "Bahasa Melayu · ms-MY" },
+      { code: "fil-PH", label: "فیلیپینی", native: "Filipino · fil-PH" },
+      { code: "sw-KE", label: "سواحیلی", native: "Kiswahili · sw-KE" },
+      { code: "af-ZA", label: "آفریکانس", native: "Afrikaans · af-ZA" },
+      { code: "am-ET", label: "امهری", native: "አማርኛ · am-ET" },
+      { code: "is-IS", label: "ایسلندی", native: "Íslenska · is-IS" },
+      { code: "ca-ES", label: "کاتالان", native: "Català · ca-ES" },
+      { code: "eu-ES", label: "باسکی", native: "Euskara · eu-ES" },
+      { code: "gl-ES", label: "گالیسی", native: "Galego · gl-ES" },
+      { code: "lt-LT", label: "لیتوانیایی", native: "Lietuvių · lt-LT" },
+      { code: "lv-LV", label: "لتونیایی", native: "Latviešu · lv-LV" },
+      { code: "et-EE", label: "استونیایی", native: "Eesti · et-EE" },
+    ];
+
+    const VOICE_SETUP_KEY = "niux_voice_setup_done";
+    const DICT_LANG_KEY = "niux_dictation_lang";
+    const VOICE_LANG_KEY = "niux_voice_mode_lang";
+
+    let voiceSetupDone = false;
+    let dictationLangCode = "auto";
+    let voiceLangCode = "fa-IR";
+
+    try {
+      voiceSetupDone = localStorage.getItem(VOICE_SETUP_KEY) === "1";
+      dictationLangCode = localStorage.getItem(DICT_LANG_KEY) || "auto";
+      voiceLangCode = localStorage.getItem(VOICE_LANG_KEY) || "fa-IR";
+    } catch (_) {}
+
+    function findLangObj(code) {
+      return GOOGLE_SPEECH_LANGUAGES.find((l) => l.code === code) || GOOGLE_SPEECH_LANGUAGES[0];
+    }
+
+    function syncVoiceLabels() {
+      dictationLangLabel.textContent = findLangObj(dictationLangCode).label;
+      voiceLangLabel.textContent = findLangObj(voiceLangCode).label;
+    }
+
+    syncVoiceLabels();
+
+    /* ============================================================
+       Dual Independent Language Lists & In-Place Morph
+       ============================================================ */
+    function buildLanguageList(target, containerEl, query = "") {
+      const q = query.trim().toLowerCase();
+      const currentCode = target === "dictation" ? dictationLangCode : voiceLangCode;
+      const source = target === "dictation"
+        ? GOOGLE_SPEECH_LANGUAGES
+        : GOOGLE_SPEECH_LANGUAGES.filter((l) => l.code !== "auto");
+
+      const filtered = q
+        ? source.filter(
+            (l) =>
+              l.label.toLowerCase().includes(q) ||
+              l.native.toLowerCase().includes(q) ||
+              l.code.toLowerCase().includes(q)
+          )
+        : source;
+
+      containerEl.innerHTML = "";
+      if (filtered.length === 0) {
+        containerEl.innerHTML =
+          `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13.5px">زبانی با این نام پیدا نشد</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach((item) => {
+        const isSel = item.code === currentCode;
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = `lang-option-row${isSel ? " selected" : ""}`;
+        row.innerHTML = `
+          <span class="lang-option-main">
+            <span class="lang-option-fa">${item.label}</span>
+            <span class="lang-option-native" dir="ltr">${item.native}</span>
+          </span>
+          <svg viewBox="0 0 24 24" class="lang-option-check" aria-hidden="true">
+            <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        `;
+        row.addEventListener("click", () => {
+          if (target === "dictation") {
+            dictationLangCode = item.code;
+            try { localStorage.setItem(DICT_LANG_KEY, item.code); } catch (_) {}
+          } else {
+            voiceLangCode = item.code;
+            try { localStorage.setItem(VOICE_LANG_KEY, item.code); } catch (_) {}
+          }
+          syncVoiceLabels();
+          containerEl.querySelectorAll(".lang-option-row").forEach((r) => r.classList.remove("selected"));
+          row.classList.add("selected");
+          setTimeout(() => {
+            voiceSetupSheet.classList.remove("showing-langs");
+          }, 130);
+        });
+        frag.appendChild(row);
+      });
+      containerEl.appendChild(frag);
+    }
+
+    buildLanguageList("dictation", dictationLangList);
+    buildLanguageList("voice", voiceLangList);
+
+    function enterLanguageStage(target) {
+      editingLangTarget = target;
+      voiceHeaderTitle.textContent =
+        target === "dictation" ? "انتخاب زبان تایپ صوتی" : "انتخاب زبان حالت صوتی";
+
+      const isDict = target === "dictation";
+      dictationLangScroll.hidden = !isDict;
+      voiceLangScroll.hidden = isDict;
+
+      langSearchInput.value = "";
+      buildLanguageList(target, isDict ? dictationLangList : voiceLangList, "");
+
+      voiceSetupSheet.classList.add("showing-langs");
+    }
+
+    langSearchInput.addEventListener("input", () => {
+      const container = editingLangTarget === "dictation" ? dictationLangList : voiceLangList;
+      buildLanguageList(editingLangTarget, container, langSearchInput.value);
+    });
+
+    dictationLangRow.addEventListener("click", () => enterLanguageStage("dictation"));
+    voiceLangRow.addEventListener("click", () => enterLanguageStage("voice"));
+
+    function closeVoiceSetupWithHop() {
+      clearTimeout(closeHopTimer);
+      pendingVoiceTrigger = null;
+      sheetBackdrop.classList.remove("open");
+      voiceSetupSheet.classList.remove("open", "dragging");
+      voiceSetupSheet.classList.add("closing-hop");
+      voiceSetupSheet.setAttribute("aria-hidden", "true");
+      activeBottomSheet = null;
+      closeHopTimer = setTimeout(() => {
+        voiceSetupSheet.classList.remove("closing-hop", "showing-langs");
+        voiceSetupSheet.style.transform = "";
+      }, 490);
+    }
+
+    closeVoiceSetupBtn.addEventListener("click", () => {
+      if (voiceSetupSheet.classList.contains("showing-langs")) {
+        voiceSetupSheet.classList.remove("showing-langs");
+        return;
+      }
+      closeVoiceSetupWithHop();
+    });
+
+    /* ============================================================
+       Real Google Speech-to-Text + Image 12 Recording Bar
+       ============================================================ */
+    const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let recognition = null;
+    let baseTextBeforeDictate = "";
+
+    function resolveSpeechLangCode(triggerMode) {
+      const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
+      if (chosen && chosen !== "auto") return chosen;
+      if (voiceLangCode && voiceLangCode !== "auto") return voiceLangCode;
+      const nav = (navigator.language || "").trim();
+      if (nav.toLowerCase().startsWith("fa")) return "fa-IR";
+      return nav || "fa-IR";
+    }
+
+    function stopRecordingMode(discardDraft = false) {
+      isRecordingBar = false;
+      isDictating = false;
+      composerForm.classList.remove("is-recording");
+      stopAudioVisualizer();
+
+      if (recognition) {
+        try {
+          recognition.onend = null;
+          recognition.stop();
+        } catch (_) {}
+        recognition = null;
+      }
+
+      if (discardDraft) {
+        chatInput.value = preRecordText;
+        if (chatInput.value.trim().length === 0 && !hasAttachments()) {
+          collapseComposer();
+        }
+      } else {
+        // Keep dictated text & leave composer expanded if there is text
+        if (chatInput.value.trim().length > 0 || hasAttachments()) {
+          isComposerExpanded = true;
+        }
+      }
+
+      updateActionButton();
+      layoutComposer();
+    }
+
+    function startRecordingMode(triggerMode = "voice") {
+      if (isRecordingBar) {
+        stopRecordingMode(false);
+        return;
+      }
+
+      preRecordText = chatInput.value;
+      baseTextBeforeDictate = chatInput.value.trimEnd();
+
+      isRecordingBar = true;
+      isComposerExpanded = true;
+      composerForm.classList.add("is-recording", "expanded");
+      updateActionButton();
+      layoutComposer();
+      startAudioVisualizer();
+
+      if (!SpeechRecClass) {
+        showToast("در حال ضبط صدا (تبدیل خودکار متن در این مرورگر پشتیبانی نمی‌شود)");
+        return;
+      }
+
+      try {
+        const lang = resolveSpeechLangCode(triggerMode);
+        recognition = new SpeechRecClass();
+        recognition.lang = lang;
+        recognition.interimResults = true;
+        recognition.continuous = true;
+        isDictating = true;
+
+        recognition.onsoundstart = () => injectSpeechPulse(0.75);
+        recognition.onspeechstart = () => injectSpeechPulse(0.95);
+
+        recognition.onresult = (event) => {
+          injectSpeechPulse(0.9);
+          let finalPart = "";
+          let interimPart = "";
+          for (let i = 0; i < event.results.length; i++) {
+            const transcript = event.results[i][0]?.transcript || "";
+            if (event.results[i].isFinal) {
+              finalPart += transcript;
+            } else {
+              interimPart += transcript;
+            }
+          }
+          const spoken = (finalPart + interimPart).replace(/  +/g, " ").trimStart();
+          chatInput.value = baseTextBeforeDictate
+            ? `${baseTextBeforeDictate} ${spoken}`
+            : spoken;
+          updateActionButton();
+          layoutComposer();
+        };
+
+        recognition.onerror = (event) => {
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            showToast("لطفاً دسترسی میکروفون را مجاز کنید");
+            stopRecordingMode(false);
+          } else if (event.error !== "aborted" && event.error !== "no-speech") {
+            showToast("خطا در تشخیص گفتار");
+          }
+        };
+
+        recognition.onend = () => {
+          // Keep recording bar smoothly active until user taps Stop / Send / Cancel,
+          // or auto-restart if still recording on Chrome!
+          if (isRecordingBar) {
+            baseTextBeforeDictate = chatInput.value.trimEnd();
+            try {
+              recognition.start();
+            } catch (_) {
+              isDictating = false;
+            }
+          }
+        };
+
+        recognition.start();
+      } catch (_) {
+        showToast("خطا در فعال‌سازی میکروفون");
+      }
+    }
+
+    voiceContinueBtn.addEventListener("click", () => {
+      voiceSetupDone = true;
+      try {
+        localStorage.setItem(VOICE_SETUP_KEY, "1");
+        localStorage.setItem(DICT_LANG_KEY, dictationLangCode);
+        localStorage.setItem(VOICE_LANG_KEY, voiceLangCode);
+      } catch (_) {}
+
+      const trigger = pendingVoiceTrigger || "voice";
+      pendingVoiceTrigger = null;
+      closeAllSheets();
+
+      // Immediately morph composer bar to Image 12 Recording Bar & start live Speech-to-Text!
+      startRecordingMode(trigger);
+    });
+
+    /* ============================================================
+       Unified Scrollable Composer Layout Engine
+       ============================================================ */
+    function hasAttachments() {
+      return selectionOrder.length > 0 || pendingFiles.length > 0;
+    }
+
+    function updateTopFade() {
+      const scrolled = composerScrollArea.scrollTop > 3;
+      composerForm.classList.toggle("has-top-fade", scrolled);
+    }
+
+    composerScrollArea.addEventListener("scroll", updateTopFade);
+
+    composerScrollArea.addEventListener("click", (e) => {
+      if (!e.target.closest(".composer-media-card, .composer-file-card, .composer-media-remove")) {
+        chatInput.focus();
+      }
+    });
+
+    function layoutComposer() {
+      const mediaActive = hasAttachments();
+      composerForm.classList.toggle("has-media", mediaActive);
+
+      if (!isComposerExpanded && !mediaActive && !isRecordingBar) {
+        composerForm.classList.remove("expanded", "has-top-fade");
+        composerForm.style.setProperty("--composer-h", "56px");
+        composerForm.style.setProperty("--sa-top", "10px");
+        composerForm.style.setProperty("--sa-left", "54px");
+        composerForm.style.setProperty("--sa-right", "98px");
+        composerForm.style.setProperty("--sa-h", "36px");
+        composerForm.style.setProperty("--ta-h", "36px");
+        composerScrollArea.scrollTop = 0;
+        return;
+      }
+
+      if (isComposerExpanded || isRecordingBar) {
+        composerForm.classList.add("expanded");
+      }
+
+      taMirror.textContent = chatInput.value.length > 0 ? chatInput.value + "\u200b" : " ";
+      const rawTextH = taMirror.offsetHeight;
+      const minTextH = mediaActive && chatInput.value.length === 0 ? 32 : 38;
+      const taH = Math.max(minTextH, rawTextH);
+
+      const mediaBlockH = mediaActive ? 90 : 0;
+      const contentH = mediaBlockH + taH;
+
+      const fiveLineTextMax = 126;
+      const maxScrollH = Math.min(
+        mediaBlockH + fiveLineTextMax,
+        Math.round(window.innerHeight * 0.44)
+      );
+      const scrollH = Math.min(contentH, Math.max(mediaBlockH + 40, maxScrollH));
+      const totalBoxH = scrollH + 66;
+
+      composerForm.style.setProperty("--sa-top", "10px");
+      composerForm.style.setProperty("--sa-left", "10px");
+      composerForm.style.setProperty("--sa-right", "10px");
+      composerForm.style.setProperty("--ta-h", `${taH}px`);
+      composerForm.style.setProperty("--sa-h", `${scrollH}px`);
+      composerForm.style.setProperty("--composer-h", `${totalBoxH}px`);
+
+      if (contentH > scrollH) {
+        requestAnimationFrame(() => {
+          composerScrollArea.scrollTop = composerScrollArea.scrollHeight;
+          updateTopFade();
+        });
+      } else {
+        composerScrollArea.scrollTop = 0;
+        updateTopFade();
+      }
     }
 
     function expandComposer() {
-      if (isComposerExpanded) return;
-      isComposerExpanded = true;
-      composerForm.classList.remove("collapsing");
-      composerForm.classList.add("expanded");
-      syncExpandedHeights();
+      if (!isComposerExpanded) {
+        isComposerExpanded = true;
+      }
+      layoutComposer();
     }
 
     function collapseComposer() {
-      if (!isComposerExpanded) return;
       isComposerExpanded = false;
-      composerForm.classList.remove("expanded");
-      composerForm.classList.add("collapsing");
-      composerForm.style.removeProperty("--composer-h");
-      composerForm.style.removeProperty("--ta-h");
-      setTimeout(() => composerForm.classList.remove("collapsing"), 440);
+      layoutComposer();
     }
 
     chatInput.addEventListener("focus", expandComposer);
@@ -2158,23 +3362,26 @@
       if (!isComposerExpanded && chatInput.value.length > 0) {
         expandComposer();
       } else {
-        syncExpandedHeights();
+        layoutComposer();
       }
     });
 
+    window.addEventListener("resize", layoutComposer);
+
     chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         sendMessage(chatInput.value);
       }
     });
 
     document.addEventListener("pointerdown", (e) => {
-      if (!isComposerExpanded) return;
+      if (!isComposerExpanded || isRecordingBar) return;
       const clickedInside =
         composerForm.contains(e.target) ||
         modelSheet.contains(e.target) ||
         addSheet.contains(e.target) ||
+        voiceSetupSheet.contains(e.target) ||
         sheetBackdrop.contains(e.target);
       if (!clickedInside && chatInput.value.trim().length === 0) {
         chatInput.blur();
@@ -2346,6 +3553,12 @@
       showToast("گفتگوی جدید");
     });
 
+    moreVoiceLangBtn.addEventListener("click", () => {
+      chatMoreMenu.hidden = true;
+      pendingVoiceTrigger = null;
+      openBottomSheet(voiceSetupSheet, "voiceSetup");
+    });
+
     moreToggleGhostBtn.addEventListener("click", () => {
       chatMoreMenu.hidden = true;
       toggleGhostMode();
@@ -2358,7 +3571,7 @@
     });
 
     /* ============================================================
-       Real User Gallery Strip Rendering
+       Real User Gallery Strip & In-Box Composer Media Strip
        ============================================================ */
     function getSelectedGalleryItems() {
       return selectionOrder
@@ -2379,8 +3592,9 @@
       }
       renderGalleryStrip();
       updateSheetBottomAction();
-      renderPendingBar();
+      renderComposerMedia();
       updateActionButton();
+      layoutComposer();
     }
 
     function renderGalleryStrip() {
@@ -2424,70 +3638,92 @@
       }
     }, { passive: false });
 
-    function renderPendingBar() {
+    composerMedia.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        composerMedia.scrollLeft -= e.deltaY;
+      }
+    }, { passive: false });
+
+    function renderComposerMedia() {
       const selectedPhotos = getSelectedGalleryItems();
-      const total = selectedPhotos.length + pendingFiles.length;
-      pendingBar.hidden = total === 0;
-      pendingBar.innerHTML = "";
+      composerMedia.innerHTML = "";
+
+      const closeIconSvg = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        </svg>
+      `;
 
       selectedPhotos.forEach((item) => {
-        const wrap = document.createElement("div");
-        wrap.className = "pending-thumb-wrap";
-        wrap.innerHTML = `
-          <img class="pending-thumb" src="${item.src}" alt="" />
-          <button type="button" class="pending-remove" aria-label="حذف">×</button>
+        const card = document.createElement("div");
+        card.className = "composer-media-card";
+        card.innerHTML = `
+          <img src="${item.src}" alt="" />
+          <button type="button" class="composer-media-remove" aria-label="حذف تصویر">${closeIconSvg}</button>
         `;
-        wrap.querySelector(".pending-remove").addEventListener("click", () => {
+        card.querySelector(".composer-media-remove").addEventListener("click", (e) => {
+          e.stopPropagation();
           const idx = selectionOrder.indexOf(item.id);
           if (idx !== -1) selectionOrder.splice(idx, 1);
           renderGalleryStrip();
           updateSheetBottomAction();
-          renderPendingBar();
+          renderComposerMedia();
           updateActionButton();
+          layoutComposer();
         });
-        pendingBar.appendChild(wrap);
+        composerMedia.appendChild(card);
       });
 
       pendingFiles.forEach((file, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "pending-file-pill";
-        chip.innerHTML = `
-          <span>📎</span>
-          <span class="pending-file-name"></span>
-          <button type="button" style="border:none;background:none;color:inherit;cursor:pointer;padding:0;font-weight:700" aria-label="حذف">×</button>
+        const card = document.createElement("div");
+        card.className = "composer-file-card";
+        card.innerHTML = `
+          <span style="font-size:18px">📎</span>
+          <span class="composer-file-name"></span>
+          <button type="button" class="composer-media-remove" aria-label="حذف فایل">${closeIconSvg}</button>
         `;
-        chip.querySelector(".pending-file-name").textContent = file.name;
-        chip.querySelector("button").addEventListener("click", () => {
+        card.querySelector(".composer-file-name").textContent = file.name;
+        card.querySelector(".composer-media-remove").addEventListener("click", (e) => {
+          e.stopPropagation();
           pendingFiles.splice(idx, 1);
-          renderPendingBar();
+          renderComposerMedia();
           updateActionButton();
+          layoutComposer();
         });
-        pendingBar.appendChild(chip);
+        composerMedia.appendChild(card);
       });
     }
 
     renderGalleryStrip();
     updateSheetBottomAction();
+    layoutComposer();
     loadSavedGalleryFromDB();
 
     /* ============================================================
-       Bottom Sheet Engine (Add-to-Chat + Select Model Sheet)
+       Bottom Sheet Engine (Add, Model, Voice Setup)
        ============================================================ */
     function openBottomSheet(sheetEl, kind) {
+      clearTimeout(closeHopTimer);
       if (activeBottomSheet && activeBottomSheet !== kind) {
         closeAllSheets(false);
       }
       activeBottomSheet = kind;
       if (kind === "add") updateSheetBottomAction();
+      if (kind === "voiceSetup") {
+        sheetEl.classList.remove("closing-hop", "showing-langs");
+        sheetEl.style.transform = "";
+      }
       sheetBackdrop.classList.add("open");
       sheetEl.classList.add("open");
       sheetEl.setAttribute("aria-hidden", "false");
     }
 
     function closeAllSheets(hideBackdrop = true) {
-      [addSheet, modelSheet].forEach((s) => {
+      [addSheet, modelSheet, voiceSetupSheet].forEach((s) => {
         s.style.transform = "";
-        s.classList.remove("dragging", "open");
+        s.classList.remove("dragging", "open", "closing-hop", "showing-langs");
         s.setAttribute("aria-hidden", "true");
       });
       if (hideBackdrop) {
@@ -2532,8 +3768,18 @@
 
     enableSheetDrag(addSheet, sheetHandleZone);
     enableSheetDrag(modelSheet, modelHandleZone);
+    enableSheetDrag(voiceSetupSheet, voiceHandleZone);
 
-    attachBtn.addEventListener("click", () => openBottomSheet(addSheet, "add"));
+    attachBtn.addEventListener("click", () => {
+      if (isRecordingBar) {
+        // "+" rotated into "×" -> Cancel recording & restore previous text!
+        stopRecordingMode(true);
+        showToast("ضبط صدا لغو شد");
+        return;
+      }
+      openBottomSheet(addSheet, "add");
+    });
+
     closeSheetBtn.addEventListener("click", () => closeAllSheets());
 
     modelPill.addEventListener("click", (e) => {
@@ -2541,7 +3787,13 @@
       openBottomSheet(modelSheet, "model");
     });
     closeModelSheetBtn.addEventListener("click", () => closeAllSheets());
-    sheetBackdrop.addEventListener("click", () => closeAllSheets());
+    sheetBackdrop.addEventListener("click", () => {
+      if (activeBottomSheet === "voiceSetup" && !voiceSetupSheet.classList.contains("showing-langs")) {
+        closeVoiceSetupWithHop();
+      } else {
+        closeAllSheets();
+      }
+    });
 
     modelListCard.addEventListener("click", (e) => {
       const row = e.target.closest(".model-row");
@@ -2601,8 +3853,9 @@
     filesRowBtn.addEventListener("click", () => filePicker.click());
 
     attachConfirmBtn.addEventListener("click", () => {
-      renderPendingBar();
+      renderComposerMedia();
       updateActionButton();
+      layoutComposer();
       closeAllSheets();
       showToast(`${toPersianDigits(selectionOrder.length)} تصویر پیوست شد`);
     });
@@ -2696,8 +3949,9 @@
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       files.forEach((f) => pendingFiles.push(f));
-      renderPendingBar();
+      renderComposerMedia();
       updateActionButton();
+      layoutComposer();
       closeAllSheets();
       showToast(`${toPersianDigits(files.length)} فایل پیوست شد`);
       e.target.value = "";
@@ -2710,23 +3964,42 @@
     });
 
     /* ============================================================
-       Chat Composer & Messaging
+       Chat Composer, Messaging & Voice Action Buttons
        ============================================================ */
     function updateActionButton() {
       const hasContent =
         chatInput.value.trim().length > 0 ||
         selectionOrder.length > 0 ||
         pendingFiles.length > 0;
-      waveIcon.hidden = hasContent;
-      sendIcon.hidden = !hasContent;
-      actionBtn.setAttribute("aria-label", hasContent ? "ارسال پیام" : "حالت صوتی");
+
+      // Update left "+" / "×" aria-label
+      attachBtn.setAttribute("aria-label", isRecordingBar ? "لغو ضبط صدا" : "افزودن پیوست");
+
+      // Update mic <-> stop rounded square icon
+      micIcon.hidden = isRecordingBar;
+      stopIcon.hidden = !isRecordingBar;
+      micBtn.setAttribute("aria-label", isRecordingBar ? "توقف ضبط" : "تبدیل صدا به متن");
+
+      // Right button shows Coral Send arrow if recording OR has content
+      const showSend = isRecordingBar || hasContent;
+      waveIcon.hidden = showSend;
+      sendIcon.hidden = !showSend;
+      actionBtn.classList.toggle("is-send", showSend);
+      actionBtn.classList.toggle("solid-black", !showSend);
+      actionBtn.setAttribute("aria-label", showSend ? "ارسال پیام" : "حالت صوتی");
     }
 
     function sendMessage(text) {
+      if (isRecordingBar) {
+        stopRecordingMode(false);
+      }
       const clean = text.trim();
       const chosenPhotos = getSelectedGalleryItems();
       const chosenFiles = [...pendingFiles];
-      if (!clean && chosenPhotos.length === 0 && chosenFiles.length === 0) return;
+      if (!clean && chosenPhotos.length === 0 && chosenFiles.length === 0) {
+        showToast("پیامی برای ارسال ثبت نشد");
+        return;
+      }
 
       heroView.hidden = true;
       chatStream.hidden = false;
@@ -2769,12 +4042,12 @@
 
       chatInput.value = "";
       chatInput.blur();
-      collapseComposer();
       selectionOrder = [];
       pendingFiles = [];
       renderGalleryStrip();
       updateSheetBottomAction();
-      renderPendingBar();
+      renderComposerMedia();
+      collapseComposer();
       updateActionButton();
 
       setTimeout(() => {
@@ -2805,19 +4078,30 @@
         chatInput.value.trim().length > 0 ||
         selectionOrder.length > 0 ||
         pendingFiles.length > 0;
-      if (hasContent) {
+      if (isRecordingBar || hasContent) {
         sendMessage(chatInput.value);
         return;
       }
-      isVoiceListening = !isVoiceListening;
-      actionBtn.classList.toggle("recording", isVoiceListening);
-      showToast(isVoiceListening ? "حالت صوتی در حال شنیدن..." : "حالت صوتی متوقف شد");
+      if (!voiceSetupDone) {
+        pendingVoiceTrigger = "voice";
+        openBottomSheet(voiceSetupSheet, "voiceSetup");
+        return;
+      }
+      startRecordingMode("voice");
     });
 
     micBtn.addEventListener("click", () => {
-      micBtn.classList.toggle("recording");
-      const active = micBtn.classList.contains("recording");
-      showToast(active ? "برای تبدیل گفتار صحبت کن..." : "تبدیل گفتار متوقف شد");
+      if (isRecordingBar) {
+        // Stop square tapped -> keep dictated text & switch smoothly back to text composer!
+        stopRecordingMode(false);
+        return;
+      }
+      if (!voiceSetupDone) {
+        pendingVoiceTrigger = "dictate";
+        openBottomSheet(voiceSetupSheet, "voiceSetup");
+        return;
+      }
+      startRecordingMode("dictate");
     });
 
     function setDrawer(open) {
@@ -2834,10 +4118,15 @@
       setDrawer(false);
     });
 
-    document.querySelectorAll(".drawer-item").forEach((btn) => {
+    document.querySelectorAll(".drawer-item").forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         setDrawer(false);
-        showToast(`«${btn.textContent}» باز شد`);
+        if (idx === 2) {
+          pendingVoiceTrigger = null;
+          openBottomSheet(voiceSetupSheet, "voiceSetup");
+        } else {
+          showToast(`«${btn.textContent}» باز شد`);
+        }
       });
     });
   </script>
