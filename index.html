@@ -43,7 +43,7 @@
 
       --lg-panel-fill: rgba(255, 255, 255, 0.85);
 
-      /* Solid fixed colors matching Image 6 & 7 */
+      /* Solid fixed colors */
       --soft-circle-bg: #f5f5f5;
       --soft-circle-hover: #eaeaea;
       --solid-dark-bg: #181818;
@@ -53,10 +53,19 @@
       --sheet-bg: rgba(251, 251, 252, 0.96);
       --sheet-card-bg: #ffffff;
       --sheet-divider: rgba(0, 0, 0, 0.065);
-      --sheet-row-hover: rgba(0, 0, 0, 0.03);
+      --sheet-row-hover: rgba(0, 0, 0, 0.038);
       --sheet-handle: rgba(0, 0, 0, 0.18);
 
+      /* Model Select Sheet tokens */
+      --model-badge-bg: #cfe3fa;
+      --model-badge-fg: #2b5a94;
+      --model-ultra-bg: #e4dcfa;
+      --model-ultra-fg: #53369e;
+      --model-check: #2b5a94;
+      --model-link: #4a6f9c;
+
       --glint-color: rgba(255, 255, 255, 0.35);
+      --font-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-fa: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --spring: cubic-bezier(0.32, 1.56, 0.62, 1);
       --sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -98,8 +107,15 @@
       --sheet-bg: rgba(28, 28, 30, 0.96);
       --sheet-card-bg: rgba(44, 44, 46, 0.94);
       --sheet-divider: rgba(255, 255, 255, 0.08);
-      --sheet-row-hover: rgba(255, 255, 255, 0.05);
+      --sheet-row-hover: rgba(255, 255, 255, 0.06);
       --sheet-handle: rgba(255, 255, 255, 0.25);
+
+      --model-badge-bg: rgba(66, 133, 244, 0.22);
+      --model-badge-fg: #8ab8ff;
+      --model-ultra-bg: rgba(155, 114, 242, 0.24);
+      --model-ultra-fg: #cbb2ff;
+      --model-check: #66aaff;
+      --model-link: #8ab8ff;
 
       --glint-color: rgba(255, 255, 255, 0.12);
     }
@@ -588,7 +604,7 @@
       }
     }
 
-    /* Bottom Floating Morphing Liquid Glass Composer (Image 6 <-> Image 7) */
+    /* Bottom Floating Morphing Liquid Glass Composer */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -781,7 +797,7 @@
       }
     }
 
-    /* Model Selector Pill */
+    /* Model Selector Pill (Crisp bilingual balance) */
     .model-pill {
       position: absolute !important;
       bottom: 10px;
@@ -833,69 +849,17 @@
     }
 
     .model-pill-name {
+      font-family: var(--font-en);
       color: var(--text-strong);
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .model-pill-tier {
+      font-family: var(--font-fa);
       color: var(--text-muted);
       font-weight: 400;
-    }
-
-    .model-menu {
-      position: absolute;
-      left: 54px;
-      bottom: 62px;
-      border-radius: 22px;
-      padding: 6px;
-      min-width: 176px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      z-index: 30;
-      transform-origin: bottom left;
-      animation: popUpLeft 0.24s var(--spring);
-    }
-
-    @keyframes popUpLeft {
-      from {
-        opacity: 0;
-        transform: scale(0.86) translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .model-option {
-      border: none;
-      background: transparent;
-      color: var(--text-strong);
-      font-family: var(--font-fa);
-      font-size: 13px;
-      padding: 9px 12px;
-      border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .model-option:hover {
-      background: rgba(0, 0, 0, 0.045);
-    }
-
-    .model-option-tier {
       font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .model-option.active {
-      background: var(--soft-circle-bg);
-      font-weight: 600;
     }
 
     /* Morphing Textarea */
@@ -944,7 +908,7 @@
     }
 
     /* ============================================================
-       Add to Chat Bottom Sheet
+       Shared Floating Bottom Sheet Base
        ============================================================ */
     .sheet-backdrop {
       position: absolute;
@@ -966,12 +930,12 @@
       transition: opacity 0.34s ease, visibility 0s linear 0s;
     }
 
-    .add-sheet {
+    .bottom-sheet {
       position: absolute;
       left: 8px;
       right: 8px;
       bottom: max(8px, env(safe-area-inset-bottom));
-      max-height: min(62dvh, 496px);
+      max-height: min(54dvh, 424px);
       background: var(--sheet-bg);
       backdrop-filter: blur(28px) saturate(185%);
       -webkit-backdrop-filter: blur(28px) saturate(185%);
@@ -995,7 +959,11 @@
       will-change: transform;
     }
 
-    .add-sheet.open {
+    .bottom-sheet.model-sheet {
+      max-height: min(74dvh, 520px);
+    }
+
+    .bottom-sheet.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -1006,7 +974,7 @@
         visibility 0s linear 0s;
     }
 
-    .add-sheet.dragging {
+    .bottom-sheet.dragging {
       transition: none;
     }
 
@@ -1093,7 +1061,7 @@
 
     /* Rounded Inset Scrollable Gallery Box */
     .gallery-window {
-      margin: 2px 16px 14px;
+      margin: 2px 16px 12px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
@@ -1114,25 +1082,31 @@
     .gallery-empty-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-align: right;
       min-width: 0;
     }
 
     .gallery-empty-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--soft-circle-bg);
+      color: var(--icon-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       flex-shrink: 0;
     }
 
+    .gallery-empty-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
     .gallery-empty-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-strong);
       margin-bottom: 2px;
@@ -1141,16 +1115,15 @@
     .gallery-empty-sub {
       font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    /* Solid Black Permission Button requested */
     .gallery-grant-btn {
       border: none;
       background: #111111;
       color: #ffffff;
       font-family: var(--font-fa);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       height: 38px;
       padding: 0 14px;
@@ -1281,17 +1254,13 @@
       transform: scale(1);
     }
 
-    /* Sheet Grouped Action Cards */
+    /* Sheet Grouped Action Card */
     .sheet-group {
-      margin: 0 16px 10px;
+      margin: 0 16px;
       background: var(--sheet-card-bg);
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    }
-
-    .sheet-group:last-child {
-      margin-bottom: 0;
     }
 
     .sheet-row {
@@ -1321,8 +1290,8 @@
     }
 
     .sheet-row-icon {
-      width: 23px;
-      height: 23px;
+      width: 22px;
+      height: 22px;
       color: var(--icon-color);
       flex-shrink: 0;
     }
@@ -1354,9 +1323,163 @@
       margin: 0 18px;
     }
 
+    /* ============================================================
+       Select Model Sheet Rows (Flush top & bottom 26px rounding ONLY!)
+       ============================================================ */
+    .model-list-card {
+      margin: 2px 16px 0;
+      background: var(--sheet-card-bg);
+      border-radius: 26px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .model-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 18px;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-fa);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    /* Only top corners rounded on first row; only bottom corners rounded on last row */
+    .model-row:first-child {
+      padding-top: 17px;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+    }
+
+    .model-row:last-child {
+      padding-bottom: 17px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .model-row:hover,
+    .model-row:active {
+      background: var(--sheet-row-hover);
+    }
+
+    .model-row-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .model-row-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .model-row-title {
+      font-family: var(--font-en);
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-strong);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      unicode-bidi: isolate;
+    }
+
+    .model-tier-badge {
+      font-family: var(--font-fa);
+      background: var(--model-badge-bg);
+      color: var(--model-badge-fg);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .model-tier-badge.is-ultra {
+      background: var(--model-ultra-bg);
+      color: var(--model-ultra-fg);
+    }
+
+    .model-tier-badge bdi {
+      font-family: var(--font-en);
+      font-weight: 600;
+    }
+
+    .model-row-desc {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .model-check-slot {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--model-check);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.34s var(--spring);
+    }
+
+    .model-row.selected .model-check-slot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .model-check-svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    .model-sheet-footer {
+      margin: 14px 20px 4px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .model-sheet-footer bdi {
+      font-family: var(--font-en);
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .model-learn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-right: 4px;
+      font-family: var(--font-fa);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--model-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
     /* Exact 46px Black Pill "Attach X items" Button */
     .attach-confirm-wrap {
-      padding: 2px 16px 0;
+      padding: 12px 16px 0;
       animation: attachBtnIn 0.3s var(--spring);
     }
 
@@ -1637,18 +1760,6 @@
     <footer class="composer-wrap">
       <div class="pending-bar lg-surface" id="pendingBar" dir="rtl" hidden></div>
 
-      <div class="model-menu lg-surface lg-panel" id="modelMenu" dir="rtl" hidden>
-        <button class="model-option" data-name="نیوکس ۳.۵" data-tier="سریع" type="button">
-          <span>نیوکس ۳.۵</span><span class="model-pill-tier">سریع</span>
-        </button>
-        <button class="model-option active" data-name="نیوکس ۳.۵" data-tier="متوسط" type="button">
-          <span>نیوکس ۳.۵</span><span class="model-pill-tier">متوسط</span>
-        </button>
-        <button class="model-option" data-name="نیوکس ۳.۵" data-tier="عمیق" type="button">
-          <span>نیوکس ۳.۵</span><span class="model-pill-tier">عمیق</span>
-        </button>
-      </div>
-
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <textarea
           id="chatInput"
@@ -1666,8 +1777,9 @@
           </svg>
         </button>
 
+        <!-- Opens the Select Model Bottom Sheet -->
         <button class="model-pill" id="modelPill" type="button" dir="rtl" aria-label="انتخاب مدل">
-          <span class="model-pill-name" id="modelPillName">نیوکس ۳.۵</span>
+          <bdi dir="ltr" class="model-pill-name" id="modelPillName">Neux 4 Coler</bdi>
           <span class="model-pill-tier" id="modelPillTier">متوسط</span>
         </button>
 
@@ -1694,9 +1806,11 @@
       </form>
     </footer>
 
-    <!-- Add to Chat Bottom Sheet -->
+    <!-- Shared Backdrop for Bottom Sheets -->
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
-    <section class="add-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+
+    <!-- Bottom Sheet 1: Add to Chat -->
+    <section class="bottom-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
       <div class="sheet-handle-zone" id="sheetHandleZone">
         <span class="sheet-handle"></span>
       </div>
@@ -1720,10 +1834,14 @@
         <div class="gallery-window" dir="rtl">
           <div class="gallery-empty-card" id="galleryEmptyCard">
             <div class="gallery-empty-info">
-              <div class="gallery-empty-icon">🖼️</div>
+              <div class="gallery-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9451 1.25H13.0549C14.4225 1.24998 15.5248 1.24996 16.3918 1.36652C17.2919 1.48754 18.0498 1.74643 18.6517 2.34835C19.0519 2.74855 19.3004 3.2177 19.4577 3.75175C19.6692 3.75503 19.8458 3.76426 20.0084 3.79001C21.3991 4.01027 22.4898 5.10094 22.71 6.49159C22.7502 6.74548 22.7501 7.03358 22.75 7.43528C22.75 7.45653 22.75 7.4781 22.75 7.5V16.5C22.75 16.5219 22.75 16.5435 22.75 16.5647C22.7501 16.9664 22.7502 17.2545 22.71 17.5084C22.4898 18.8991 21.3991 19.9897 20.0084 20.21C19.8458 20.2357 19.6692 20.245 19.4577 20.2482C19.3004 20.7823 19.0519 21.2514 18.6517 21.6517C18.0498 22.2536 17.2919 22.5125 16.3918 22.6335C15.5248 22.75 14.4225 22.75 13.0549 22.75H10.9452C9.57756 22.75 8.47524 22.75 7.60827 22.6335C6.70816 22.5125 5.95029 22.2536 5.34837 21.6517C4.94817 21.2514 4.69961 20.7823 4.54238 20.2482C4.33086 20.245 4.15422 20.2357 3.99161 20.21C2.60096 19.9897 1.51029 18.8991 1.29004 17.5084C1.24982 17.2545 1.2499 16.9664 1.25001 16.5647C1.25002 16.5435 1.25002 16.5219 1.25002 16.5V7.5C1.25002 7.4781 1.25002 7.45652 1.25001 7.43527C1.2499 7.03357 1.24982 6.74548 1.29004 6.49159C1.51029 5.10094 2.60096 4.01027 3.99161 3.79001C4.15422 3.76426 4.33086 3.75503 4.54238 3.75175C4.69961 3.2177 4.94817 2.74855 5.34837 2.34835C5.95029 1.74643 6.70816 1.48754 7.60827 1.36652C8.47524 1.24996 9.57756 1.24998 10.9451 1.25ZM4.30193 5.26229C4.27396 5.26483 4.24942 5.26788 4.22626 5.27155C3.47745 5.39015 2.89017 5.97743 2.77157 6.72624C2.75235 6.84758 2.75002 7.00684 2.75002 7.5V16.5C2.75002 16.9932 2.75235 17.1524 2.77157 17.2738C2.89017 18.0226 3.47745 18.6099 4.22626 18.7285C4.24942 18.7321 4.27396 18.7352 4.30193 18.7377C4.24999 17.9893 4.25001 17.0995 4.25002 16.0549L4.25002 14.8166C4.25002 14.8161 4.25002 14.8156 4.25002 14.8151L4.25002 7.94512C4.25001 6.90052 4.24999 6.01069 4.30193 5.26229ZM5.75002 15.1209V16C5.75002 17.4354 5.75162 18.4365 5.85317 19.1919C5.95182 19.9257 6.13227 20.3142 6.40903 20.591C6.6858 20.8678 7.07437 21.0482 7.80814 21.1469C8.56349 21.2484 9.56461 21.25 11 21.25H13C14.4354 21.25 15.4366 21.2484 16.1919 21.1469C16.9257 21.0482 17.3142 20.8678 17.591 20.591C17.743 20.439 17.8659 20.2533 17.9622 19.9952L16.0804 18.0092C15.577 17.478 14.8816 17.4416 14.352 17.8781L14.1322 18.0591C13.216 18.8142 11.9548 18.6658 11.1952 17.7751L8.03435 14.0687C7.68431 13.6583 7.1851 13.6485 6.82776 14.0152L5.75002 15.1209ZM18.2292 18.0961L17.1692 16.9775C16.1406 15.892 14.5546 15.7673 13.398 16.7205L13.1783 16.9016C12.9228 17.1121 12.5897 17.0987 12.3365 16.8018L9.17567 13.0954C8.26393 12.0263 6.73916 11.957 5.75357 12.9682L5.75002 12.9719V8C5.75002 6.56458 5.75162 5.56347 5.85317 4.80812C5.95182 4.07435 6.13227 3.68577 6.40903 3.40901C6.6858 3.13225 7.07437 2.9518 7.80814 2.85315C8.56349 2.75159 9.56461 2.75 11 2.75H13C14.4354 2.75 15.4366 2.75159 16.1919 2.85315C16.9257 2.9518 17.3142 3.13225 17.591 3.40901C17.8678 3.68577 18.0482 4.07435 18.1469 4.80812C18.2484 5.56347 18.25 6.56458 18.25 8V16C18.25 16.8326 18.2495 17.519 18.2292 18.0961ZM19.6981 18.7377C19.7261 18.7352 19.7506 18.7321 19.7738 18.7285C20.5226 18.6099 21.1099 18.0226 21.2285 17.2738C21.2477 17.1524 21.25 16.9932 21.25 16.5V7.5C21.25 7.00684 21.2477 6.84758 21.2285 6.72624C21.1099 5.97743 20.5226 5.39015 19.7738 5.27155C19.7506 5.26788 19.7261 5.26483 19.6981 5.26229C19.7501 6.01069 19.75 6.90053 19.75 7.94513V16.0549C19.75 17.0995 19.7501 17.9893 19.6981 18.7377ZM14.5 5.75C14.0858 5.75 13.75 6.08579 13.75 6.5C13.75 6.91421 14.0858 7.25 14.5 7.25C14.9142 7.25 15.25 6.91421 15.25 6.5C15.25 6.08579 14.9142 5.75 14.5 5.75ZM12.25 6.5C12.25 5.25736 13.2574 4.25 14.5 4.25C15.7427 4.25 16.75 5.25736 16.75 6.5C16.75 7.74264 15.7427 8.75 14.5 8.75C13.2574 8.75 12.25 7.74264 12.25 6.5Z" fill="currentColor" />
+                </svg>
+              </div>
               <div>
-                <div class="gallery-empty-title">دسترسی به گالری</div>
-                <div class="gallery-empty-sub">اجازه بده عکس‌ها یکجا اینجا بیان</div>
+                <div class="gallery-empty-title">دسترسی به گالری تصاویر</div>
+                <div class="gallery-empty-sub">برای نمایش تصاویر گالری، دسترسی را تایید کنید</div>
               </div>
             </div>
             <button class="gallery-grant-btn" id="galleryGrantBtn" type="button">اجازه دادن به گالری</button>
@@ -1735,9 +1853,10 @@
         <div class="sheet-group" dir="rtl">
           <button class="sheet-row" id="cameraRowBtn" type="button">
             <span class="sheet-row-main">
-              <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M3.8 8.4 A2.2 2.2 0 0 1 6 6.2 H8 L9.4 4.4 H14.6 L16 6.2 H18 A2.2 2.2 0 0 1 20.2 8.4 V17.4 A2.2 2.2 0 0 1 18 19.6 H6 A2.2 2.2 0 0 1 3.8 17.4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                <circle cx="12" cy="12.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <svg viewBox="0 0 24 24" fill="none" class="sheet-row-icon" aria-hidden="true">
+                <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.5" />
+                <path d="M9.77778 21H14.2222C17.3433 21 18.9038 21 20.0248 20.2646C20.51 19.9462 20.9267 19.5371 21.251 19.0607C22 17.9601 22 16.4279 22 13.3636C22 10.2994 22 8.76721 21.251 7.6666C20.9267 7.19014 20.51 6.78104 20.0248 6.46268C19.3044 5.99013 18.4027 5.82123 17.022 5.76086C16.3631 5.76086 15.7959 5.27068 15.6667 4.63636C15.4728 3.68489 14.6219 3 13.6337 3H10.3663C9.37805 3 8.52715 3.68489 8.33333 4.63636C8.20412 5.27068 7.63685 5.76086 6.978 5.76086C5.59733 5.82123 4.69555 5.99013 3.97524 6.46268C3.48995 6.78104 3.07328 7.19014 2.74902 7.6666C2 8.76721 2 10.2994 2 13.3636C2 16.4279 2 17.9601 2.74902 19.0607C3.07328 19.5371 3.48995 19.9462 3.97524 20.2646C5.09624 21 6.65675 21 9.77778 21Z" stroke="currentColor" stroke-width="1.5" />
+                <path d="M19 10H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
               </svg>
               <span class="sheet-row-label">دوربین</span>
             </span>
@@ -1747,10 +1866,10 @@
 
           <button class="sheet-row" id="filesRowBtn" type="button">
             <span class="sheet-row-main">
-              <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M6.2 4 H13.5 L17.8 8.3 V13.4 M13.2 4 V8.5 H17.6 M12.2 20 H6.2 A2.1 2.1 0 0 1 4.1 17.9 V6.1 A2.1 2.1 0 0 1 6.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="16.6" cy="16.8" r="3.8" fill="currentColor" />
-                <path d="M16.6 18.5 V15.1 M15.2 16.5 L16.6 15.1 L18 16.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <svg viewBox="0 0 24 24" fill="none" class="sheet-row-icon" aria-hidden="true">
+                <path d="M15.3929 4.05365L14.8912 4.61112L15.3929 4.05365ZM19.3517 7.61654L18.85 8.17402L19.3517 7.61654ZM21.654 10.1541L20.9689 10.4592V10.4592L21.654 10.1541ZM3.17157 20.8284L3.7019 20.2981H3.7019L3.17157 20.8284ZM20.8284 20.8284L20.2981 20.2981L20.2981 20.2981L20.8284 20.8284ZM14 21.25H10V22.75H14V21.25ZM2.75 14V10H1.25V14H2.75ZM21.25 13.5629V14H22.75V13.5629H21.25ZM14.8912 4.61112L18.85 8.17402L19.8534 7.05907L15.8947 3.49618L14.8912 4.61112ZM22.75 13.5629C22.75 11.8745 22.7651 10.8055 22.3391 9.84897L20.9689 10.4592C21.2349 11.0565 21.25 11.742 21.25 13.5629H22.75ZM18.85 8.17402C20.2034 9.3921 20.7029 9.86199 20.9689 10.4592L22.3391 9.84897C21.9131 8.89241 21.1084 8.18853 19.8534 7.05907L18.85 8.17402ZM10.0298 2.75C11.6116 2.75 12.2085 2.76158 12.7405 2.96573L13.2779 1.5653C12.4261 1.23842 11.498 1.25 10.0298 1.25V2.75ZM15.8947 3.49618C14.8087 2.51878 14.1297 1.89214 13.2779 1.5653L12.7405 2.96573C13.2727 3.16993 13.7215 3.55836 14.8912 4.61112L15.8947 3.49618ZM10 21.25C8.09318 21.25 6.73851 21.2484 5.71085 21.1102C4.70476 20.975 4.12511 20.7213 3.7019 20.2981L2.64124 21.3588C3.38961 22.1071 4.33855 22.4392 5.51098 22.5969C6.66182 22.7516 8.13558 22.75 10 22.75V21.25ZM1.25 14C1.25 15.8644 1.24841 17.3382 1.40313 18.489C1.56076 19.6614 1.89288 20.6104 2.64124 21.3588L3.7019 20.2981C3.27869 19.8749 3.02502 19.2952 2.88976 18.2892C2.75159 17.2615 2.75 15.9068 2.75 14H1.25ZM14 22.75C15.8644 22.75 17.3382 22.7516 18.489 22.5969C19.6614 22.4392 20.6104 22.1071 21.3588 21.3588L20.2981 20.2981C19.8749 20.7213 19.2952 20.975 18.2892 21.1102C17.2615 21.2484 15.9068 21.25 14 21.25V22.75ZM21.25 14C21.25 15.9068 21.2484 17.2615 21.1102 18.2892C20.975 19.2952 20.7213 19.8749 20.2981 20.2981L21.3588 21.3588C22.1071 20.6104 22.4392 19.6614 22.5969 18.489C22.7516 17.3382 22.75 15.8644 22.75 14H21.25ZM2.75 10C2.75 8.09318 2.75159 6.73851 2.88976 5.71085C3.02502 4.70476 3.27869 4.12511 3.7019 3.7019L2.64124 2.64124C1.89288 3.38961 1.56076 4.33855 1.40313 5.51098C1.24841 6.66182 1.25 8.13558 1.25 10H2.75ZM10.0298 1.25C8.15538 1.25 6.67442 1.24842 5.51887 1.40307C4.34232 1.56054 3.39019 1.8923 2.64124 2.64124L3.7019 3.7019C4.12453 3.27928 4.70596 3.02525 5.71785 2.88982C6.75075 2.75158 8.11311 2.75 10.0298 2.75V1.25Z" fill="currentColor" />
+                <path d="M13 2.5V5C13 7.35702 13 8.53553 13.7322 9.26777C14.4645 10 15.643 10 18 10H22" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8.5 18.5L8.5 13.5M8.5 13.5L6.5 15.375M8.5 13.5L10.5 15.375" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="sheet-row-label">افزودن فایل</span>
             </span>
@@ -1760,8 +1879,9 @@
 
           <button class="sheet-row" id="projectRowBtn" type="button">
             <span class="sheet-row-main">
-              <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M8.5 4.2 H15.5 M6.4 7.4 H17.6 M4.9 10.6 H19.1 L18.1 18.4 A1.9 1.9 0 0 1 16.2 20 H7.8 A1.9 1.9 0 0 1 5.9 18.4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <svg viewBox="0 0 24 24" fill="none" class="sheet-row-icon" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.25 18C8.25 17.5858 8.58579 17.25 9 17.25H15C15.4142 17.25 15.75 17.5858 15.75 18C15.75 18.4142 15.4142 18.75 15 18.75H9C8.58579 18.75 8.25 18.4142 8.25 18Z" fill="currentColor" />
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.69935 1.25001H15.3004C15.5203 1.24995 15.6888 1.2499 15.8362 1.26571C17.1903 1.41104 18.2268 2.52307 18.2897 3.87013C19.4805 4.22571 20.3289 5.3275 20.3443 6.59118C20.9453 6.77151 21.4637 7.05595 21.888 7.51432C22.54 8.21857 22.7421 9.08649 22.7498 10.1003C22.7572 11.075 22.5835 12.3067 22.3678 13.8363L21.9288 16.9499C21.7602 18.146 21.6232 19.1176 21.4101 19.879C21.1871 20.6756 20.8585 21.331 20.25 21.8349C19.6463 22.3347 18.9301 22.5502 18.0835 22.6518C17.265 22.75 16.2353 22.75 14.9532 22.75H9.04687C7.76478 22.75 6.73501 22.75 5.91647 22.6518C5.06993 22.5502 4.35372 22.3347 3.75003 21.8349C3.14152 21.331 2.81286 20.6756 2.58989 19.879C2.37676 19.1176 2.23979 18.146 2.07118 16.9499L1.63219 13.8363C1.41651 12.3067 1.24283 11.075 1.25023 10.1003C1.25792 9.08649 1.45997 8.21857 2.11196 7.51432C2.53621 7.05606 3.05445 6.77164 3.65528 6.5913C3.67058 5.3275 4.51917 4.22559 5.71005 3.87007C5.77295 2.52304 6.80943 1.41104 8.16359 1.26571C8.31094 1.2499 8.4795 1.24995 8.69935 1.25001ZM5.18902 6.32785C6.11481 6.24999 7.24973 6.25 8.61594 6.25001H15.384C16.75 6.25 17.8848 6.24999 18.8105 6.32781C18.6734 5.72018 18.1306 5.25001 17.4617 5.25001H6.53787C5.86896 5.25001 5.32618 5.72019 5.18902 6.32785ZM15.6761 2.75715C16.2263 2.8162 16.6611 3.22633 16.7677 3.75001H7.2321C7.33862 3.22633 7.77344 2.8162 8.32365 2.75715C8.37993 2.75111 8.46013 2.75001 8.74099 2.75001H15.2588C15.5396 2.75001 15.6198 2.75111 15.6761 2.75715ZM3.21267 8.53336C3.51557 8.20618 3.97106 7.98917 4.85612 7.87145C5.75726 7.75159 6.96357 7.75001 8.67239 7.75001H15.3276C17.0364 7.75001 18.2427 7.75159 19.1439 7.87145C20.0289 7.98917 20.4844 8.20618 20.7873 8.53336C21.0832 8.85293 21.2436 9.28782 21.2498 10.1117C21.2563 10.9618 21.1002 12.0828 20.8738 13.6883L20.4509 16.6883C20.2731 17.9491 20.1486 18.821 19.9656 19.4747C19.7894 20.1042 19.582 20.4405 19.2934 20.6795C18.9999 20.9225 18.6058 21.0784 17.9048 21.1625C17.1861 21.2488 16.2465 21.25 14.9046 21.25H9.09536C7.75347 21.25 6.81393 21.2488 6.09519 21.1625C5.39417 21.0784 5.00014 20.9225 4.70664 20.6795C4.41795 20.4405 4.21058 20.1042 4.03437 19.4747C3.8514 18.821 3.7269 17.9491 3.54913 16.6883L3.12616 13.6883C2.89981 12.0828 2.74373 10.9618 2.75018 10.1117C2.75644 9.28782 2.91681 8.85293 3.21267 8.53336Z" fill="currentColor" />
               </svg>
               <span class="sheet-row-label">افزودن به پروژه</span>
             </span>
@@ -1774,25 +1894,102 @@
           </button>
         </div>
 
-        <div class="sheet-group" id="pluginsGroup" dir="rtl">
-          <button class="sheet-row" id="pluginsRowBtn" type="button">
-            <span class="sheet-row-main">
-              <svg viewBox="0 0 24 24" class="sheet-row-icon" aria-hidden="true">
-                <path d="M13.5 6 L18 10.5 M9.6 9.9 L14.1 14.4 M16.5 4.5 L14.2 6.8 M19.5 7.5 L17.2 9.8 M14.8 11.4 L12.3 13.9 A3.5 3.5 0 0 1 7.3 13.9 L6.9 13.5 A3.5 3.5 0 0 1 6.9 8.5 L9.4 6 L14.8 11.4 Z M7.1 13.7 L4.2 16.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span class="sheet-row-label">افزونه‌ها</span>
+        <div class="attach-confirm-wrap" id="attachConfirmWrap" dir="rtl" hidden>
+          <button class="attach-confirm-btn" id="attachConfirmBtn" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Sheet 2: Select Model (Top-to-Bottom exact hierarchy + flush top/bottom rounding) -->
+    <section class="bottom-sheet model-sheet" id="modelSheet" role="dialog" aria-modal="true" aria-labelledby="modelSheetTitle" aria-hidden="true">
+      <div class="sheet-handle-zone" id="modelHandleZone">
+        <span class="sheet-handle"></span>
+      </div>
+
+      <header class="sheet-header">
+        <div class="sheet-close-wrap">
+          <button class="sheet-close-btn lg-surface" id="closeModelSheetBtn" type="button" aria-label="بستن">
+            <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+              <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+              <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <h2 class="sheet-title" id="modelSheetTitle" dir="rtl">انتخاب مدل</h2>
+
+        <div></div>
+      </header>
+
+      <div class="sheet-scroll-body">
+        <div class="model-list-card" id="modelListCard" dir="rtl">
+          <!-- 1. Neux Max 5.1 (Requires Ultra) -->
+          <button class="model-row" data-model="Neux Max 5.1" data-tier="Ultra" type="button">
+            <span class="model-row-info">
+              <span class="model-row-top">
+                <bdi dir="ltr" class="model-row-title">Neux Max 5.1</bdi>
+                <span class="model-tier-badge is-ultra">اشتراک <bdi dir="ltr">Ultra</bdi></span>
+              </span>
+              <span class="model-row-desc">قدرتمندترین مدل برای سخت‌ترین چالش‌های شما</span>
             </span>
-            <span class="sheet-row-meta">
-              <svg viewBox="0 0 24 24" class="sheet-chevron" aria-hidden="true">
-                <path d="M14.5 6.5 L9 12 L14.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <span class="model-check-slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="model-check-svg">
+                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- 2. Neux 4.7 Tetron (Requires Pro or Max) -->
+          <button class="model-row" data-model="Neux 4.7 Tetron" data-tier="پیشرفته" type="button">
+            <span class="model-row-info">
+              <span class="model-row-top">
+                <bdi dir="ltr" class="model-row-title">Neux 4.7 Tetron</bdi>
+                <span class="model-tier-badge">اشتراک <bdi dir="ltr">Pro</bdi> یا <bdi dir="ltr">Max</bdi></span>
+              </span>
+              <span class="model-row-desc">مناسب برای کارهای پیچیده و پروژه‌های حرفه‌ای</span>
+            </span>
+            <span class="model-check-slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="model-check-svg">
+                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- 3. Neux 4 Coler (Default Selected) -->
+          <button class="model-row selected" data-model="Neux 4 Coler" data-tier="متوسط" type="button">
+            <span class="model-row-info">
+              <span class="model-row-top">
+                <bdi dir="ltr" class="model-row-title">Neux 4 Coler</bdi>
+              </span>
+              <span class="model-row-desc">بهینه‌ترین تعادل سرعت و دقت برای کارهای روزمره</span>
+            </span>
+            <span class="model-check-slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="model-check-svg">
+                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- 4. Neux 3.8 Caler (Bottom / Fastest) -->
+          <button class="model-row" data-model="Neux 3.8 Caler" data-tier="سریع" type="button">
+            <span class="model-row-info">
+              <span class="model-row-top">
+                <bdi dir="ltr" class="model-row-title">Neux 3.8 Caler</bdi>
+              </span>
+              <span class="model-row-desc">سریع‌ترین مدل برای پاسخ‌های فوری و سبک</span>
+            </span>
+            <span class="model-check-slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="model-check-svg">
+                <path d="M5.5 12.6 L10 17.1 L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
           </button>
         </div>
 
-        <div class="attach-confirm-wrap" id="attachConfirmWrap" dir="rtl" hidden>
-          <button class="attach-confirm-btn" id="attachConfirmBtn" type="button"></button>
-        </div>
+        <p class="model-sheet-footer" dir="rtl">
+          مدل <bdi dir="ltr">Neux Max 5.1</bdi> مخصوص اشتراک <bdi dir="ltr">Ultra</bdi> و مدل <bdi dir="ltr">Neux 4.7 Tetron</bdi> با اشتراک‌های <bdi dir="ltr">Pro</bdi> یا <bdi dir="ltr">Max</bdi> در دسترس است.
+          <button class="model-learn-link" id="modelLearnMoreBtn" type="button">بیشتر بدانید</button>
+        </p>
       </div>
     </section>
 
@@ -1839,7 +2036,6 @@
     const modelPill = document.getElementById("modelPill");
     const modelPillName = document.getElementById("modelPillName");
     const modelPillTier = document.getElementById("modelPillTier");
-    const modelMenu = document.getElementById("modelMenu");
     const pendingBar = document.getElementById("pendingBar");
     const micBtn = document.getElementById("micBtn");
     const actionBtn = document.getElementById("actionBtn");
@@ -1858,10 +2054,15 @@
     const filesRowBtn = document.getElementById("filesRowBtn");
     const projectRowBtn = document.getElementById("projectRowBtn");
     const projectValue = document.getElementById("projectValue");
-    const pluginsGroup = document.getElementById("pluginsGroup");
-    const pluginsRowBtn = document.getElementById("pluginsRowBtn");
     const attachConfirmWrap = document.getElementById("attachConfirmWrap");
     const attachConfirmBtn = document.getElementById("attachConfirmBtn");
+
+    // Select Model Sheet Elements
+    const modelSheet = document.getElementById("modelSheet");
+    const modelHandleZone = document.getElementById("modelHandleZone");
+    const closeModelSheetBtn = document.getElementById("closeModelSheetBtn");
+    const modelListCard = document.getElementById("modelListCard");
+    const modelLearnMoreBtn = document.getElementById("modelLearnMoreBtn");
 
     const galleryPicker = document.getElementById("galleryPicker");
     const cameraPicker = document.getElementById("cameraPicker");
@@ -1875,6 +2076,7 @@
     let toastTimer = null;
     let isVoiceListening = false;
     let isComposerExpanded = false;
+    let activeBottomSheet = null;
     const projectOptions = ["هیچ‌کدام", "طراحی اپ", "ایده‌های نیوکس", "پروژه‌ی شخصی"];
     let projectIndex = 0;
 
@@ -1942,7 +2144,6 @@
     function collapseComposer() {
       if (!isComposerExpanded) return;
       isComposerExpanded = false;
-      modelMenu.hidden = true;
       composerForm.classList.remove("expanded");
       composerForm.classList.add("collapsing");
       composerForm.style.removeProperty("--composer-h");
@@ -1970,38 +2171,19 @@
 
     document.addEventListener("pointerdown", (e) => {
       if (!isComposerExpanded) return;
-      const clickedInsideComposer = composerForm.contains(e.target) || modelMenu.contains(e.target);
-      if (!clickedInsideComposer && chatInput.value.trim().length === 0) {
+      const clickedInside =
+        composerForm.contains(e.target) ||
+        modelSheet.contains(e.target) ||
+        addSheet.contains(e.target) ||
+        sheetBackdrop.contains(e.target);
+      if (!clickedInside && chatInput.value.trim().length === 0) {
         chatInput.blur();
         collapseComposer();
       }
     });
 
-    modelPill.addEventListener("click", (e) => {
-      e.stopPropagation();
-      modelMenu.hidden = !modelMenu.hidden;
-    });
-
-    modelMenu.addEventListener("click", (e) => {
-      const opt = e.target.closest(".model-option");
-      if (!opt) return;
-      modelMenu.querySelectorAll(".model-option").forEach((b) => b.classList.remove("active"));
-      opt.classList.add("active");
-      modelPillName.textContent = opt.dataset.name;
-      modelPillTier.textContent = opt.dataset.tier;
-      modelMenu.hidden = true;
-      chatInput.focus();
-      showToast(`مدل: ${opt.dataset.name} (${opt.dataset.tier})`);
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!modelMenu.hidden && !modelMenu.contains(e.target) && !modelPill.contains(e.target)) {
-        modelMenu.hidden = true;
-      }
-    });
-
     /* ============================================================
-       IndexedDB Storage (Media Cache + Directory Handle when supported)
+       IndexedDB Storage (Media Cache + Directory Handle)
        ============================================================ */
     const DB_NAME = "niux_real_gallery_v2";
     const MEDIA_STORE = "media";
@@ -2080,7 +2262,6 @@
 
     async function loadSavedGalleryFromDB() {
       try {
-        // 1. Check saved browser DirectoryHandle first (if granted previously)
         const dirHandle = await getSavedDirHandle();
         if (dirHandle && typeof dirHandle.queryPermission === "function") {
           const perm = await dirHandle.queryPermission({ mode: "read" });
@@ -2090,7 +2271,6 @@
           }
         }
 
-        // 2. Fallback: load cached gallery media from IndexedDB
         const db = await openMediaDB();
         const tx = db.transaction(MEDIA_STORE, "readonly");
         const req = tx.objectStore(MEDIA_STORE).getAll();
@@ -2231,13 +2411,9 @@
 
     function updateSheetBottomAction() {
       const count = selectionOrder.length;
+      attachConfirmWrap.hidden = count === 0;
       if (count > 0) {
-        pluginsGroup.hidden = true;
-        attachConfirmWrap.hidden = false;
         attachConfirmBtn.textContent = `پیوست ${toPersianDigits(count)} مورد`;
-      } else {
-        pluginsGroup.hidden = false;
-        attachConfirmWrap.hidden = true;
       }
     }
 
@@ -2295,31 +2471,100 @@
     loadSavedGalleryFromDB();
 
     /* ============================================================
-       Bottom Sheet Controls + Native Browser Gallery Permission
+       Bottom Sheet Engine (Add-to-Chat + Select Model Sheet)
        ============================================================ */
-    function openSheet() {
-      updateSheetBottomAction();
-      modelMenu.hidden = true;
+    function openBottomSheet(sheetEl, kind) {
+      if (activeBottomSheet && activeBottomSheet !== kind) {
+        closeAllSheets(false);
+      }
+      activeBottomSheet = kind;
+      if (kind === "add") updateSheetBottomAction();
       sheetBackdrop.classList.add("open");
-      addSheet.classList.add("open");
-      addSheet.setAttribute("aria-hidden", "false");
+      sheetEl.classList.add("open");
+      sheetEl.setAttribute("aria-hidden", "false");
     }
 
-    function closeSheet() {
-      addSheet.style.transform = "";
-      addSheet.classList.remove("dragging");
-      sheetBackdrop.classList.remove("open");
-      addSheet.classList.remove("open");
-      addSheet.setAttribute("aria-hidden", "true");
+    function closeAllSheets(hideBackdrop = true) {
+      [addSheet, modelSheet].forEach((s) => {
+        s.style.transform = "";
+        s.classList.remove("dragging", "open");
+        s.setAttribute("aria-hidden", "true");
+      });
+      if (hideBackdrop) {
+        sheetBackdrop.classList.remove("open");
+        activeBottomSheet = null;
+      }
     }
 
-    attachBtn.addEventListener("click", openSheet);
-    closeSheetBtn.addEventListener("click", closeSheet);
-    sheetBackdrop.addEventListener("click", closeSheet);
+    function enableSheetDrag(sheetEl, handleEl) {
+      let startY = 0;
+      let delta = 0;
+      let dragging = false;
 
-    // Black "Allow Gallery" button:
-    // Uses Browser Directory Permission API (loads ALL folder photos automatically!)
-    // and falls back seamlessly to native OS multi-select gallery on iOS/Android.
+      handleEl.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        startY = e.clientY;
+        delta = 0;
+        sheetEl.classList.add("dragging");
+        handleEl.setPointerCapture(e.pointerId);
+      });
+
+      handleEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        delta = Math.max(0, e.clientY - startY);
+        sheetEl.style.transform = `translateY(${delta}px)`;
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        sheetEl.classList.remove("dragging");
+        if (delta > 85) {
+          closeAllSheets();
+        } else {
+          sheetEl.style.transform = "";
+        }
+      }
+
+      handleEl.addEventListener("pointerup", endDrag);
+      handleEl.addEventListener("pointercancel", endDrag);
+    }
+
+    enableSheetDrag(addSheet, sheetHandleZone);
+    enableSheetDrag(modelSheet, modelHandleZone);
+
+    attachBtn.addEventListener("click", () => openBottomSheet(addSheet, "add"));
+    closeSheetBtn.addEventListener("click", () => closeAllSheets());
+
+    modelPill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openBottomSheet(modelSheet, "model");
+    });
+    closeModelSheetBtn.addEventListener("click", () => closeAllSheets());
+    sheetBackdrop.addEventListener("click", () => closeAllSheets());
+
+    modelListCard.addEventListener("click", (e) => {
+      const row = e.target.closest(".model-row");
+      if (!row) return;
+      modelListCard.querySelectorAll(".model-row").forEach((r) => r.classList.remove("selected"));
+      row.classList.add("selected");
+
+      modelPillName.textContent = row.dataset.model;
+      modelPillTier.textContent = row.dataset.tier;
+
+      setTimeout(() => {
+        closeAllSheets();
+        showToast(`مدل ${row.dataset.model} انتخاب شد`);
+      }, 170);
+    });
+
+    modelLearnMoreBtn.addEventListener("click", () => {
+      showToast("اطلاعات اشتراک‌ها در صفحه‌ی ارتقا نمایش داده می‌شود");
+    });
+
+    /* ============================================================
+       Native Browser Gallery Permission & Pickers
+       ============================================================ */
     async function requestRealGalleryPermission() {
       if (typeof window.showDirectoryPicker === "function") {
         try {
@@ -2345,7 +2590,6 @@
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
-          // Fall back to OS multi-select picker if DirectoryPicker is restricted
         }
       }
       galleryPicker.click();
@@ -2359,41 +2603,9 @@
     attachConfirmBtn.addEventListener("click", () => {
       renderPendingBar();
       updateActionButton();
-      closeSheet();
+      closeAllSheets();
       showToast(`${toPersianDigits(selectionOrder.length)} تصویر پیوست شد`);
     });
-
-    let dragStartY = 0;
-    let dragDelta = 0;
-    let isDraggingSheet = false;
-
-    sheetHandleZone.addEventListener("pointerdown", (e) => {
-      isDraggingSheet = true;
-      dragStartY = e.clientY;
-      dragDelta = 0;
-      addSheet.classList.add("dragging");
-      sheetHandleZone.setPointerCapture(e.pointerId);
-    });
-
-    sheetHandleZone.addEventListener("pointermove", (e) => {
-      if (!isDraggingSheet) return;
-      dragDelta = Math.max(0, e.clientY - dragStartY);
-      addSheet.style.transform = `translateY(${dragDelta}px)`;
-    });
-
-    function endSheetDrag() {
-      if (!isDraggingSheet) return;
-      isDraggingSheet = false;
-      addSheet.classList.remove("dragging");
-      if (dragDelta > 85) {
-        closeSheet();
-      } else {
-        addSheet.style.transform = "";
-      }
-    }
-
-    sheetHandleZone.addEventListener("pointerup", endSheetDrag);
-    sheetHandleZone.addEventListener("pointercancel", endSheetDrag);
 
     function formatDuration(sec) {
       if (!sec || !isFinite(sec)) return "";
@@ -2486,7 +2698,7 @@
       files.forEach((f) => pendingFiles.push(f));
       renderPendingBar();
       updateActionButton();
-      closeSheet();
+      closeAllSheets();
       showToast(`${toPersianDigits(files.length)} فایل پیوست شد`);
       e.target.value = "";
     });
@@ -2495,10 +2707,6 @@
       projectIndex = (projectIndex + 1) % projectOptions.length;
       projectValue.textContent = projectOptions[projectIndex];
       showToast(`پروژه: ${projectOptions[projectIndex]}`);
-    });
-
-    pluginsRowBtn.addEventListener("click", () => {
-      showToast("صفحه‌ی افزونه‌ها به‌زودی!");
     });
 
     /* ============================================================
@@ -2574,12 +2782,14 @@
         reply.className = "msg-assistant";
         reply.setAttribute("dir", "rtl");
         reply.innerHTML = `<span class="msg-orb" aria-hidden="true"></span><span></span>`;
-        reply.querySelector("span:last-child").textContent =
-          appShell.classList.contains("ghost-active")
-            ? "حالت روح فعاله — این گفتگو ذخیره نمی‌شه."
-            : chosenPhotos.length > 0
-              ? "تصاویر رو دریافت کردم! هر وقت آماده‌ای عکس بعدی طراحی رو بفرست."
-              : `پیام با ${modelPillName.textContent} (${modelPillTier.textContent}) دریافت شد! هر وقت خواستی عکس بعدی رو بفرست.`;
+        const replyText = reply.querySelector("span:last-child");
+        if (appShell.classList.contains("ghost-active")) {
+          replyText.textContent = "حالت روح فعاله — این گفتگو ذخیره نمی‌شه.";
+        } else if (chosenPhotos.length > 0) {
+          replyText.textContent = "تصاویر رو دریافت کردم! هر وقت آماده‌ای عکس بعدی طراحی رو بفرست.";
+        } else {
+          replyText.innerHTML = `پیام با مدل <bdi dir="ltr">${modelPillName.textContent}</bdi> دریافت شد! هر وقت خواستی بخش بعدی رو بفرست.`;
+        }
         chatStream.appendChild(reply);
         reply.scrollIntoView({ behavior: "smooth", block: "end" });
       }, 360);
