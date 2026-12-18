@@ -20,7 +20,7 @@
       --coral-hover: #b85a3b;
 
       --lg-fill: transparent;
-      --composer-fill: rgba(252, 252, 252, 0.78);
+      --composer-fill: rgba(252, 252, 252, 0.76);
       --lg-rim: linear-gradient(
         90deg,
         rgba(0, 0, 0, 0.12) 0%,
@@ -47,7 +47,7 @@
       --soft-circle-hover: #e5e4e1;
       --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
-      --wave-dot-idle: rgba(0, 0, 0, 0.45);
+      --wave-dot-idle: rgba(0, 0, 0, 0.5);
       --wave-dot-active: #000000;
 
       --sheet-bg: rgba(251, 251, 252, 0.96);
@@ -104,7 +104,7 @@
       --soft-circle-hover: #3a3a3c;
       --solid-dark-bg: #0a0a0a;
       --solid-dark-fg: #ffffff;
-      --wave-dot-idle: rgba(255, 255, 255, 0.42);
+      --wave-dot-idle: rgba(255, 255, 255, 0.45);
       --wave-dot-active: #ffffff;
 
       --sheet-bg: rgba(28, 28, 30, 0.96);
@@ -534,6 +534,14 @@
       animation: msgIn 0.3s var(--spring);
     }
 
+    .msg-voice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
     .msg-media-grid {
       display: flex;
       flex-wrap: wrap;
@@ -611,10 +619,10 @@
       border-radius: 28px;
       overflow: hidden;
       background: var(--composer-fill);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
       transition:
-        height 0.42s var(--morph-ease),
+        height 0.44s var(--morph-ease),
         transform 0.38s var(--spring),
         box-shadow 0.25s ease,
         background-color 0.3s ease;
@@ -663,9 +671,9 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       transition:
-        top 0.42s var(--morph-ease),
-        left 0.42s var(--morph-ease),
-        right 0.42s var(--morph-ease),
+        top 0.44s var(--morph-ease),
+        left 0.44s var(--morph-ease),
+        right 0.44s var(--morph-ease),
         height 0.26s ease;
     }
 
@@ -803,10 +811,10 @@
       visibility: hidden;
       pointer-events: none;
       font-family: var(--font-fa);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 400;
       line-height: 24px;
-      padding: 2px 0;
+      padding: 3px 0;
       white-space: pre-wrap;
       word-break: normal;
       overflow-wrap: break-word;
@@ -848,7 +856,6 @@
       color: var(--placeholder);
     }
 
-    /* Circular Toolbar Buttons (38px balanced with screenshot) */
     .composer-circle {
       position: absolute !important;
       bottom: 9px;
@@ -862,7 +869,7 @@
       cursor: pointer;
       padding: 0;
       transition:
-        bottom 0.4s var(--morph-ease),
+        bottom 0.44s var(--morph-ease),
         transform 0.36s var(--spring),
         background-color 0.24s ease,
         color 0.2s ease,
@@ -872,15 +879,15 @@
     .composer-bar.expanded .composer-circle,
     .composer-bar.has-media .composer-circle,
     .composer-bar.is-recording .composer-circle {
-      bottom: 11px;
+      bottom: 10px;
     }
 
-    #attachBtn { left: 11px; }
-    #micBtn { right: 57px; }
-    #actionBtn { right: 11px; }
+    #attachBtn { left: 10px; }
+    #micBtn { right: 56px; }
+    #actionBtn { right: 10px; }
 
     #attachBtn .icon-plus-lg {
-      transition: transform 0.42s var(--spring);
+      transition: transform 0.44s var(--spring);
     }
 
     .composer-bar.is-recording #attachBtn .icon-plus-lg {
@@ -925,16 +932,15 @@
     .icon-mic-lg  { width: 23px; height: 23px; display: block; }
     .icon-wave-lg { width: 24px; height: 24px; display: block; }
 
-    /* Smooth Cross-Morph inside #micBtn (Mic <-> Crisp Black Rounded Square) */
     #micBtn .icon-mic-lg,
     #micBtn .icon-stop-sq,
     #actionBtn .icon-wave-lg,
     #actionBtn .icon-send-arrow {
       position: absolute;
       transition:
-        opacity 0.22s ease,
-        transform 0.38s var(--spring),
-        filter 0.22s ease;
+        opacity 0.24s ease,
+        transform 0.42s var(--spring),
+        filter 0.24s ease;
     }
 
     #micBtn .icon-mic-lg {
@@ -945,7 +951,7 @@
 
     .composer-bar.is-recording #micBtn .icon-mic-lg {
       opacity: 0;
-      transform: scale(0.45);
+      transform: scale(0.4);
       filter: blur(4px);
       pointer-events: none;
     }
@@ -956,7 +962,7 @@
       border-radius: 3.5px;
       background: var(--icon-color);
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.35);
       filter: blur(4px);
       pointer-events: none;
     }
@@ -967,7 +973,6 @@
       filter: blur(0px);
     }
 
-    /* Smooth Cross-Morph inside #actionBtn (Wave <-> Coral Send Arrow) */
     #actionBtn .icon-wave-lg {
       opacity: 1;
       transform: scale(1);
@@ -976,7 +981,7 @@
 
     #actionBtn.is-send .icon-wave-lg {
       opacity: 0;
-      transform: scale(0.45);
+      transform: scale(0.4);
       filter: blur(4px);
       pointer-events: none;
     }
@@ -985,7 +990,7 @@
       width: 21px;
       height: 21px;
       opacity: 0;
-      transform: scale(0.45) translateY(4px);
+      transform: scale(0.4) translateY(5px);
       filter: blur(4px);
       pointer-events: none;
     }
@@ -996,25 +1001,23 @@
       filter: blur(0px);
     }
 
-    /* ============================================================
-       42-Dot Live Dotted Waveform (Exact Claude iOS Match)
-       ============================================================ */
+    /* 42-Dot Live Traveling Dotted Waveform */
     .voice-dots-wave {
       position: absolute !important;
-      bottom: 11px;
-      left: 62px;
-      right: 108px;
+      bottom: 10px;
+      left: 60px;
+      right: 106px;
       height: 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       opacity: 0;
-      transform: scaleX(0.72);
+      transform: scaleX(0.68);
       filter: blur(4px);
       pointer-events: none;
       transition:
         opacity 0.2s ease,
-        transform 0.32s ease,
+        transform 0.34s ease,
         filter 0.2s ease;
     }
 
@@ -1023,19 +1026,19 @@
       transform: scaleX(1);
       filter: blur(0px);
       transition:
-        opacity 0.28s ease 0.09s,
-        transform 0.44s var(--spring) 0.07s,
-        filter 0.24s ease 0.07s;
+        opacity 0.3s ease 0.08s,
+        transform 0.48s var(--spring) 0.06s,
+        filter 0.26s ease 0.06s;
     }
 
     .voice-dot-bar {
-      width: 2.5px;
-      height: 2.5px;
+      width: 2.6px;
+      height: 2.6px;
       border-radius: 9999px;
       background: var(--wave-dot-idle);
       flex-shrink: 0;
       will-change: height, background-color;
-      transition: background-color 0.12s ease;
+      transition: background-color 0.1s ease;
     }
 
     .voice-dot-bar.active {
@@ -1044,8 +1047,8 @@
 
     .model-pill {
       position: absolute !important;
-      bottom: 11px;
-      left: 57px;
+      bottom: 10px;
+      left: 56px;
       height: 38px;
       max-width: calc(100% - 166px);
       padding: 0 14px;
@@ -2285,8 +2288,8 @@
 
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
-            <line x1="12" y1="4.8" x2="12" y2="19.2" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
-            <line x1="4.8" y1="12" x2="19.2" y2="12" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
+            <line x1="12" y1="4.8" x2="12" y2="19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <line x1="4.8" y1="12" x2="19.2" y2="12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
           </svg>
         </button>
 
@@ -2297,7 +2300,7 @@
 
         <div class="voice-dots-wave" id="voiceDotsWave" aria-hidden="true"></div>
 
-        <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="تبدیل صدا به متن">
+        <button class="composer-circle soft-circle" id="micBtn" type="button" aria-label="ضبط صدا">
           <svg viewBox="0 0 24 24" class="icon-mic-lg" id="micIcon" aria-hidden="true">
             <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.95" />
             <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
@@ -2668,13 +2671,12 @@
 
     let toastTimer = null;
     let isRecordingBar = false;
-    let isDictating = false;
     let isComposerExpanded = false;
     let activeBottomSheet = null;
     let pendingVoiceTrigger = null;
     let editingLangTarget = "dictation";
     let closeHopTimer = null;
-    let preRecordText = "";
+    let recordingStartedAt = 0;
 
     const projectOptions = ["هیچ‌کدام", "طراحی اپ", "ایده‌های نیوکس", "پروژه‌ی شخصی"];
     let projectIndex = 0;
@@ -2713,11 +2715,11 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
-      }, 3200);
+      }, 3000);
     }
 
     /* ============================================================
-       42-Dot Crisp Claude-Style Dotted Waveform (60fps Butter Smooth)
+       42-Dot Real Live Mic Waveform (No Speech-to-Text, Pure Visual)
        ============================================================ */
     const WAVE_COUNT = 42;
     const waveBars = [];
@@ -2734,45 +2736,36 @@
     let audioCtx = null;
     let analyserNode = null;
     let micStream = null;
-    let freqData = null;
+    let timeData = null;
     let waveAnimId = null;
-    let speechPulseEnergy = 0;
-    let lastPulseAt = 0;
+    let lastShiftAt = 0;
+    let peakAccumulator = 0;
+    let noiseFloor = 0.015;
+    let starting = false;
 
-    function injectSpeechPulse(strength = 0.85) {
-      speechPulseEnergy = Math.max(speechPulseEnergy, strength);
-      lastPulseAt = performance.now();
-      // Sharp localized cluster + occasional secondary harmonic spike (like screenshot!)
-      const center = Math.floor(3 + Math.random() * (WAVE_COUNT - 6));
+    const UA = navigator.userAgent || "";
+    const IN_APP_BROWSER = /Instagram|FBAN|FBAV|Telegram|Line\/|; wv\)/i.test(UA);
+
+    function resetWaveformArrays() {
+      peakAccumulator = 0;
+      noiseFloor = 0.015;
       for (let i = 0; i < WAVE_COUNT; i++) {
-        const dist = Math.abs(i - center);
-        if (dist <= 2) {
-          const factor = (1 - dist / 2.6) * strength * (0.72 + Math.random() * 0.35);
-          waveTargets[i] = Math.max(waveTargets[i], Math.min(1, factor));
-        }
-      }
-      if (Math.random() < 0.55) {
-        const mirror = Math.max(2, Math.min(WAVE_COUNT - 3, WAVE_COUNT - 1 - center + Math.floor(Math.random() * 5 - 2)));
-        waveTargets[mirror] = Math.max(waveTargets[mirror], strength * (0.45 + Math.random() * 0.35));
+        waveLevels[i] = 0;
+        waveTargets[i] = 0;
+        waveBars[i].style.height = "2.6px";
+        waveBars[i].classList.remove("active");
       }
     }
 
-    function startAudioVisualizer() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (micStream && AC) {
-        try {
-          audioCtx = new AC();
-          const src = audioCtx.createMediaStreamSource(micStream);
-          analyserNode = audioCtx.createAnalyser();
-          analyserNode.fftSize = 128;
-          analyserNode.smoothingTimeConstant = 0.72;
-          src.connect(analyserNode);
-          freqData = new Uint8Array(analyserNode.frequencyBinCount);
-        } catch (_) {
-          analyserNode = null;
-        }
+    function playEntranceRipple() {
+      // Subtle 1-pass welcome ripple when recording UI morphs open
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          if (!isRecordingBar) return;
+          const idx = Math.floor(WAVE_COUNT * 0.12) + i * 2;
+          if (idx < WAVE_COUNT) waveTargets[idx] = Math.max(waveTargets[idx], 0.35 - i * 0.04);
+        }, 70 + i * 28);
       }
-      runWaveAnimationLoop();
     }
 
     function stopAudioVisualizer() {
@@ -2789,49 +2782,164 @@
         audioCtx = null;
       }
       analyserNode = null;
-      freqData = null;
-      speechPulseEnergy = 0;
-      for (let i = 0; i < WAVE_COUNT; i++) {
-        waveLevels[i] = 0;
-        waveTargets[i] = 0;
-        waveBars[i].style.height = "2.5px";
-        waveBars[i].classList.remove("active");
-      }
+      timeData = null;
+      resetWaveformArrays();
     }
 
     function runWaveAnimationLoop() {
       if (!isRecordingBar) return;
       const now = performance.now();
 
-      if (analyserNode && freqData) {
-        analyserNode.getByteFrequencyData(freqData);
-        for (let i = 0; i < WAVE_COUNT; i++) {
-          const bin = Math.min(freqData.length - 1, Math.floor((i / WAVE_COUNT) * (freqData.length * 0.62)) + 1);
-          // Noise gate keeps silent dots completely calm at 2.5px while voice jumps sharply
-          const raw = (freqData[bin] - 28) / 185;
-          const gated = raw > 0.08 ? Math.pow(Math.min(1, raw), 1.35) : 0;
-          waveTargets[i] = Math.max(waveTargets[i] * 0.68, gated);
+      if (analyserNode && timeData) {
+        analyserNode.getByteTimeDomainData(timeData);
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) {
+          const sample = (timeData[i] - 128) / 128;
+          sumSq += sample * sample;
         }
-      } else {
-        speechPulseEnergy *= 0.945;
-        if (speechPulseEnergy > 0.14 && now - lastPulseAt > 95 && Math.random() < 0.45) {
-          injectSpeechPulse(speechPulseEnergy * (0.65 + Math.random() * 0.4));
+        const rms = Math.sqrt(sumSq / timeData.length);
+
+        // Adaptive noise floor so background hum stays at quiet dots
+        if (rms < noiseFloor + 0.015) {
+          noiseFloor = noiseFloor * 0.96 + rms * 0.04;
+        }
+        const threshold = Math.max(0.014, noiseFloor * 1.45 + 0.008);
+        const normalized = Math.max(0, (rms - threshold) * 6.5);
+        const energy = Math.min(1, Math.pow(normalized, 0.82));
+
+        peakAccumulator = Math.max(peakAccumulator, energy);
+
+        // Instant transient kick on newest dot so syllables feel zero-latency
+        if (energy > waveTargets[WAVE_COUNT - 1]) {
+          waveTargets[WAVE_COUNT - 1] = energy;
+        }
+
+        // Shift voice history across the 42 dots every 46ms (exact Claude iOS rhythm)
+        if (now - lastShiftAt >= 46) {
+          lastShiftAt = now;
+          for (let i = 0; i < WAVE_COUNT - 1; i++) {
+            waveTargets[i] = waveTargets[i + 1];
+          }
+          // Sharpen slightly so spoken bursts form crisp vertical pills separated by dots
+          waveTargets[WAVE_COUNT - 1] = peakAccumulator > 0.07 ? peakAccumulator : 0;
+          peakAccumulator = 0;
         }
       }
 
       for (let i = 0; i < WAVE_COUNT; i++) {
-        const target = waveTargets[i];
-        waveLevels[i] += (target - waveLevels[i]) * 0.34;
-        waveTargets[i] *= 0.85;
-        const h = 2.5 + waveLevels[i] * 16.5;
+        waveLevels[i] += (waveTargets[i] - waveLevels[i]) * 0.42;
+        const h = 2.6 + waveLevels[i] * 17.4;
         waveBars[i].style.height = `${h.toFixed(1)}px`;
-        waveBars[i].classList.toggle("active", h > 3.5);
+        waveBars[i].classList.toggle("active", h > 3.4);
       }
+
       waveAnimId = requestAnimationFrame(runWaveAnimationLoop);
     }
 
+    async function startRecordingMode() {
+      if (isRecordingBar) {
+        stopRecordingMode();
+        return;
+      }
+      if (starting) return;
+      starting = true;
+
+      try {
+        if (!window.isSecureContext) {
+          showToast("میکروفون فقط روی HTTPS یا localhost کار می‌کند");
+          return;
+        }
+        if (IN_APP_BROWSER) {
+          showToast("برای دسترسی میکروفون لینک را در Chrome یا Safari باز کنید");
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("این مرورگر از دسترسی میکروفون پشتیبانی نمی‌کند");
+          return;
+        }
+
+        // Create/resume AudioContext synchronously on user gesture (critical for iOS Safari)
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          try {
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(() => {});
+            }
+          } catch (_) {}
+        }
+
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true
+            }
+          });
+        } catch (err) {
+          if (audioCtx) {
+            try { audioCtx.close(); } catch (_) {}
+            audioCtx = null;
+          }
+          if (err.name === "NotAllowedError" || err.name === "SecurityError") {
+            showToast("دسترسی میکروفون بسته است؛ از تنظیمات مرورگر مجازش کنید");
+          } else if (err.name === "NotFoundError") {
+            showToast("میکروفونی پیدا نشد");
+          } else if (err.name === "NotReadableError") {
+            showToast("میکروفون در اختیار برنامه دیگری است");
+          } else {
+            showToast("خطا در دسترسی به میکروفون");
+          }
+          return;
+        }
+
+        micStream = stream;
+        if (audioCtx) {
+          try {
+            if (audioCtx.state === "suspended") await audioCtx.resume();
+            const src = audioCtx.createMediaStreamSource(micStream);
+            analyserNode = audioCtx.createAnalyser();
+            analyserNode.fftSize = 256;
+            analyserNode.smoothingTimeConstant = 0.6;
+            src.connect(analyserNode);
+            timeData = new Uint8Array(analyserNode.fftSize);
+          } catch (_) {
+            analyserNode = null;
+          }
+        }
+
+        resetWaveformArrays();
+        recordingStartedAt = Date.now();
+        lastShiftAt = performance.now();
+        isRecordingBar = true;
+        isComposerExpanded = true;
+        composerForm.classList.add("is-recording", "expanded");
+        updateActionButton();
+        layoutComposer();
+        playEntranceRipple();
+        runWaveAnimationLoop();
+      } finally {
+        starting = false;
+      }
+    }
+
+    function stopRecordingMode() {
+      isRecordingBar = false;
+      composerForm.classList.remove("is-recording");
+      stopAudioVisualizer();
+
+      if (chatInput.value.trim().length === 0 && !hasAttachments()) {
+        collapseComposer();
+      } else {
+        isComposerExpanded = true;
+      }
+      updateActionButton();
+      layoutComposer();
+    }
+
     /* ============================================================
-       Speech Recognition Language Catalog
+       Speech Language Catalog (Kept for Voice Settings Sheet)
        ============================================================ */
     const GOOGLE_SPEECH_LANGUAGES = [
       { code: "auto", label: "خودکار", native: "Auto-detect (تشخیص هوشمند)" },
@@ -3048,202 +3156,6 @@
       closeVoiceSetupWithHop();
     });
 
-    /* ============================================================
-       Speech-to-Text + Mic Permission
-       ============================================================ */
-    const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-    const UA = navigator.userAgent || "";
-    const IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const IS_ANDROID = /Android/i.test(UA);
-    const IS_MOBILE = IS_IOS || IS_ANDROID;
-    const IN_APP_BROWSER = /Instagram|FBAN|FBAV|Telegram|Line\/|; wv\)/i.test(UA);
-
-    let recognition = null;
-    let baseTextBeforeDictate = "";
-    let committedText = "";
-    let micBlocked = false;
-    let restartTimer = null;
-    let starting = false;
-
-    function resolveSpeechLangCode(triggerMode) {
-      const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
-      if (chosen && chosen !== "auto") return chosen;
-      if (voiceLangCode && voiceLangCode !== "auto") return voiceLangCode;
-      const nav = (navigator.language || "").trim();
-      return nav.toLowerCase().startsWith("fa") ? "fa-IR" : nav || "fa-IR";
-    }
-
-    async function ensureMicPermission(keepStream) {
-      if (!window.isSecureContext) {
-        showToast("میکروفون فقط روی HTTPS کار می‌کند");
-        return false;
-      }
-      if (IN_APP_BROWSER) {
-        showToast("این مرورگر داخلی است؛ لینک را در Chrome یا Safari باز کنید");
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true }
-        });
-        if (keepStream) {
-          micStream = stream;
-        } else {
-          stream.getTracks().forEach((t) => t.stop());
-        }
-        return true;
-      } catch (err) {
-        if (err.name === "NotAllowedError" || err.name === "SecurityError") {
-          showToast("دسترسی میکروفون بسته است؛ از آیکون قفل کنار آدرس مجازش کنید");
-        } else if (err.name === "NotFoundError") {
-          showToast("میکروفونی پیدا نشد");
-        } else if (err.name === "NotReadableError") {
-          showToast("میکروفون در اختیار برنامه دیگری است");
-        } else {
-          showToast("خطا در دسترسی به میکروفون");
-        }
-        return false;
-      }
-    }
-
-    function renderDictation(interim = "") {
-      const spoken = (committedText + (interim ? " " + interim : ""))
-        .replace(/\s+/g, " ")
-        .trim();
-      chatInput.value = baseTextBeforeDictate
-        ? `${baseTextBeforeDictate} ${spoken}`.trim()
-        : spoken;
-      updateActionButton();
-      layoutComposer();
-    }
-
-    function stopRecordingMode(discardDraft = false) {
-      isRecordingBar = false;
-      isDictating = false;
-      clearTimeout(restartTimer);
-      composerForm.classList.remove("is-recording");
-      stopAudioVisualizer();
-
-      if (recognition) {
-        try {
-          recognition.onend = null;
-          recognition.onerror = null;
-          recognition.stop();
-        } catch (_) {}
-        recognition = null;
-      }
-
-      if (discardDraft) {
-        chatInput.value = preRecordText;
-        if (chatInput.value.trim().length === 0 && !hasAttachments()) {
-          collapseComposer();
-        }
-      } else if (chatInput.value.trim().length > 0 || hasAttachments()) {
-        isComposerExpanded = true;
-      }
-
-      updateActionButton();
-      layoutComposer();
-    }
-
-    function createRecognition(lang) {
-      const rec = new SpeechRecClass();
-      rec.lang = lang;
-      rec.interimResults = true;
-      rec.continuous = !IS_ANDROID;
-      rec.maxAlternatives = 1;
-
-      rec.onsoundstart = () => injectSpeechPulse(0.75);
-      rec.onspeechstart = () => injectSpeechPulse(0.95);
-
-      rec.onresult = (event) => {
-        let interim = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const r = event.results[i];
-          const tr = (r[0] && r[0].transcript) || "";
-          if (r.isFinal) {
-            committedText += (committedText ? " " : "") + tr.trim();
-          } else {
-            interim += tr;
-          }
-        }
-        injectSpeechPulse(0.92);
-        renderDictation(interim.trim());
-      };
-
-      rec.onerror = (event) => {
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          micBlocked = true;
-          stopRecordingMode(false);
-          showToast(
-            event.error === "not-allowed"
-              ? "مجوز میکروفون رد شد؛ از تنظیمات سایت مجازش کنید"
-              : "سرویس تشخیص گفتار در این مرورگر فعال نیست"
-          );
-        } else if (event.error === "audio-capture") {
-          micBlocked = true;
-          stopRecordingMode(false);
-          showToast("میکروفون در دسترس نیست");
-        } else if (event.error === "network") {
-          showToast("برای تبدیل صدا به متن اینترنت لازم است");
-        }
-      };
-
-      rec.onend = () => {
-        if (!isRecordingBar || micBlocked) return;
-        clearTimeout(restartTimer);
-        restartTimer = setTimeout(() => {
-          if (!isRecordingBar || micBlocked) return;
-          try { rec.start(); } catch (_) {}
-        }, 140);
-      };
-      return rec;
-    }
-
-    async function startRecordingMode(triggerMode = "voice") {
-      if (isRecordingBar) {
-        stopRecordingMode(false);
-        return;
-      }
-      if (starting) return;
-      starting = true;
-
-      try {
-        const wantAnalyser = !IS_MOBILE;
-        const allowed = await ensureMicPermission(wantAnalyser);
-        if (!allowed) return;
-
-        micBlocked = false;
-        committedText = "";
-        preRecordText = chatInput.value;
-        baseTextBeforeDictate = chatInput.value.trimEnd();
-
-        isRecordingBar = true;
-        isComposerExpanded = true;
-        composerForm.classList.add("is-recording", "expanded");
-        updateActionButton();
-        layoutComposer();
-        startAudioVisualizer();
-
-        if (!SpeechRecClass) {
-          showToast("این مرورگر تبدیل گفتار به متن را پشتیبانی نمی‌کند (Chrome یا Safari)");
-          return;
-        }
-
-        try {
-          recognition = createRecognition(resolveSpeechLangCode(triggerMode));
-          isDictating = true;
-          recognition.start();
-        } catch (_) {
-          showToast("خطا در فعال‌سازی تشخیص گفتار");
-          stopRecordingMode(false);
-        }
-      } finally {
-        starting = false;
-      }
-    }
-
     voiceContinueBtn.addEventListener("click", () => {
       voiceSetupDone = true;
       try {
@@ -3252,11 +3164,12 @@
         localStorage.setItem(VOICE_LANG_KEY, voiceLangCode);
       } catch (_) {}
 
-      const trigger = pendingVoiceTrigger || "voice";
+      const hadTrigger = pendingVoiceTrigger;
       pendingVoiceTrigger = null;
       closeAllSheets();
-
-      startRecordingMode(trigger);
+      if (hadTrigger) {
+        startRecordingMode();
+      }
     });
 
     /* ============================================================
@@ -3762,7 +3675,7 @@
 
     attachBtn.addEventListener("click", () => {
       if (isRecordingBar) {
-        stopRecordingMode(true);
+        stopRecordingMode();
         showToast("ضبط صدا لغو شد");
         return;
       }
@@ -3965,7 +3878,7 @@
 
       micIcon.setAttribute("aria-hidden", String(isRecordingBar));
       stopIcon.setAttribute("aria-hidden", String(!isRecordingBar));
-      micBtn.setAttribute("aria-label", isRecordingBar ? "توقف ضبط" : "تبدیل صدا به متن");
+      micBtn.setAttribute("aria-label", isRecordingBar ? "توقف ضبط" : "ضبط صدا");
 
       const showSend = isRecordingBar || hasContent;
       waveIcon.setAttribute("aria-hidden", String(showSend));
@@ -3976,14 +3889,16 @@
     }
 
     function sendMessage(text) {
+      let sentVoiceDuration = "";
       if (isRecordingBar) {
-        stopRecordingMode(false);
-        text = chatInput.value;
+        const secs = Math.max(1, Math.round((Date.now() - recordingStartedAt) / 1000));
+        sentVoiceDuration = toPersianDigits(formatDuration(secs));
+        stopRecordingMode();
       }
       const clean = text.trim();
       const chosenPhotos = getSelectedGalleryItems();
       const chosenFiles = [...pendingFiles];
-      if (!clean && chosenPhotos.length === 0 && chosenFiles.length === 0) {
+      if (!clean && chosenPhotos.length === 0 && chosenFiles.length === 0 && !sentVoiceDuration) {
         showToast("پیامی برای ارسال ثبت نشد");
         return;
       }
@@ -4021,6 +3936,11 @@
         const txt = document.createElement("span");
         txt.textContent = clean;
         inner.appendChild(txt);
+      } else if (sentVoiceDuration) {
+        const voiceNote = document.createElement("span");
+        voiceNote.className = "msg-voice-pill";
+        voiceNote.textContent = `🎙️ پیام صوتی · ${sentVoiceDuration}`;
+        inner.appendChild(voiceNote);
       }
 
       userBubble.appendChild(inner);
@@ -4045,6 +3965,8 @@
         const replyText = reply.querySelector("span:last-child");
         if (appShell.classList.contains("ghost-active")) {
           replyText.textContent = "حالت روح فعاله — این گفتگو ذخیره نمی‌شه.";
+        } else if (sentVoiceDuration && !clean) {
+          replyText.textContent = "پیام صوتی‌ت رو دریافت کردم!";
         } else if (chosenPhotos.length > 0) {
           replyText.textContent = "تصاویر رو دریافت کردم! هر وقت آماده‌ای عکس بعدی طراحی رو بفرست.";
         } else {
@@ -4074,12 +3996,12 @@
         openBottomSheet(voiceSetupSheet, "voiceSetup");
         return;
       }
-      startRecordingMode("voice");
+      startRecordingMode();
     });
 
     micBtn.addEventListener("click", () => {
       if (isRecordingBar) {
-        stopRecordingMode(false);
+        stopRecordingMode();
         return;
       }
       if (!voiceSetupDone) {
@@ -4087,7 +4009,7 @@
         openBottomSheet(voiceSetupSheet, "voiceSetup");
         return;
       }
-      startRecordingMode("dictate");
+      startRecordingMode();
     });
 
     function setDrawer(open) {
