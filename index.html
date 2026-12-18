@@ -15,11 +15,12 @@
       --text-primary: #1c1c1e;
       --text-strong: #000000;
       --text-muted: #6e6e73;
-      --placeholder: #6e6e73;
+      --placeholder: #7a7a7e;
       --coral: #c66546;
       --coral-hover: #b85a3b;
 
       --lg-fill: transparent;
+      --composer-fill: rgba(252, 252, 252, 0.78);
       --lg-rim: linear-gradient(
         90deg,
         rgba(0, 0, 0, 0.12) 0%,
@@ -37,16 +38,16 @@
         inset 0 -5px 8px -5px rgba(0, 0, 0, 0.02),
         inset 8px 0 12px -8px rgba(0, 0, 0, 0.028),
         inset -8px 0 12px -8px rgba(0, 0, 0, 0.028),
-        0 6px 18px -4px rgba(0, 0, 0, 0.042),
-        0 1.5px 4px rgba(0, 0, 0, 0.02);
+        0 6px 20px -4px rgba(0, 0, 0, 0.05),
+        0 1.5px 4px rgba(0, 0, 0, 0.022);
 
       --lg-panel-fill: rgba(255, 255, 255, 0.85);
 
-      --soft-circle-bg: #f5f5f5;
-      --soft-circle-hover: #eaeaea;
+      --soft-circle-bg: #efeeec;
+      --soft-circle-hover: #e5e4e1;
       --solid-dark-bg: #181818;
       --solid-dark-fg: #ffffff;
-      --wave-dot-idle: #6b6b6e;
+      --wave-dot-idle: rgba(0, 0, 0, 0.45);
       --wave-dot-active: #000000;
 
       --sheet-bg: rgba(251, 251, 252, 0.96);
@@ -81,6 +82,7 @@
       --placeholder: #8e8e93;
 
       --lg-fill: transparent;
+      --composer-fill: rgba(28, 28, 30, 0.78);
       --lg-rim: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0.32) 0%,
@@ -102,7 +104,7 @@
       --soft-circle-hover: #3a3a3c;
       --solid-dark-bg: #0a0a0a;
       --solid-dark-fg: #ffffff;
-      --wave-dot-idle: #76767a;
+      --wave-dot-idle: rgba(255, 255, 255, 0.42);
       --wave-dot-active: #ffffff;
 
       --sheet-bg: rgba(28, 28, 30, 0.96);
@@ -589,6 +591,9 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* ============================================================
+       Bottom Floating Frosted Liquid Glass Composer
+       ============================================================ */
     .composer-wrap {
       position: absolute;
       bottom: 0;
@@ -605,16 +610,20 @@
       height: var(--composer-h, 56px);
       border-radius: 28px;
       overflow: hidden;
+      background: var(--composer-fill);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
       transition:
-        height 0.4s var(--morph-ease),
+        height 0.42s var(--morph-ease),
         transform 0.38s var(--spring),
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        background-color 0.3s ease;
     }
 
     .composer-bar.expanded,
     .composer-bar.has-media,
     .composer-bar.is-recording {
-      --glint-op: 0.22;
+      --glint-op: 0.2;
     }
 
     .composer-top-fade {
@@ -643,8 +652,8 @@
     .composer-scroll-area {
       position: absolute !important;
       top: var(--sa-top, 10px);
-      left: var(--sa-left, 54px);
-      right: var(--sa-right, 98px);
+      left: var(--sa-left, 56px);
+      right: var(--sa-right, 102px);
       height: var(--sa-h, 36px);
       display: flex;
       flex-direction: column;
@@ -654,9 +663,9 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       transition:
-        top 0.4s var(--morph-ease),
-        left 0.4s var(--morph-ease),
-        right 0.4s var(--morph-ease),
+        top 0.42s var(--morph-ease),
+        left 0.42s var(--morph-ease),
+        right 0.42s var(--morph-ease),
         height 0.26s ease;
     }
 
@@ -816,7 +825,7 @@
       resize: none;
       background: transparent;
       font-family: var(--font-fa);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 400;
       line-height: 28px;
       color: var(--text-strong);
@@ -832,18 +841,19 @@
     .composer-bar.has-media .composer-input,
     .composer-bar.is-recording .composer-input {
       line-height: 24px;
-      padding: 2px 8px;
+      padding: 3px 8px;
     }
 
     .composer-input::placeholder {
       color: var(--placeholder);
     }
 
+    /* Circular Toolbar Buttons (38px balanced with screenshot) */
     .composer-circle {
       position: absolute !important;
-      bottom: 10px;
-      width: 36px;
-      height: 36px;
+      bottom: 9px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       display: inline-flex;
@@ -852,17 +862,25 @@
       cursor: pointer;
       padding: 0;
       transition:
-        transform 0.34s var(--spring),
-        background-color 0.22s ease,
-        color 0.2s ease;
+        bottom 0.4s var(--morph-ease),
+        transform 0.36s var(--spring),
+        background-color 0.24s ease,
+        color 0.2s ease,
+        box-shadow 0.24s ease;
     }
 
-    #attachBtn { left: 10px; }
-    #micBtn { right: 54px; }
-    #actionBtn { right: 10px; }
+    .composer-bar.expanded .composer-circle,
+    .composer-bar.has-media .composer-circle,
+    .composer-bar.is-recording .composer-circle {
+      bottom: 11px;
+    }
+
+    #attachBtn { left: 11px; }
+    #micBtn { right: 57px; }
+    #actionBtn { right: 11px; }
 
     #attachBtn .icon-plus-lg {
-      transition: transform 0.38s var(--spring);
+      transition: transform 0.42s var(--spring);
     }
 
     .composer-bar.is-recording #attachBtn .icon-plus-lg {
@@ -895,7 +913,7 @@
     .composer-circle.is-send {
       background: var(--coral);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(198, 101, 70, 0.3);
+      box-shadow: 0 3px 10px rgba(198, 101, 70, 0.28);
     }
 
     .composer-circle.is-send:hover {
@@ -905,34 +923,93 @@
 
     .icon-plus-lg { width: 22px; height: 22px; display: block; }
     .icon-mic-lg  { width: 23px; height: 23px; display: block; }
-    .icon-wave-lg { width: 25px; height: 25px; display: block; }
+    .icon-wave-lg { width: 24px; height: 24px; display: block; }
+
+    /* Smooth Cross-Morph inside #micBtn (Mic <-> Crisp Black Rounded Square) */
+    #micBtn .icon-mic-lg,
+    #micBtn .icon-stop-sq,
+    #actionBtn .icon-wave-lg,
+    #actionBtn .icon-send-arrow {
+      position: absolute;
+      transition:
+        opacity 0.22s ease,
+        transform 0.38s var(--spring),
+        filter 0.22s ease;
+    }
+
+    #micBtn .icon-mic-lg {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+
+    .composer-bar.is-recording #micBtn .icon-mic-lg {
+      opacity: 0;
+      transform: scale(0.45);
+      filter: blur(4px);
+      pointer-events: none;
+    }
 
     .icon-stop-sq {
       width: 12px;
       height: 12px;
       border-radius: 3.5px;
       background: var(--icon-color);
-      display: block;
-      animation: stopPopIn 0.28s var(--spring);
+      opacity: 0;
+      transform: scale(0.4);
+      filter: blur(4px);
+      pointer-events: none;
     }
 
-    @keyframes stopPopIn {
-      from { transform: scale(0.5); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
+    .composer-bar.is-recording #micBtn .icon-stop-sq {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
     }
 
+    /* Smooth Cross-Morph inside #actionBtn (Wave <-> Coral Send Arrow) */
+    #actionBtn .icon-wave-lg {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+
+    #actionBtn.is-send .icon-wave-lg {
+      opacity: 0;
+      transform: scale(0.45);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    #actionBtn .icon-send-arrow {
+      width: 21px;
+      height: 21px;
+      opacity: 0;
+      transform: scale(0.45) translateY(4px);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    #actionBtn.is-send .icon-send-arrow {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0px);
+    }
+
+    /* ============================================================
+       42-Dot Live Dotted Waveform (Exact Claude iOS Match)
+       ============================================================ */
     .voice-dots-wave {
       position: absolute !important;
-      bottom: 10px;
-      left: 58px;
-      right: 100px;
-      height: 36px;
+      bottom: 11px;
+      left: 62px;
+      right: 108px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2px;
       opacity: 0;
-      transform: scaleX(0.75);
+      transform: scaleX(0.72);
       filter: blur(4px);
       pointer-events: none;
       transition:
@@ -946,59 +1023,31 @@
       transform: scaleX(1);
       filter: blur(0px);
       transition:
-        opacity 0.28s ease 0.08s,
-        transform 0.42s var(--spring) 0.06s,
-        filter 0.24s ease 0.06s;
+        opacity 0.28s ease 0.09s,
+        transform 0.44s var(--spring) 0.07s,
+        filter 0.24s ease 0.07s;
     }
 
     .voice-dot-bar {
-      width: 2.6px;
-      height: 2.6px;
+      width: 2.5px;
+      height: 2.5px;
       border-radius: 9999px;
       background: var(--wave-dot-idle);
       flex-shrink: 0;
       will-change: height, background-color;
-      transition: background-color 0.18s ease, height 0.08s linear;
+      transition: background-color 0.12s ease;
     }
 
     .voice-dot-bar.active {
       background: var(--wave-dot-active);
     }
 
-    /* Recording pulse ring on the stop button */
-    .composer-bar.is-recording #micBtn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid #d94a3f;
-      animation: recPulse 1.5s ease-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes recPulse {
-      0%   { transform: scale(1);   opacity: 0.7; }
-      100% { transform: scale(1.7); opacity: 0; }
-    }
-
-    .composer-bar.is-recording #micBtn {
-      background: rgba(217, 74, 63, 0.12);
-    }
-
-    .composer-bar.is-recording .icon-stop-sq {
-      background: #d94a3f;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .composer-bar.is-recording #micBtn::after { animation: none; }
-    }
-
     .model-pill {
       position: absolute !important;
-      bottom: 10px;
-      left: 54px;
-      height: 36px;
-      max-width: calc(100% - 156px);
+      bottom: 11px;
+      left: 57px;
+      height: 38px;
+      max-width: calc(100% - 166px);
       padding: 0 14px;
       border-radius: 9999px;
       border: none;
@@ -2236,8 +2285,8 @@
 
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
           <svg viewBox="0 0 24 24" class="icon-plus-lg" aria-hidden="true">
-            <line x1="12" y1="4.4" x2="12" y2="19.6" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
-            <line x1="4.4" y1="12" x2="19.6" y2="12" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+            <line x1="12" y1="4.8" x2="12" y2="19.2" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
+            <line x1="4.8" y1="12" x2="19.2" y2="12" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
           </svg>
         </button>
 
@@ -2254,7 +2303,7 @@
             <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
             <line x1="12" y1="17.4" x2="12" y2="20.8" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
           </svg>
-          <span class="icon-stop-sq" id="stopIcon" aria-hidden="true" hidden></span>
+          <span class="icon-stop-sq" id="stopIcon" aria-hidden="true"></span>
         </button>
 
         <button class="composer-circle solid-black" id="actionBtn" type="button" aria-label="حالت صوتی">
@@ -2265,8 +2314,8 @@
             <line x1="15.9" y1="8.2" x2="15.9" y2="15.8" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
             <line x1="19.8" y1="11.3" x2="19.8" y2="12.7" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" />
           </svg>
-          <svg viewBox="0 0 24 24" class="icon-plus-lg" id="sendIcon" aria-hidden="true" hidden>
-            <path d="M12 19V5M12 5L6 11M12 5L18 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <svg viewBox="0 0 24 24" class="icon-send-arrow" id="sendIcon" aria-hidden="true">
+            <path d="M12 19V5M12 5L6 11M12 5L18 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
       </form>
@@ -2658,19 +2707,19 @@
 
     document.querySelectorAll(".lg-surface").forEach(bindGlint);
 
-    function showToast(message, ms = 3200) {
+    function showToast(message) {
       toast.textContent = message;
       toast.classList.add("visible");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove("visible");
-      }, ms);
+      }, 3200);
     }
 
     /* ============================================================
-       32-Dot Live Equalizer Waveform
+       42-Dot Crisp Claude-Style Dotted Waveform (60fps Butter Smooth)
        ============================================================ */
-    const WAVE_COUNT = 32;
+    const WAVE_COUNT = 42;
     const waveBars = [];
     const waveLevels = new Float32Array(WAVE_COUNT);
     const waveTargets = new Float32Array(WAVE_COUNT);
@@ -2688,23 +2737,27 @@
     let freqData = null;
     let waveAnimId = null;
     let speechPulseEnergy = 0;
+    let lastPulseAt = 0;
 
     function injectSpeechPulse(strength = 0.85) {
       speechPulseEnergy = Math.max(speechPulseEnergy, strength);
-      const center = Math.floor(4 + Math.random() * (WAVE_COUNT - 8));
+      lastPulseAt = performance.now();
+      // Sharp localized cluster + occasional secondary harmonic spike (like screenshot!)
+      const center = Math.floor(3 + Math.random() * (WAVE_COUNT - 6));
       for (let i = 0; i < WAVE_COUNT; i++) {
         const dist = Math.abs(i - center);
-        if (dist <= 3) {
-          const factor = (1 - dist / 4) * strength * (0.6 + Math.random() * 0.45);
-          waveTargets[i] = Math.max(waveTargets[i], factor);
+        if (dist <= 2) {
+          const factor = (1 - dist / 2.6) * strength * (0.72 + Math.random() * 0.35);
+          waveTargets[i] = Math.max(waveTargets[i], Math.min(1, factor));
         }
+      }
+      if (Math.random() < 0.55) {
+        const mirror = Math.max(2, Math.min(WAVE_COUNT - 3, WAVE_COUNT - 1 - center + Math.floor(Math.random() * 5 - 2)));
+        waveTargets[mirror] = Math.max(waveTargets[mirror], strength * (0.45 + Math.random() * 0.35));
       }
     }
 
-    /* Uses the live mic stream (desktop only) for a real analyser,
-       otherwise falls back to a speech-event driven wave. */
-    function attachAnalyser() {
-      if (analyserNode) return;
+    function startAudioVisualizer() {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (micStream && AC) {
         try {
@@ -2712,17 +2765,13 @@
           const src = audioCtx.createMediaStreamSource(micStream);
           analyserNode = audioCtx.createAnalyser();
           analyserNode.fftSize = 128;
-          analyserNode.smoothingTimeConstant = 0.78;
+          analyserNode.smoothingTimeConstant = 0.72;
           src.connect(analyserNode);
           freqData = new Uint8Array(analyserNode.frequencyBinCount);
         } catch (_) {
           analyserNode = null;
         }
       }
-    }
-
-    function startAudioVisualizer() {
-      attachAnalyser();
       runWaveAnimationLoop();
     }
 
@@ -2745,39 +2794,38 @@
       for (let i = 0; i < WAVE_COUNT; i++) {
         waveLevels[i] = 0;
         waveTargets[i] = 0;
-        waveBars[i].style.height = "2.6px";
+        waveBars[i].style.height = "2.5px";
         waveBars[i].classList.remove("active");
       }
     }
 
     function runWaveAnimationLoop() {
       if (!isRecordingBar) return;
-      const t = performance.now() / 1000;
+      const now = performance.now();
 
       if (analyserNode && freqData) {
         analyserNode.getByteFrequencyData(freqData);
         for (let i = 0; i < WAVE_COUNT; i++) {
-          const bin = Math.min(freqData.length - 1, Math.floor((i / WAVE_COUNT) * freqData.length * 0.65) + 1);
-          const norm = Math.max(0, (freqData[bin] - 18) / 200);
-          waveTargets[i] = Math.max(waveTargets[i] * 0.75, Math.min(1, norm));
+          const bin = Math.min(freqData.length - 1, Math.floor((i / WAVE_COUNT) * (freqData.length * 0.62)) + 1);
+          // Noise gate keeps silent dots completely calm at 2.5px while voice jumps sharply
+          const raw = (freqData[bin] - 28) / 185;
+          const gated = raw > 0.08 ? Math.pow(Math.min(1, raw), 1.35) : 0;
+          waveTargets[i] = Math.max(waveTargets[i] * 0.68, gated);
         }
       } else {
-        speechPulseEnergy *= 0.94;
-        if (speechPulseEnergy > 0.12 && Math.random() < 0.45) {
-          injectSpeechPulse(speechPulseEnergy * (0.7 + Math.random() * 0.4));
+        speechPulseEnergy *= 0.945;
+        if (speechPulseEnergy > 0.14 && now - lastPulseAt > 95 && Math.random() < 0.45) {
+          injectSpeechPulse(speechPulseEnergy * (0.65 + Math.random() * 0.4));
         }
       }
 
       for (let i = 0; i < WAVE_COUNT; i++) {
-        const idle = (Math.sin(t * 2.4 + i * 0.5) * 0.5 + 0.5) * 0.08; // breathing
-        const left = waveTargets[Math.max(0, i - 1)];
-        const right = waveTargets[Math.min(WAVE_COUNT - 1, i + 1)];
-        const target = Math.max(idle, waveTargets[i] * 0.7 + (left + right) * 0.15);
-        waveLevels[i] += (target - waveLevels[i]) * 0.24;
-        waveTargets[i] *= 0.88;
-        const h = 2.6 + waveLevels[i] * 18;
+        const target = waveTargets[i];
+        waveLevels[i] += (target - waveLevels[i]) * 0.34;
+        waveTargets[i] *= 0.85;
+        const h = 2.5 + waveLevels[i] * 16.5;
         waveBars[i].style.height = `${h.toFixed(1)}px`;
-        waveBars[i].classList.toggle("active", h > 4.4);
+        waveBars[i].classList.toggle("active", h > 3.5);
       }
       waveAnimId = requestAnimationFrame(runWaveAnimationLoop);
     }
@@ -3001,7 +3049,7 @@
     });
 
     /* ============================================================
-       Speech-to-Text + Mic Permission (fixed)
+       Speech-to-Text + Mic Permission
        ============================================================ */
     const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     const UA = navigator.userAgent || "";
@@ -3016,142 +3064,6 @@
     let micBlocked = false;
     let restartTimer = null;
     let starting = false;
-    let speechBroken = false;      // native speech service unavailable -> use Whisper fallback
-    let fallbackMode = false;
-    let mediaRecorder = null;
-    let recChunks = [];
-    let lastTrigger = "voice";
-    let transcribing = false;
-    let whisperPipe = null;
-
-    const WHISPER_LANGS = {
-      fa: "persian", en: "english", ar: "arabic", tr: "turkish", az: "azerbaijani", ur: "urdu",
-      hi: "hindi", de: "german", fr: "french", es: "spanish", it: "italian", pt: "portuguese",
-      ru: "russian", zh: "chinese", ja: "japanese", ko: "korean", nl: "dutch", sv: "swedish",
-      pl: "polish", uk: "ukrainian", he: "hebrew", el: "greek", cs: "czech", ro: "romanian",
-      hu: "hungarian", da: "danish", fi: "finnish", id: "indonesian", vi: "vietnamese", th: "thai"
-    };
-
-    function whisperLangFor(triggerMode) {
-      const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
-      if (!chosen || chosen === "auto") return null;
-      return WHISPER_LANGS[chosen.split("-")[0].toLowerCase()] || null;
-    }
-
-    function startFallbackRecording() {
-      fallbackMode = true;
-      recChunks = [];
-      if (!window.MediaRecorder || !micStream) {
-        showToast("این مرورگر ضبط صدا را پشتیبانی نمی‌کند");
-        stopRecordingMode(true);
-        return;
-      }
-      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"];
-      const mime = types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
-      try {
-        mediaRecorder = new MediaRecorder(micStream, mime ? { mimeType: mime } : undefined);
-      } catch (_) {
-        showToast("خطا در شروع ضبط صدا");
-        stopRecordingMode(true);
-        return;
-      }
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size) recChunks.push(e.data);
-      };
-      mediaRecorder.start(250);
-      showToast("حالت جایگزین فعال شد؛ بعد از توقف، متن نوشته می‌شود", 3800);
-    }
-
-    async function switchToFallback() {
-      if (fallbackMode) return;
-      speechBroken = true;
-      clearTimeout(restartTimer);
-      if (recognition) {
-        try {
-          recognition.onend = null;
-          recognition.onerror = null;
-          recognition.abort();
-        } catch (_) {}
-        recognition = null;
-      }
-      isDictating = false;
-      if (!micStream) {
-        await new Promise((r) => setTimeout(r, 300));
-        try {
-          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        } catch (_) {
-          showToast("میکروفون در دسترس نیست");
-          stopRecordingMode(true);
-          return;
-        }
-      }
-      if (!isRecordingBar) {
-        micStream.getTracks().forEach((t) => t.stop());
-        micStream = null;
-        return;
-      }
-      attachAnalyser();
-      startFallbackRecording();
-    }
-
-    async function blobToMono16k(blob) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AC();
-      const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
-      try { ctx.close(); } catch (_) {}
-      const len = Math.max(1, Math.ceil(buf.duration * 16000));
-      const off = new OfflineAudioContext(1, len, 16000);
-      const src = off.createBufferSource();
-      src.buffer = buf;
-      src.connect(off.destination);
-      src.start();
-      const rendered = await off.startRendering();
-      return rendered.getChannelData(0);
-    }
-
-    async function loadWhisper() {
-      if (whisperPipe) return whisperPipe;
-      const mod = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
-      mod.env.allowLocalModels = false;
-      whisperPipe = await mod.pipeline("automatic-speech-recognition", "Xenova/whisper-base", {
-        progress_callback: (p) => {
-          if (p && p.status === "progress" && typeof p.progress === "number") {
-            chatInput.placeholder = `دانلود مدل تبدیل گفتار… ${toPersianDigits(Math.round(p.progress))}٪`;
-          }
-        }
-      });
-      return whisperPipe;
-    }
-
-    async function transcribeBlob(blob) {
-      if (transcribing) return;
-      transcribing = true;
-      const oldPlaceholder = chatInput.placeholder;
-      chatInput.placeholder = "در حال تبدیل صدا به متن…";
-      expandComposer();
-      try {
-        const audio = await blobToMono16k(blob);
-        const pipe = await loadWhisper();
-        chatInput.placeholder = "در حال تبدیل صدا به متن…";
-        const lang = whisperLangFor(lastTrigger);
-        const opts = { task: "transcribe", chunk_length_s: 30, stride_length_s: 5 };
-        if (lang) opts.language = lang;
-        const out = await pipe(audio, opts);
-        const text = ((out && out.text) || "").trim();
-        if (text) {
-          chatInput.value = (chatInput.value.trimEnd() + " " + text).trim();
-          updateActionButton();
-          layoutComposer();
-        } else {
-          showToast("صدایی تشخیص داده نشد");
-        }
-      } catch (err) {
-        showToast("تبدیل صدا به متن انجام نشد؛ اینترنت را بررسی کنید");
-      } finally {
-        transcribing = false;
-        chatInput.placeholder = "از نیوکس بپرس !";
-      }
-    }
 
     function resolveSpeechLangCode(triggerMode) {
       const chosen = triggerMode === "voice" ? voiceLangCode : dictationLangCode;
@@ -3161,8 +3073,6 @@
       return nav.toLowerCase().startsWith("fa") ? "fa-IR" : nav || "fa-IR";
     }
 
-    /* Ask for mic permission directly inside the user's click so the
-       browser prompt always appears. */
     async function ensureMicPermission(keepStream) {
       if (!window.isSecureContext) {
         showToast("میکروفون فقط روی HTTPS کار می‌کند");
@@ -3209,21 +3119,6 @@
     }
 
     function stopRecordingMode(discardDraft = false) {
-      const mr = mediaRecorder;
-      mediaRecorder = null;
-      fallbackMode = false;
-      if (mr && mr.state !== "inactive") {
-        const mime = mr.mimeType;
-        mr.onstop = () => {
-          const chunks = recChunks;
-          recChunks = [];
-          if (!discardDraft && chunks.length) {
-            transcribeBlob(new Blob(chunks, { type: mime || "audio/webm" }));
-          }
-        };
-        try { mr.stop(); } catch (_) {}
-      }
-
       isRecordingBar = false;
       isDictating = false;
       clearTimeout(restartTimer);
@@ -3256,10 +3151,10 @@
       const rec = new SpeechRecClass();
       rec.lang = lang;
       rec.interimResults = true;
-      rec.continuous = !IS_ANDROID; // Android duplicates text in continuous mode
+      rec.continuous = !IS_ANDROID;
       rec.maxAlternatives = 1;
 
-      rec.onsoundstart = () => injectSpeechPulse(0.7);
+      rec.onsoundstart = () => injectSpeechPulse(0.75);
       rec.onspeechstart = () => injectSpeechPulse(0.95);
 
       rec.onresult = (event) => {
@@ -3273,18 +3168,19 @@
             interim += tr;
           }
         }
-        injectSpeechPulse(0.9);
+        injectSpeechPulse(0.92);
         renderDictation(interim.trim());
       };
 
       rec.onerror = (event) => {
-        if (event.error === "service-not-allowed" || event.error === "language-not-supported") {
-          micBlocked = true;
-          switchToFallback();
-        } else if (event.error === "not-allowed") {
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
           micBlocked = true;
           stopRecordingMode(false);
-          showToast("مجوز میکروفون رد شد؛ از تنظیمات سایت مجازش کنید");
+          showToast(
+            event.error === "not-allowed"
+              ? "مجوز میکروفون رد شد؛ از تنظیمات سایت مجازش کنید"
+              : "سرویس تشخیص گفتار در این مرورگر فعال نیست"
+          );
         } else if (event.error === "audio-capture") {
           micBlocked = true;
           stopRecordingMode(false);
@@ -3311,17 +3207,11 @@
         return;
       }
       if (starting) return;
-      if (transcribing) {
-        showToast("لطفاً تا پایان تبدیل صدای قبلی صبر کنید");
-        return;
-      }
       starting = true;
-      lastTrigger = triggerMode;
 
       try {
-        const useFallback = !SpeechRecClass || speechBroken;
-        // 1) Get the permission first (the browser prompt appears here)
-        const allowed = await ensureMicPermission(!IS_MOBILE || useFallback);
+        const wantAnalyser = !IS_MOBILE;
+        const allowed = await ensureMicPermission(wantAnalyser);
         if (!allowed) return;
 
         micBlocked = false;
@@ -3336,8 +3226,8 @@
         layoutComposer();
         startAudioVisualizer();
 
-        if (useFallback) {
-          startFallbackRecording();
+        if (!SpeechRecClass) {
+          showToast("این مرورگر تبدیل گفتار به متن را پشتیبانی نمی‌کند (Chrome یا Safari)");
           return;
         }
 
@@ -3346,7 +3236,8 @@
           isDictating = true;
           recognition.start();
         } catch (_) {
-          switchToFallback();
+          showToast("خطا در فعال‌سازی تشخیص گفتار");
+          stopRecordingMode(false);
         }
       } finally {
         starting = false;
@@ -3396,8 +3287,8 @@
         composerForm.classList.remove("expanded", "has-top-fade");
         composerForm.style.setProperty("--composer-h", "56px");
         composerForm.style.setProperty("--sa-top", "10px");
-        composerForm.style.setProperty("--sa-left", "54px");
-        composerForm.style.setProperty("--sa-right", "98px");
+        composerForm.style.setProperty("--sa-left", "56px");
+        composerForm.style.setProperty("--sa-right", "102px");
         composerForm.style.setProperty("--sa-h", "36px");
         composerForm.style.setProperty("--ta-h", "36px");
         composerScrollArea.scrollTop = 0;
@@ -3410,7 +3301,7 @@
 
       taMirror.textContent = chatInput.value.length > 0 ? chatInput.value + "\u200b" : " ";
       const rawTextH = taMirror.offsetHeight;
-      const minTextH = mediaActive && chatInput.value.length === 0 ? 32 : 38;
+      const minTextH = mediaActive && chatInput.value.length === 0 ? 32 : 40;
       const taH = Math.max(minTextH, rawTextH);
 
       const mediaBlockH = mediaActive ? 90 : 0;
@@ -3422,11 +3313,11 @@
         Math.round(window.innerHeight * 0.44)
       );
       const scrollH = Math.min(contentH, Math.max(mediaBlockH + 40, maxScrollH));
-      const totalBoxH = scrollH + 66;
+      const totalBoxH = scrollH + 68;
 
-      composerForm.style.setProperty("--sa-top", "10px");
-      composerForm.style.setProperty("--sa-left", "10px");
-      composerForm.style.setProperty("--sa-right", "10px");
+      composerForm.style.setProperty("--sa-top", "12px");
+      composerForm.style.setProperty("--sa-left", "12px");
+      composerForm.style.setProperty("--sa-right", "12px");
       composerForm.style.setProperty("--ta-h", `${taH}px`);
       composerForm.style.setProperty("--sa-h", `${scrollH}px`);
       composerForm.style.setProperty("--composer-h", `${totalBoxH}px`);
@@ -4062,7 +3953,7 @@
     });
 
     /* ============================================================
-       Chat Composer, Messaging & Voice Action Buttons
+       Chat Composer, Messaging & Voice Action Buttons (Cross-Morph)
        ============================================================ */
     function updateActionButton() {
       const hasContent =
@@ -4072,23 +3963,19 @@
 
       attachBtn.setAttribute("aria-label", isRecordingBar ? "لغو ضبط صدا" : "افزودن پیوست");
 
-      micIcon.hidden = isRecordingBar;
-      stopIcon.hidden = !isRecordingBar;
+      micIcon.setAttribute("aria-hidden", String(isRecordingBar));
+      stopIcon.setAttribute("aria-hidden", String(!isRecordingBar));
       micBtn.setAttribute("aria-label", isRecordingBar ? "توقف ضبط" : "تبدیل صدا به متن");
 
       const showSend = isRecordingBar || hasContent;
-      waveIcon.hidden = showSend;
-      sendIcon.hidden = !showSend;
+      waveIcon.setAttribute("aria-hidden", String(showSend));
+      sendIcon.setAttribute("aria-hidden", String(!showSend));
       actionBtn.classList.toggle("is-send", showSend);
       actionBtn.classList.toggle("solid-black", !showSend);
       actionBtn.setAttribute("aria-label", showSend ? "ارسال پیام" : "حالت صوتی");
     }
 
     function sendMessage(text) {
-      if (isRecordingBar && fallbackMode) {
-        stopRecordingMode(false);
-        return;
-      }
       if (isRecordingBar) {
         stopRecordingMode(false);
         text = chatInput.value;
