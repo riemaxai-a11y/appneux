@@ -2276,6 +2276,277 @@
       transform: translateX(-50%) translateY(0) scale(1);
       transition: opacity 0.22s ease, transform 0.36s var(--spring), visibility 0s linear 0s;
     }
+
+    /* ============================================================
+       Full-Screen Voice Mode View (Liquid Glass)
+       ============================================================ */
+    .voice-mode-view {
+      position: absolute;
+      inset: 0;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 26;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.96);
+      filter: blur(8px);
+      transition:
+        opacity 0.32s ease,
+        transform 0.44s var(--morph-ease),
+        filter 0.3s ease,
+        visibility 0s linear 0.32s,
+        background-color 0.34s ease;
+    }
+
+    .app-shell.ghost-active .voice-mode-view {
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(214, 119, 86, 0.1), transparent 44%),
+        radial-gradient(circle at 82% 92%, rgba(130, 165, 255, 0.08), transparent 48%);
+    }
+
+    .voice-mode-view.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.32s ease,
+        transform 0.46s var(--morph-ease),
+        filter 0.3s ease,
+        visibility 0s linear 0s,
+        background-color 0.34s ease;
+    }
+
+    .voice-mode-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(12px, env(safe-area-inset-top)) 15px 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .voice-mode-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(max(12px, env(safe-area-inset-top)) + 56px) 20px 88px;
+    }
+
+    .voice-mode-orb-wrap {
+      position: relative;
+      width: clamp(188px, 48vw, 214px);
+      height: clamp(188px, 48vw, 214px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: voiceOrbFloat 4.2s ease-in-out infinite;
+      transition: transform 0.42s var(--morph-ease), opacity 0.24s ease;
+    }
+
+    .app-shell.keyboard-open .voice-mode-orb-wrap {
+      transform: scale(0.76);
+    }
+
+    @keyframes voiceOrbFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    .voice-mode-orb {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(
+        148deg,
+        #00bfa5 0%,
+        #06c9b0 36%,
+        #d9fbf5 54%,
+        #b8f3e9 72%,
+        #a4ebe0 100%
+      );
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.7),
+        inset 0 -8px 20px rgba(0, 175, 152, 0.14),
+        0 16px 38px rgba(0, 191, 165, 0.14),
+        0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.45s var(--spring), box-shadow 0.35s ease;
+    }
+
+    .voice-mode-orb::before {
+      content: "";
+      position: absolute;
+      inset: -18%;
+      background:
+        radial-gradient(ellipse 90% 34% at 52% 54%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 42%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(circle at 25% 22%, rgba(0, 188, 162, 0.86) 0%, rgba(0, 188, 162, 0) 58%),
+        radial-gradient(circle at 78% 82%, rgba(162, 238, 226, 0.86) 0%, rgba(162, 238, 226, 0) 62%);
+      transform: rotate(-28deg);
+      filter: blur(10px);
+      animation: voiceOrbCloudDrift 7s ease-in-out infinite alternate;
+    }
+
+    .voice-mode-orb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+
+    @keyframes voiceOrbCloudDrift {
+      0%   { transform: rotate(-28deg) translate(-4%, 2%) scale(1); }
+      100% { transform: rotate(-24deg) translate(4%, -3%) scale(1.06); }
+    }
+
+    .voice-mode-orb-wrap.is-speaking .voice-mode-orb {
+      transform: scale(1.06);
+      box-shadow:
+        inset 0 2px 12px rgba(255, 255, 255, 0.78),
+        inset 0 -8px 20px rgba(0, 175, 152, 0.18),
+        0 20px 46px rgba(0, 191, 165, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .voice-mode-dock-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px max(14px, env(safe-area-inset-bottom));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .app-shell.keyboard-open .voice-mode-dock-wrap {
+      padding-bottom: 8px;
+    }
+
+    .voice-mode-dock {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .voice-ask-pill {
+      pointer-events: auto;
+      flex: 1;
+      height: 52px;
+      border-radius: 9999px;
+      background: var(--composer-fill);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      display: flex;
+      align-items: center;
+      padding: 0 16px 0 12px;
+      gap: 8px;
+      transition: transform 0.38s var(--spring), box-shadow 0.25s ease;
+    }
+
+    .voice-ask-pill:focus-within {
+      --glint-op: 0.22;
+      transform: translateY(-1px);
+    }
+
+    .voice-pill-plus-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--icon-color);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.36s var(--spring), background-color 0.18s ease;
+    }
+
+    .voice-pill-plus-btn:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .voice-pill-plus-btn:active {
+      transform: scale(0.86);
+    }
+
+    .voice-ask-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-fa);
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--text-strong);
+      text-align: right;
+    }
+
+    .voice-ask-input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .voice-dock-btn {
+      pointer-events: auto;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.38s var(--spring), box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+
+    .voice-dock-btn.glass-circle {
+      background: var(--composer-fill);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      color: var(--icon-color);
+    }
+
+    .voice-dock-btn.glass-circle:hover {
+      transform: scale(1.05);
+      --glint-op: 0.25;
+    }
+
+    .voice-dock-btn.glass-circle:active {
+      transform: scale(0.88);
+    }
+
+    .voice-dock-btn.solid-black {
+      background: var(--solid-dark-bg);
+      color: var(--solid-dark-fg);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .voice-dock-btn.solid-black:hover {
+      transform: scale(1.05);
+    }
+
+    .voice-dock-btn.solid-black:active {
+      transform: scale(0.88);
+    }
   </style>
 </head>
 <body>
@@ -2379,6 +2650,77 @@
         </button>
       </form>
     </footer>
+
+    <!-- Full-Screen Voice Mode View -->
+    <section class="voice-mode-view" id="voiceModeView" aria-label="حالت صوتی" aria-hidden="true">
+      <header class="voice-mode-header">
+        <button class="circle-btn lg-surface" id="voiceModeMenuBtn" type="button" aria-label="باز کردن منو">
+          <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+            <line x1="3.5" y1="8.8" x2="20.5" y2="8.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <line x1="3.5" y1="15.2" x2="13.5" y2="15.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="circle-btn lg-surface" id="voiceModeSettingsBtn" type="button" aria-label="تنظیمات صوتی">
+          <svg viewBox="0 0 24 24" class="icon-svg" aria-hidden="true">
+            <line x1="4.5" y1="8.5" x2="19.5" y2="8.5" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
+            <circle cx="14.5" cy="8.5" r="2.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.95" />
+            <line x1="4.5" y1="15.5" x2="19.5" y2="15.5" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" />
+            <circle cx="9.5" cy="15.5" r="2.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.95" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="voice-mode-stage">
+        <div class="voice-mode-orb-wrap" id="voiceModeOrbWrap">
+          <div class="voice-mode-orb"></div>
+        </div>
+      </div>
+
+      <div class="voice-mode-dock-wrap">
+        <form class="voice-mode-dock" id="voiceModeDockForm" autocomplete="off">
+          <div class="voice-ask-pill lg-surface">
+            <button class="voice-pill-plus-btn" id="voiceModePlusBtn" type="button" aria-label="افزودن پیوست">
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <line x1="12" y1="4.8" x2="12" y2="19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <line x1="4.8" y1="12" x2="19.2" y2="12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </button>
+            <input
+              type="text"
+              id="voiceModeInput"
+              class="voice-ask-input"
+              dir="rtl"
+              placeholder="از نیوکس بپرس !"
+              aria-label="از نیوکس بپرس !"
+            />
+          </div>
+
+          <button class="voice-dock-btn glass-circle lg-surface" id="voiceModeMicBtn" type="button" aria-label="بی‌صدا / فعال کردن میکروفون" aria-pressed="true">
+            <svg id="voiceModeMicMuted" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" />
+              <path d="M8.8 8.8 V10.2 A3.2 3.2 0 0 0 14.1 12.6" />
+              <path d="M15.2 9.8 V6.2 A3.2 3.2 0 0 0 9.1 4.9" />
+              <path d="M17.2 15.8 A6.8 6.8 0 0 1 5.2 10.6" />
+              <path d="M18.8 10.6 A6.8 6.8 0 0 1 18.6 12.2" />
+              <line x1="12" y1="17.4" x2="12" y2="20.8" />
+            </svg>
+            <svg id="voiceModeMicActive" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+              <rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" />
+              <path d="M5.2 10.6 A6.8 6.8 0 0 0 18.8 10.6" />
+              <line x1="12" y1="17.4" x2="12" y2="20.8" />
+            </svg>
+          </button>
+
+          <button class="voice-dock-btn solid-black" id="voiceModeCloseBtn" type="button" aria-label="بستن حالت صوتی">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
 
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
 
@@ -2727,6 +3069,18 @@
     const newChatBtn = document.getElementById("newChatBtn");
     const toast = document.getElementById("toast");
 
+    const voiceModeView = document.getElementById("voiceModeView");
+    const voiceModeMenuBtn = document.getElementById("voiceModeMenuBtn");
+    const voiceModeSettingsBtn = document.getElementById("voiceModeSettingsBtn");
+    const voiceModeOrbWrap = document.getElementById("voiceModeOrbWrap");
+    const voiceModeDockForm = document.getElementById("voiceModeDockForm");
+    const voiceModePlusBtn = document.getElementById("voiceModePlusBtn");
+    const voiceModeInput = document.getElementById("voiceModeInput");
+    const voiceModeMicBtn = document.getElementById("voiceModeMicBtn");
+    const voiceModeMicMuted = document.getElementById("voiceModeMicMuted");
+    const voiceModeMicActive = document.getElementById("voiceModeMicActive");
+    const voiceModeCloseBtn = document.getElementById("voiceModeCloseBtn");
+
     let toastTimer = null;
     let isRecordingBar = false;
     let isComposerExpanded = false;
@@ -2735,6 +3089,8 @@
     let editingLangTarget = "dictation";
     let closeHopTimer = null;
     let recordingStartedAt = 0;
+    let isVoiceModeOpen = false;
+    let isVoiceModeMuted = true;
 
     const projectOptions = ["هیچ‌کدام", "طراحی اپ", "ایده‌های نیوکس", "پروژه‌ی شخصی"];
     let projectIndex = 0;
@@ -2802,7 +3158,10 @@
         baseViewportHeight = vHeight;
       }
 
-      const activeIsInput = document.activeElement === chatInput || document.activeElement === langSearchInput;
+      const activeIsInput =
+        document.activeElement === chatInput ||
+        document.activeElement === langSearchInput ||
+        document.activeElement === voiceModeInput;
       if (!activeIsInput && vHeight > baseViewportHeight) {
         baseViewportHeight = vHeight;
       } else if (!activeIsInput && baseViewportHeight - vHeight < 40) {
@@ -2835,7 +3194,6 @@
       if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
     });
 
-    // Lock page from rubber-banding or scrolling outside chat/scrollable sheets
     document.addEventListener("touchmove", (e) => {
       const scroller = e.target.closest(
         ".main-stage.has-chat, .composer-scroll-area, .composer-media, .gallery-strip, .sheet-scroll-body, .voice-stage-main, .lang-scroll-pane"
@@ -2852,6 +3210,68 @@
     }, { passive: false });
 
     syncViewport();
+
+    /* ============================================================
+       Full-Screen Voice Mode Logic
+       ============================================================ */
+    function updateVoiceModeMicUI() {
+      voiceModeMicBtn.setAttribute("aria-pressed", String(isVoiceModeMuted));
+      voiceModeMicMuted.style.display = isVoiceModeMuted ? "block" : "none";
+      voiceModeMicActive.style.display = isVoiceModeMuted ? "none" : "block";
+      voiceModeOrbWrap.classList.toggle("is-speaking", !isVoiceModeMuted);
+    }
+
+    function openVoiceMode() {
+      isVoiceModeOpen = true;
+      chatMoreMenu.hidden = true;
+      chatInput.blur();
+      voiceModeView.classList.add("open");
+      voiceModeView.setAttribute("aria-hidden", "false");
+      updateVoiceModeMicUI();
+    }
+
+    function closeVoiceMode() {
+      isVoiceModeOpen = false;
+      isVoiceModeMuted = true;
+      voiceModeInput.blur();
+      updateVoiceModeMicUI();
+      voiceModeView.classList.remove("open");
+      voiceModeView.setAttribute("aria-hidden", "true");
+    }
+
+    voiceModeMenuBtn.addEventListener("click", () => setDrawer(true));
+    voiceModeSettingsBtn.addEventListener("click", () => {
+      pendingVoiceTrigger = null;
+      openBottomSheet(voiceSetupSheet, "voiceSetup");
+    });
+    voiceModePlusBtn.addEventListener("click", () => openBottomSheet(addSheet, "add"));
+
+    voiceModeMicBtn.addEventListener("click", () => {
+      isVoiceModeMuted = !isVoiceModeMuted;
+      updateVoiceModeMicUI();
+      showToast(isVoiceModeMuted ? "میکروفون بی‌صدا شد" : "در حال گوش دادن...");
+    });
+
+    voiceModeCloseBtn.addEventListener("click", closeVoiceMode);
+
+    voiceModeDockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = voiceModeInput.value.trim();
+      if (!val) return;
+      voiceModeInput.value = "";
+      closeVoiceMode();
+      sendMessage(val);
+    });
+
+    voiceModeInput.addEventListener("focus", () => {
+      syncViewport();
+      setTimeout(syncViewport, 80);
+      setTimeout(syncViewport, 280);
+    });
+
+    voiceModeInput.addEventListener("blur", () => {
+      setTimeout(syncViewport, 60);
+    });
 
     /* ============================================================
        42-Dot Real Live Mic Waveform (No Speech-to-Text, Pure Visual)
@@ -3296,7 +3716,9 @@
       const hadTrigger = pendingVoiceTrigger;
       pendingVoiceTrigger = null;
       closeAllSheets();
-      if (hadTrigger) {
+      if (hadTrigger === "voice") {
+        openVoiceMode();
+      } else if (hadTrigger === "dictate") {
         startRecordingMode();
       }
     });
@@ -4149,7 +4571,7 @@
         openBottomSheet(voiceSetupSheet, "voiceSetup");
         return;
       }
-      startRecordingMode();
+      openVoiceMode();
     });
 
     micBtn.addEventListener("click", () => {
@@ -4175,6 +4597,7 @@
     drawerBackdrop.addEventListener("click", () => setDrawer(false));
 
     newChatBtn.addEventListener("click", () => {
+      if (isVoiceModeOpen) closeVoiceMode();
       resetToNewChat();
       setDrawer(false);
     });
