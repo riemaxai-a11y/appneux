@@ -2,7 +2,7 @@
 <html lang="fa">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>نیوکس · چت هوشمند</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -140,7 +140,12 @@
     body {
       margin: 0;
       padding: 0;
+      width: 100%;
       height: 100%;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: #f2f2f5;
       font-family: var(--font-fa);
       color: var(--text-primary);
@@ -161,7 +166,19 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overscroll-behavior: none;
       transition: background-color 0.34s ease, color 0.34s ease;
+    }
+
+    @media (max-width: 519px) {
+      .app-shell {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: var(--vv-top, 0px);
+        height: var(--vv-height, 100dvh);
+        width: 100%;
+      }
     }
 
     .app-shell.ghost-active {
@@ -245,7 +262,7 @@
       justify-content: space-between;
       padding: max(12px, env(safe-area-inset-top)) 15px 8px;
       pointer-events: none;
-      z-index: 15;
+      z-index: 20;
     }
 
     .circle-btn {
@@ -431,7 +448,7 @@
 
     .chat-more-menu {
       position: absolute;
-      top: 64px;
+      top: calc(max(12px, env(safe-area-inset-top)) + 52px);
       right: 15px;
       border-radius: 24px;
       padding: 6px;
@@ -479,13 +496,26 @@
       color: #d94a3f;
     }
 
+    /* ============================================================
+       Main Stage & Responsive Optical-Center Hero
+       ============================================================ */
     .main-stage {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
-      padding: 74px 20px 180px;
+      overflow: hidden;
+      overscroll-behavior: none;
+      padding: calc(max(12px, env(safe-area-inset-top)) + 56px) 20px var(--composer-reserve, 80px);
+      transition: padding-bottom 0.42s var(--morph-ease);
       scrollbar-width: none;
+    }
+
+    .main-stage.has-chat {
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
 
     .main-stage::-webkit-scrollbar {
@@ -494,22 +524,40 @@
 
     .hero-view {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-bottom: 14px;
       text-align: center;
       user-select: none;
+      overflow: hidden;
+      transition: opacity 0.22s ease, transform 0.36s var(--morph-ease);
     }
 
     .hero-title {
       margin: 0;
       font-family: var(--font-fa);
-      font-size: 27px;
+      font-size: clamp(20px, 6.2vw, 27px);
       font-weight: 500;
       line-height: 1.45;
       color: var(--text-strong);
+      padding: 0 10px;
+      transition:
+        font-size 0.34s var(--morph-ease),
+        transform 0.34s var(--morph-ease),
+        opacity 0.22s ease;
+    }
+
+    .app-shell.keyboard-open .hero-title,
+    .app-shell.compact-hero .hero-title {
+      font-size: clamp(17px, 4.9vw, 22px);
+      line-height: 1.35;
+    }
+
+    .app-shell.ultra-compact-hero .hero-view {
+      opacity: 0;
+      transform: scale(0.94);
     }
 
     .chat-stream {
@@ -609,7 +657,11 @@
       right: 0;
       padding: 8px 10px max(12px, env(safe-area-inset-bottom));
       pointer-events: none;
-      z-index: 15;
+      z-index: 20;
+    }
+
+    .app-shell.keyboard-open .composer-wrap {
+      padding-bottom: 8px;
     }
 
     .composer-bar {
@@ -1001,7 +1053,6 @@
       filter: blur(0px);
     }
 
-    /* 42-Dot Live Traveling Dotted Waveform */
     .voice-dots-wave {
       position: absolute !important;
       bottom: 10px;
@@ -1271,6 +1322,8 @@
       overflow-y: auto;
       padding-bottom: 16px;
       scrollbar-width: none;
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
     }
 
     .sheet-scroll-body::-webkit-scrollbar {
@@ -1728,6 +1781,8 @@
       pointer-events: auto;
       overflow-y: auto;
       padding-bottom: 16px;
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
       scrollbar-width: none;
     }
 
@@ -1940,6 +1995,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       padding: 16px 16px 28px;
+      touch-action: pan-y;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       will-change: scroll-position;
@@ -2192,7 +2248,7 @@
 
     .toast {
       position: absolute;
-      top: 72px;
+      top: calc(max(12px, env(safe-area-inset-top)) + 56px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px) scale(0.9);
       background: #181818;
@@ -2276,7 +2332,7 @@
       <section class="chat-stream" id="chatStream" aria-live="polite" hidden></section>
     </main>
 
-    <footer class="composer-wrap">
+    <footer class="composer-wrap" id="composerWrap">
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <div class="composer-top-fade" aria-hidden="true"></div>
         <div class="composer-ta-mirror" id="taMirror" aria-hidden="true"></div>
@@ -2604,8 +2660,10 @@
     const moreToggleGhostBtn = document.getElementById("moreToggleGhostBtn");
     const moreClearBtn = document.getElementById("moreClearBtn");
 
+    const mainStage = document.getElementById("mainStage");
     const heroView = document.getElementById("heroView");
     const chatStream = document.getElementById("chatStream");
+    const composerWrap = document.getElementById("composerWrap");
     const composerForm = document.getElementById("composerForm");
     const composerScrollArea = document.getElementById("composerScrollArea");
     const composerMedia = document.getElementById("composerMedia");
@@ -2719,6 +2777,83 @@
     }
 
     /* ============================================================
+       Viewport Lock & VisualViewport Keyboard Pinning (Mobile Fix)
+       ============================================================ */
+    let lastWindowWidth = window.innerWidth;
+    let baseViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    let currentComposerTotalH = 56;
+
+    function updateHeroResponsiveness(visibleHeight) {
+      const reserve = currentComposerTotalH + (appShell.classList.contains("keyboard-open") ? 16 : 24);
+      const topReserve = 68;
+      const availableForHero = visibleHeight - topReserve - reserve;
+
+      appShell.classList.toggle("compact-hero", availableForHero < 210);
+      appShell.classList.toggle("ultra-compact-hero", availableForHero < 64);
+    }
+
+    function syncViewport() {
+      const vv = window.visualViewport;
+      const vHeight = vv ? vv.height : window.innerHeight;
+      const vTop = vv ? vv.offsetTop : 0;
+
+      if (Math.abs(window.innerWidth - lastWindowWidth) > 40) {
+        lastWindowWidth = window.innerWidth;
+        baseViewportHeight = vHeight;
+      }
+
+      const activeIsInput = document.activeElement === chatInput || document.activeElement === langSearchInput;
+      if (!activeIsInput && vHeight > baseViewportHeight) {
+        baseViewportHeight = vHeight;
+      } else if (!activeIsInput && baseViewportHeight - vHeight < 40) {
+        baseViewportHeight = Math.max(baseViewportHeight, vHeight);
+      }
+
+      const keyboardOpen = baseViewportHeight - vHeight > 110;
+      appShell.classList.toggle("keyboard-open", keyboardOpen);
+
+      if (window.innerWidth < 520) {
+        appShell.style.setProperty("--vv-height", `${Math.round(vHeight)}px`);
+        appShell.style.setProperty("--vv-top", `${Math.round(vTop)}px`);
+        if (window.scrollY !== 0 || window.scrollX !== 0) {
+          window.scrollTo(0, 0);
+        }
+        updateHeroResponsiveness(vHeight);
+      } else {
+        appShell.style.removeProperty("--vv-height");
+        appShell.style.removeProperty("--vv-top");
+        updateHeroResponsiveness(appShell.clientHeight || vHeight);
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncViewport);
+      window.visualViewport.addEventListener("scroll", syncViewport);
+    }
+    window.addEventListener("resize", syncViewport);
+    window.addEventListener("scroll", () => {
+      if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
+    });
+
+    // Lock page from rubber-banding or scrolling outside chat/scrollable sheets
+    document.addEventListener("touchmove", (e) => {
+      const scroller = e.target.closest(
+        ".main-stage.has-chat, .composer-scroll-area, .composer-media, .gallery-strip, .sheet-scroll-body, .voice-stage-main, .lang-scroll-pane"
+      );
+      if (!scroller) {
+        e.preventDefault();
+        return;
+      }
+      const canScrollY = scroller.scrollHeight > scroller.clientHeight + 1;
+      const canScrollX = scroller.scrollWidth > scroller.clientWidth + 1;
+      if (!canScrollY && !canScrollX) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    syncViewport();
+
+    /* ============================================================
        42-Dot Real Live Mic Waveform (No Speech-to-Text, Pure Visual)
        ============================================================ */
     const WAVE_COUNT = 42;
@@ -2758,7 +2893,6 @@
     }
 
     function playEntranceRipple() {
-      // Subtle 1-pass welcome ripple when recording UI morphs open
       for (let i = 0; i < 6; i++) {
         setTimeout(() => {
           if (!isRecordingBar) return;
@@ -2799,7 +2933,6 @@
         }
         const rms = Math.sqrt(sumSq / timeData.length);
 
-        // Adaptive noise floor so background hum stays at quiet dots
         if (rms < noiseFloor + 0.015) {
           noiseFloor = noiseFloor * 0.96 + rms * 0.04;
         }
@@ -2809,18 +2942,15 @@
 
         peakAccumulator = Math.max(peakAccumulator, energy);
 
-        // Instant transient kick on newest dot so syllables feel zero-latency
         if (energy > waveTargets[WAVE_COUNT - 1]) {
           waveTargets[WAVE_COUNT - 1] = energy;
         }
 
-        // Shift voice history across the 42 dots every 46ms (exact Claude iOS rhythm)
         if (now - lastShiftAt >= 46) {
           lastShiftAt = now;
           for (let i = 0; i < WAVE_COUNT - 1; i++) {
             waveTargets[i] = waveTargets[i + 1];
           }
-          // Sharpen slightly so spoken bursts form crisp vertical pills separated by dots
           waveTargets[WAVE_COUNT - 1] = peakAccumulator > 0.07 ? peakAccumulator : 0;
           peakAccumulator = 0;
         }
@@ -2857,7 +2987,6 @@
           return;
         }
 
-        // Create/resume AudioContext synchronously on user gesture (critical for iOS Safari)
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) {
           try {
@@ -2939,7 +3068,7 @@
     }
 
     /* ============================================================
-       Speech Language Catalog (Kept for Voice Settings Sheet)
+       Speech Language Catalog
        ============================================================ */
     const GOOGLE_SPEECH_LANGUAGES = [
       { code: "auto", label: "خودکار", native: "Auto-detect (تشخیص هوشمند)" },
@@ -3173,7 +3302,7 @@
     });
 
     /* ============================================================
-       Unified Scrollable Composer Layout Engine
+       Unified Scrollable Composer Layout Engine + Stage Reserve
        ============================================================ */
     function hasAttachments() {
       return selectionOrder.length > 0 || pendingFiles.length > 0;
@@ -3205,6 +3334,9 @@
         composerForm.style.setProperty("--sa-h", "36px");
         composerForm.style.setProperty("--ta-h", "36px");
         composerScrollArea.scrollTop = 0;
+        currentComposerTotalH = 56;
+        appShell.style.setProperty("--composer-reserve", "80px");
+        syncViewport();
         return;
       }
 
@@ -3228,6 +3360,9 @@
       const scrollH = Math.min(contentH, Math.max(mediaBlockH + 40, maxScrollH));
       const totalBoxH = scrollH + 68;
 
+      currentComposerTotalH = totalBoxH;
+      appShell.style.setProperty("--composer-reserve", `${totalBoxH + 22}px`);
+
       composerForm.style.setProperty("--sa-top", "12px");
       composerForm.style.setProperty("--sa-left", "12px");
       composerForm.style.setProperty("--sa-right", "12px");
@@ -3244,6 +3379,11 @@
         composerScrollArea.scrollTop = 0;
         updateTopFade();
       }
+
+      syncViewport();
+      if (mainStage.classList.contains("has-chat")) {
+        mainStage.scrollTop = mainStage.scrollHeight;
+      }
     }
 
     function expandComposer() {
@@ -3258,7 +3398,16 @@
       layoutComposer();
     }
 
-    chatInput.addEventListener("focus", expandComposer);
+    chatInput.addEventListener("focus", () => {
+      expandComposer();
+      syncViewport();
+      setTimeout(syncViewport, 80);
+      setTimeout(syncViewport, 280);
+    });
+
+    chatInput.addEventListener("blur", () => {
+      setTimeout(syncViewport, 60);
+    });
 
     chatInput.addEventListener("input", () => {
       updateActionButton();
@@ -3422,6 +3571,8 @@
       chatStream.innerHTML = "";
       chatStream.hidden = true;
       heroView.hidden = false;
+      mainStage.classList.remove("has-chat");
+      mainStage.scrollTop = 0;
       setChatHeaderState(false);
     }
 
@@ -3905,6 +4056,7 @@
 
       heroView.hidden = true;
       chatStream.hidden = false;
+      mainStage.classList.add("has-chat");
 
       setChatHeaderState(true);
 
@@ -3956,6 +4108,7 @@
       renderComposerMedia();
       collapseComposer();
       updateActionButton();
+      mainStage.scrollTo({ top: mainStage.scrollHeight, behavior: "smooth" });
 
       setTimeout(() => {
         const reply = document.createElement("div");
@@ -3973,7 +4126,7 @@
           replyText.innerHTML = `پیام با مدل <bdi dir="ltr">${modelPillName.textContent}</bdi> دریافت شد! هر وقت خواستی بخش بعدی رو بفرست.`;
         }
         chatStream.appendChild(reply);
-        reply.scrollIntoView({ behavior: "smooth", block: "end" });
+        mainStage.scrollTo({ top: mainStage.scrollHeight, behavior: "smooth" });
       }, 360);
     }
 
