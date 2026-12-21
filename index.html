@@ -5652,492 +5652,6 @@
       .drawer-layer, .profile-panel, .limit-overlay { display: none !important; }
     }
   
-
-    /* ============================================================
-       v2 · اصلاحات موبایل: شیشه، پیام، تصویر، فایل، کد، فید، منو
-       ============================================================ */
-
-    /* ---------- 2) شیشه‌ی نرم و قوی شبیه iOS ---------- */
-    :root {
-      --glass-blur: blur(28px) saturate(190%) brightness(1.04);
-      --lg-fill: rgba(255, 255, 255, 0.34);
-      --composer-fill: rgba(251, 251, 252, 0.68);
-      --lg-panel-fill: rgba(252, 252, 253, 0.76);
-      --lg-rim: linear-gradient(
-        140deg,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0.35) 30%,
-        rgba(0, 0, 0, 0.05) 62%,
-        rgba(255, 255, 255, 0.8) 100%
-      );
-      --lg-shadow:
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.5),
-        inset 0 0 18px rgba(255, 255, 255, 0.3),
-        0 14px 34px -12px rgba(24, 24, 48, 0.2),
-        0 2px 8px rgba(24, 24, 48, 0.05);
-    }
-
-    .app-shell.ghost-active {
-      --glass-blur: blur(28px) saturate(170%) brightness(0.95);
-      --lg-fill: rgba(44, 44, 50, 0.4);
-      --composer-fill: rgba(32, 32, 37, 0.7);
-      --lg-panel-fill: rgba(36, 36, 41, 0.8);
-      --lg-rim: linear-gradient(
-        140deg,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 255, 255, 0.08) 32%,
-        rgba(255, 255, 255, 0.04) 62%,
-        rgba(255, 255, 255, 0.24) 100%
-      );
-      --lg-shadow:
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0.5px rgba(0, 0, 0, 0.35),
-        inset 0 0 18px rgba(255, 255, 255, 0.05),
-        0 16px 36px -12px rgba(0, 0, 0, 0.55);
-    }
-
-    .lg-surface,
-    .lg-surface.lg-panel,
-    .composer-bar {
-      -webkit-backdrop-filter: var(--glass-blur);
-      backdrop-filter: var(--glass-blur);
-    }
-
-    .lg-surface::before { opacity: 0.9; }
-
-    .chat-more-menu {
-      border-radius: 30px;
-      padding: 8px;
-      min-width: 214px;
-      gap: 3px;
-      max-height: calc(100% - 110px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: none;
-      transform-origin: top right;
-    }
-
-    .chat-more-menu::-webkit-scrollbar { display: none; }
-
-    .chat-more-menu.closing {
-      pointer-events: none;
-      animation: morePopOut 0.2s cubic-bezier(0.4, 0, 0.6, 1) forwards;
-    }
-
-    @keyframes morePopOut {
-      from { opacity: 1; transform: scale(1) translateY(0); }
-      to   { opacity: 0; transform: scale(0.9) translateY(-8px); }
-    }
-
-    .more-menu-item {
-      border-radius: 22px;
-      padding: 12px 14px;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--text-strong);
-    }
-
-    .more-menu-item svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      opacity: 0.85;
-    }
-
-    .more-menu-item:hover,
-    .more-menu-item:active { background: rgba(120, 120, 128, 0.14); }
-    .app-shell.ghost-active .more-menu-item:hover,
-    .app-shell.ghost-active .more-menu-item:active { background: rgba(255, 255, 255, 0.1); }
-    .app-shell.ghost-active .pill-icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
-
-    /* ---------- 5) محو شدن چت زیر منوی بالا و پایین ---------- */
-    .main-stage {
-      padding-bottom: max(var(--composer-reserve, 80px), calc(var(--composer-wrap-h, 76px) + 24px));
-    }
-
-    .main-stage.has-chat {
-      --tb-mid: calc(max(12px, env(safe-area-inset-top)) + 20px);
-      --tb-end: calc(max(12px, env(safe-area-inset-top)) + 66px);
-      --cw-h: var(--composer-wrap-h, 76px);
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent var(--tb-mid),
-        rgba(0, 0, 0, 0.55) calc(var(--tb-mid) + (var(--tb-end) - var(--tb-mid)) * 0.55),
-        #000 var(--tb-end),
-        #000 calc(100% - var(--cw-h) - 26px),
-        rgba(0, 0, 0, 0.5) calc(100% - var(--cw-h) * 0.82),
-        transparent calc(100% - var(--cw-h) * 0.42),
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent var(--tb-mid),
-        rgba(0, 0, 0, 0.55) calc(var(--tb-mid) + (var(--tb-end) - var(--tb-mid)) * 0.55),
-        #000 var(--tb-end),
-        #000 calc(100% - var(--cw-h) - 26px),
-        rgba(0, 0, 0, 0.5) calc(100% - var(--cw-h) * 0.82),
-        transparent calc(100% - var(--cw-h) * 0.42),
-        transparent 100%
-      );
-    }
-
-    /* ---------- 1) دکمه‌ی رفتن به آخر چت: هیچ‌وقت زیر منو نره ---------- */
-    .scroll-down {
-      bottom: calc(var(--composer-wrap-h, 84px) + 12px);
-      z-index: 24;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      background: var(--lg-panel-fill);
-      -webkit-backdrop-filter: var(--glass-blur);
-      backdrop-filter: var(--glass-blur);
-      box-shadow: var(--lg-shadow);
-    }
-
-    /* ---------- 3) پیام هوش مصنوعی: تایپوگرافی و طراحی شبیه ChatGPT ---------- */
-    :root {
-      --font-chat: "Inter", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      --bubble: #f4f4f2;
-      --code-bg: #f5f5f3;
-      --code-head: transparent;
-    }
-
-    .app-shell.ghost-active {
-      --bubble: #2a2a2d;
-      --code-bg: #19191b;
-      --code-head: transparent;
-    }
-
-    .chat-stream { gap: 26px; padding: 6px 0 24px; }
-
-    .msg-assistant {
-      font-family: var(--font-chat);
-      padding: 0 1px;
-    }
-
-    .md {
-      font-family: var(--font-chat);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.85;
-      letter-spacing: -0.003em;
-      color: var(--ink);
-      text-rendering: optimizeLegibility;
-    }
-
-    .md p { margin: 0 0 16px; }
-    .md strong { font-weight: 600; }
-
-    .md h2, .md h3, .md h4, .md h5 {
-      font-weight: 600;
-      line-height: 1.5;
-      margin: 30px 0 10px;
-      letter-spacing: -0.01em;
-    }
-
-    .md h2 { font-size: 1.3em; }
-    .md h3 { font-size: 1.14em; }
-    .md h4, .md h5 { font-size: 1.02em; }
-
-    .md ul, .md ol { margin: 0 0 16px; }
-    .md li { margin: 7px 0; padding-right: 24px; line-height: 1.85; }
-    .md ul > li::before { top: 0.92em; width: 5px; height: 5px; background: var(--ink-2); }
-    .md ol > li { padding-right: 30px; }
-    .md ol > li::before { font-weight: 500; color: var(--ink-2); }
-
-    .md hr { margin: 28px 0; background: var(--line-soft); }
-
-    .md a {
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-
-    .md .inline-code {
-      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84em;
-      padding: 2px 8px;
-      border-radius: 9px;
-      background: var(--fill);
-      box-shadow: inset 0 0 0 1px var(--line-soft);
-    }
-
-    .md .table-wrap {
-      margin: 20px 0;
-      border-radius: 20px;
-      background: var(--fill);
-      padding: 4px;
-    }
-
-    .md .table-scroll { border-radius: 16px; background: var(--bg); }
-    .app-shell.ghost-active .md .table-scroll { background: #1b1b1d; }
-
-    .md th {
-      background: transparent;
-      border-bottom: 1px solid var(--line);
-      font-weight: 600;
-      font-size: 0.92em;
-      color: var(--ink-2);
-    }
-
-    .md td { border-bottom: 1px solid var(--line-soft); }
-    .md th:first-child, .md td:first-child { padding-inline-start: 14px; }
-    .md th:last-child, .md td:last-child { padding-inline-end: 14px; }
-
-    .table-tools { padding: 2px 4px 0; opacity: 1; }
-    .table-wrap:hover .table-tools { opacity: 1; }
-
-    .msg-user.lg-surface {
-      font-family: var(--font-chat);
-      font-size: 16px;
-      line-height: 1.8;
-      padding: 10px 18px;
-      border-radius: 24px;
-    }
-
-    .msg-actions { margin: 14px -8px 0 0; gap: 4px; }
-    .act-btn { width: 36px; height: 36px; border-radius: 12px; }
-    .act-btn svg { width: 19px; height: 19px; }
-
-    /* ---------- 4) تصویر: اندازه‌ی باکس مطابق اندازه‌ی خود عکس ---------- */
-    .msg-atts { gap: 14px; margin-top: 18px; }
-
-    .att-image {
-      width: fit-content;
-      max-width: min(100%, 440px);
-      min-width: 150px;
-      border: 0;
-      border-radius: 26px;
-      background: var(--fill);
-      box-shadow:
-        0 0 0 1px var(--line-soft),
-        0 18px 36px -20px rgba(0, 0, 0, 0.38);
-    }
-
-    .att-image .img-open {
-      width: auto;
-      line-height: 0;
-      border-radius: inherit;
-    }
-
-    .att-image img {
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: min(62vh, 460px);
-      min-width: 150px;
-      aspect-ratio: auto;
-      object-fit: contain;
-      border-radius: inherit;
-      transition: opacity 0.3s ease;
-    }
-
-    .att-image.is-loading {
-      width: min(100%, 320px);
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(100deg, var(--fill) 30%, var(--line-soft) 50%, var(--fill) 70%);
-      background-size: 220% 100%;
-      animation: imgShimmer 1.3s linear infinite;
-    }
-
-    .att-image.is-loading img { opacity: 0; position: absolute; inset: 0; height: 100%; }
-
-    @keyframes imgShimmer {
-      from { background-position: 120% 0; }
-      to { background-position: -120% 0; }
-    }
-
-    .img-dl {
-      left: 12px;
-      bottom: 12px;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(28, 28, 32, 0.34);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
-      backdrop-filter: blur(18px) saturate(190%);
-      color: #fff;
-      opacity: 1;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        0 8px 18px -6px rgba(0, 0, 0, 0.45);
-    }
-
-    .img-dl svg { width: 20px; height: 20px; }
-
-    /* ---------- 5b) باکس فایل: کارت شیشه‌ای و دکمه‌ی دانلود شیشه‌ای ---------- */
-    .att-file {
-      --ic: #6b7280;
-      position: relative;
-      width: min(100%, 390px);
-      gap: 14px;
-      padding: 13px 14px 13px 13px;
-      border: 0;
-      border-radius: 28px;
-      background:
-        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ic) 15%, transparent) 0%, transparent 62%),
-        linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(246, 246, 244, 0.92));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 0 0 1px var(--line-soft),
-        0 18px 34px -22px rgba(0, 0, 0, 0.36);
-      overflow: hidden;
-    }
-
-    .att-file:hover { background:
-        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ic) 18%, transparent) 0%, transparent 62%),
-        linear-gradient(150deg, #fff, #f6f6f4); }
-
-    .app-shell.ghost-active .att-file {
-      background:
-        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--ic) 22%, transparent) 0%, transparent 62%),
-        linear-gradient(150deg, rgba(46, 46, 51, 0.94), rgba(30, 30, 34, 0.94));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 0 0 1px rgba(255, 255, 255, 0.07),
-        0 18px 34px -22px rgba(0, 0, 0, 0.7);
-    }
-
-    .att-file[data-ext="pdf"] { --ic: #e5484d; }
-    .att-file[data-ext="doc"], .att-file[data-ext="docx"], .att-file[data-ext="rtf"] { --ic: #3b82f6; }
-    .att-file[data-ext="xls"], .att-file[data-ext="xlsx"], .att-file[data-ext="csv"] { --ic: #1fa971; }
-    .att-file[data-ext="ppt"], .att-file[data-ext="pptx"] { --ic: #f08a24; }
-    .att-file[data-ext="zip"], .att-file[data-ext="rar"], .att-file[data-ext="7z"] { --ic: #c28a2c; }
-    .att-file[data-ext="html"], .att-file[data-ext="css"], .att-file[data-ext="js"], .att-file[data-ext="ts"],
-    .att-file[data-ext="jsx"], .att-file[data-ext="tsx"], .att-file[data-ext="py"], .att-file[data-ext="json"],
-    .att-file[data-ext="java"], .att-file[data-ext="cpp"], .att-file[data-ext="sql"], .att-file[data-ext="php"],
-    .att-file[data-ext="sh"], .att-file[data-ext="yml"], .att-file[data-ext="yaml"] { --ic: #7c5cff; }
-
-    .file-ic {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      color: var(--ic);
-      background: color-mix(in srgb, var(--ic) 14%, transparent);
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ic) 18%, transparent);
-    }
-
-    .file-ic svg { width: 26px; height: 26px; margin-bottom: 7px; }
-
-    .file-ic b {
-      bottom: 8px;
-      font-size: 8.5px;
-      letter-spacing: 0.04em;
-      color: var(--ic);
-    }
-
-    .file-name {
-      font-family: var(--font-chat);
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-
-    .file-sub { font-size: 12.5px; color: var(--ink-3); }
-
-    .file-dl {
-      width: 44px;
-      height: 44px;
-      border: 0;
-      background: rgba(255, 255, 255, 0.5);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      backdrop-filter: blur(20px) saturate(200%);
-      color: var(--ink);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.45),
-        0 0 0 1px rgba(0, 0, 0, 0.06),
-        0 10px 20px -8px rgba(0, 0, 0, 0.3);
-    }
-
-    .app-shell.ghost-active .file-dl {
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        0 0 0 1px rgba(255, 255, 255, 0.1),
-        0 10px 20px -8px rgba(0, 0, 0, 0.6);
-    }
-
-    .file-dl:hover { background: rgba(255, 255, 255, 0.72); }
-    .app-shell.ghost-active .file-dl:hover { background: rgba(255, 255, 255, 0.2); }
-    .file-dl svg { width: 20px; height: 20px; }
-
-    /* ---------- 7) بلوک کد: بدون خط جداکننده، نرم و زیبا ---------- */
-    .code-block {
-      margin: 20px 0;
-      border: 0;
-      border-radius: 24px;
-      background: var(--code-bg);
-      box-shadow:
-        inset 0 0 0 1px var(--line-soft),
-        0 16px 32px -24px rgba(0, 0, 0, 0.28);
-    }
-
-    .code-head {
-      padding: 12px 12px 0 20px;
-      background: transparent;
-      border: 0;
-    }
-
-    .code-lang {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--ink-3);
-    }
-
-    .code-copy {
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.6);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      backdrop-filter: blur(14px) saturate(180%);
-      color: var(--ink-2);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.9),
-        0 0 0 1px rgba(0, 0, 0, 0.05),
-        0 6px 14px -8px rgba(0, 0, 0, 0.25);
-    }
-
-    .app-shell.ghost-active .code-copy {
-      background: rgba(255, 255, 255, 0.09);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.18),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    .code-copy:hover { background: rgba(255, 255, 255, 0.88); color: var(--ink); }
-    .app-shell.ghost-active .code-copy:hover { background: rgba(255, 255, 255, 0.16); }
-
-    .code-block pre {
-      padding: 10px 20px 20px;
-      font-size: 13px;
-      line-height: 1.8;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
-    }
-
-    .code-block pre::-webkit-scrollbar { display: none; }
-
-
-    /* منو: شیشه‌ی غلیظ‌تر تا زیرش خوانا نباشد */
-    .lg-surface.lg-panel {
-      --lg-panel-fill: rgba(252, 252, 253, 0.9);
-      -webkit-backdrop-filter: blur(42px) saturate(210%);
-      backdrop-filter: blur(42px) saturate(210%);
-    }
-    .app-shell.ghost-active .lg-surface.lg-panel { --lg-panel-fill: rgba(34, 34, 39, 0.9); }
-    .file-ic svg { margin-bottom: 12px; }
-    .file-ic b { bottom: 7px; }
-    .main-stage.has-chat { --tb-mid: calc(max(12px, env(safe-area-inset-top)) + 8px); }
   </style>
 </head>
 <body>
@@ -6330,10 +5844,10 @@
     </header>
 
     <div class="chat-more-menu lg-surface lg-panel" id="chatMoreMenu" dir="rtl" hidden>
-      <button class="more-menu-item" id="moreNewChatBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 4.6H6.8A2.8 2.8 0 0 0 4 7.4v9.8A2.8 2.8 0 0 0 6.8 20h9.8a2.8 2.8 0 0 0 2.8-2.8v-5.4"/><path d="M17.1 3.4a1.55 1.55 0 0 1 2.2 0l1.3 1.3a1.55 1.55 0 0 1 0 2.2l-8.2 8.2-3.6.9.9-3.6z"/></svg><span>شروع گفتگوی جدید</span></button>
-      <button class="more-menu-item" id="moreVoiceLangBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2"/><path d="M5.2 10.6a6.8 6.8 0 0 0 13.6 0"/><line x1="12" y1="17.4" x2="12" y2="20.8"/></svg><span>زبان صوت و گفتار</span></button>
-      <button class="more-menu-item" id="moreToggleGhostBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 17.6v-7.4a7.2 7.2 0 0 1 14.4 0v7.4c0 1.9-2.1 2.3-3.5.8-.7-.8-1.5-.8-2.2 0-.9 1.1-2.1 1.1-3 0-.7-.8-1.5-.8-2.2 0-1.4 1.5-3.5 1.1-3.5-.8z"/><circle cx="9.6" cy="11" r="1" fill="currentColor"/><circle cx="14.4" cy="11" r="1" fill="currentColor"/></svg><span>تغییر حالت روح</span></button>
-      <button class="more-menu-item danger" id="moreClearBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.2 7l.8 11.2A2 2 0 0 0 9 20h6a2 2 0 0 0 2-1.8L17.8 7"/><line x1="10" y1="11" x2="10" y2="16"/><line x1="14" y1="11" x2="14" y2="16"/></svg><span>پاک کردن پیام‌ها</span></button>
+      <button class="more-menu-item" id="moreNewChatBtn" type="button"><span>✏️</span><span>شروع گفتگوی جدید</span></button>
+      <button class="more-menu-item" id="moreVoiceLangBtn" type="button"><span>🎙️</span><span>زبان صوت و گفتار</span></button>
+      <button class="more-menu-item" id="moreToggleGhostBtn" type="button"><span>👻</span><span>تغییر حالت روح</span></button>
+      <button class="more-menu-item danger" id="moreClearBtn" type="button"><span>🗑️</span><span>پاک کردن پیام‌ها</span></button>
     </div>
 
     <main class="main-stage" id="mainStage">
@@ -7481,38 +6995,6 @@
     const moreToggleGhostBtn = document.getElementById("moreToggleGhostBtn");
     const moreClearBtn = document.getElementById("moreClearBtn");
 
-    /* ---- chat options menu: smooth open/close + tap-outside (scroll stays free) ---- */
-    let chatMenuTimer = null;
-    function openChatMenu() {
-      clearTimeout(chatMenuTimer);
-      chatMoreMenu.classList.remove("closing");
-      chatMoreMenu.hidden = false;
-      moreChatBtn.setAttribute("aria-expanded", "true");
-    }
-    function closeChatMenu() {
-      if (chatMoreMenu.hidden || chatMoreMenu.classList.contains("closing")) return;
-      chatMoreMenu.classList.add("closing");
-      moreChatBtn.setAttribute("aria-expanded", "false");
-      chatMenuTimer = setTimeout(() => {
-        chatMoreMenu.hidden = true;
-        chatMoreMenu.classList.remove("closing");
-      }, 200);
-    }
-    function isChatMenuOpen() {
-      return !chatMoreMenu.hidden && !chatMoreMenu.classList.contains("closing");
-    }
-
-    /* ---- keep the composer height in a CSS var (scroll button + fades use it) ---- */
-    (function trackComposerHeight() {
-      const wrap = document.getElementById("composerWrap");
-      const shell = document.getElementById("appShell");
-      if (!wrap || !shell) return;
-      const set = () => shell.style.setProperty("--composer-wrap-h", wrap.offsetHeight + "px");
-      set();
-      if (window.ResizeObserver) new ResizeObserver(set).observe(wrap);
-      window.addEventListener("resize", set);
-    })();
-
     const mainStage = document.getElementById("mainStage");
     const heroView = document.getElementById("heroView");
     const chatStream = document.getElementById("chatStream");
@@ -7706,10 +7188,6 @@
     });
 
     const SCROLLERS = ".main-stage.has-chat, .composer-scroll-area, .composer-media, .gallery-strip, .sheet-scroll-body, .voice-stage-main, .lang-scroll-pane, .sidebar-scroll, .code-block pre, .table-scroll";
-    let fwdY = null;
-    document.addEventListener("touchstart", (e) => {
-      fwdY = e.touches.length ? e.touches[0].clientY : null;
-    }, { passive: true });
     document.addEventListener("touchmove", (e) => {
       let node = e.target;
       while (node && node !== document.body) {
@@ -7717,12 +7195,6 @@
           if (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1) return;
         }
         node = node.parentElement;
-      }
-      /* chat menu open: forward the swipe to the chat so scrolling still works */
-      if (isChatMenuOpen() && mainStage.classList.contains("has-chat") && e.touches.length && fwdY !== null) {
-        const y = e.touches[0].clientY;
-        mainStage.scrollTop -= (y - fwdY);
-        fwdY = y;
       }
       e.preventDefault();
     }, { passive: false });
@@ -7741,7 +7213,7 @@
 
     function openVoiceMode() {
       isVoiceModeOpen = true;
-      closeChatMenu();
+      chatMoreMenu.hidden = true;
       chatInput.blur();
       voiceModeView.classList.add("open");
       voiceModeView.setAttribute("aria-hidden", "false");
@@ -8504,7 +7976,7 @@
           topRightPill.classList.add("morphed");
         }
       } else {
-        closeChatMenu();
+        chatMoreMenu.hidden = true;
         if (topRightPill.classList.contains("morphed")) {
           topRightPill.classList.remove("morphed");
           topRightPill.classList.add("unmorphing");
@@ -8540,42 +8012,34 @@
 
     moreChatBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (isChatMenuOpen()) closeChatMenu(); else openChatMenu();
+      chatMoreMenu.hidden = !chatMoreMenu.hidden;
     });
 
-    /* tap outside closes the menu; a scroll gesture (pointercancel) does not */
-    let chatMenuDown = null;
-    document.addEventListener("pointerdown", (e) => {
-      chatMenuDown = isChatMenuOpen() ? { x: e.clientX, y: e.clientY, t: e.target } : null;
-    }, { capture: true, passive: true });
-    document.addEventListener("pointerup", (e) => {
-      if (!chatMenuDown) return;
-      const d = Math.hypot(e.clientX - chatMenuDown.x, e.clientY - chatMenuDown.y);
-      const t = chatMenuDown.t;
-      chatMenuDown = null;
-      if (d < 10 && !chatMoreMenu.contains(t) && !moreChatBtn.contains(t)) closeChatMenu();
-    }, { capture: true, passive: true });
-    document.addEventListener("pointercancel", () => { chatMenuDown = null; }, { capture: true, passive: true });
+    document.addEventListener("click", (e) => {
+      if (!chatMoreMenu.hidden && !chatMoreMenu.contains(e.target) && !moreChatBtn.contains(e.target)) {
+        chatMoreMenu.hidden = true;
+      }
+    });
 
     moreNewChatBtn.addEventListener("click", () => {
-      closeChatMenu();
+      chatMoreMenu.hidden = true;
       resetToNewChat();
       showToast("گفتگوی جدید");
     });
 
     moreVoiceLangBtn.addEventListener("click", () => {
-      closeChatMenu();
+      chatMoreMenu.hidden = true;
       pendingVoiceTrigger = null;
       openBottomSheet(voiceSetupSheet, "voiceSetup");
     });
 
     moreToggleGhostBtn.addEventListener("click", () => {
-      closeChatMenu();
+      chatMoreMenu.hidden = true;
       toggleGhostMode();
     });
 
     moreClearBtn.addEventListener("click", () => {
-      closeChatMenu();
+      chatMoreMenu.hidden = true;
       resetToNewChat();
       showToast("پیام‌ها پاک شدند");
     });
@@ -9136,7 +8600,7 @@
       if (open) {
         chatInput.blur();
         voiceModeInput.blur();
-        closeChatMenu();
+        chatMoreMenu.hidden = true;
       }
     }
 
@@ -10134,12 +9598,12 @@
       let html = "";
       list.forEach((att, idx) => {
         if (att.kind === "image") {
-          html += '<figure class="att-image is-loading" data-idx="' + idx + '"><button class="img-open" type="button" aria-label="مشاهده‌ی تصویر"><img src="' + mdEsc(att.src) + '" alt="' + mdEsc(att.alt || "") + '" decoding="async" onload="this.closest(\'.att-image\').classList.remove(\'is-loading\')" onerror="this.closest(\'.att-image\').classList.remove(\'is-loading\')"></button>' +
+          html += '<figure class="att-image" data-idx="' + idx + '"><button class="img-open" type="button" aria-label="مشاهده‌ی تصویر"><img src="' + mdEsc(att.src) + '" alt="' + mdEsc(att.alt || "") + '" loading="lazy" decoding="async"></button>' +
             '<button class="img-dl" type="button" aria-label="دانلود تصویر" title="دانلود">' + MD_ICON.download + "</button></figure>";
         } else {
           const ext = (att.name.split(".").pop() || "file").slice(0, 4).toUpperCase();
           const size = formatSize(new Blob([att.content]).size);
-          html += '<div class="att-file" data-ext="' + mdEsc(ext.toLowerCase()) + '" data-idx="' + idx + '"><span class="file-ic">' + MD_ICON.file + "<b>" + mdEsc(ext) + "</b></span>" +
+          html += '<div class="att-file" data-idx="' + idx + '"><span class="file-ic">' + MD_ICON.file + "<b>" + mdEsc(ext) + "</b></span>" +
             '<span class="file-meta"><span class="file-name">' + mdEsc(att.name) + '</span><span class="file-sub">' + mdEsc(att.label || "فایل") + " · " + size + "</span></span>" +
             '<button class="file-dl" type="button" aria-label="دانلود ' + mdEsc(att.name) + '" title="دانلود">' + MD_ICON.download + "</button></div>";
         }
