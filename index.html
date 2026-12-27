@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <!-- رنگ نوار وضعیت iOS -->
   <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,7 +22,7 @@
       if (navigator.standalone === true) root.classList.add("nx-standalone");
       document.querySelector('meta[name="theme-color"]').content = c;
       var st = document.createElement("style");
-      st.textContent = "#nxTint{background-color:" + c + " !important}";
+      st.textContent = "html,body,#nxTint,#nxTintBottom{background-color:" + c + " !important}";
       st.id = "nxTintBoot";
       document.head.appendChild(st);
     })();
@@ -8716,6 +8717,8 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
     body #nxsRoot .sheet { --sheet-top-gap: max(56px, calc(env(safe-area-inset-top, 0px) + 8px)); }
   }
   #nxTint { position: fixed; top: 0; left: 0; width: 100%; height: 12px; background-color: #ffffff; pointer-events: none; z-index: 13000; }
+  #nxTintBottom { position: fixed; bottom: 0; left: 0; width: 100%; height: 11px; background-color: #ffffff; pointer-events: none; z-index: 13000; }
+  html.nx-standalone #nxTintBottom, html:not(.nx-ios) #nxTintBottom { display: none; }
   html.nx-standalone #nxTint, html:not(.nx-ios) #nxTint { display: none; }
   /* در تم روز (هوم‌اسکرین) متن ساعت سفید است؛ یک سایهٔ ملایم تا خوانا بماند */
   html.nx-standalone.nx-light body::after {
@@ -8728,6 +8731,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 </head>
 <body>
   <div id="nxTint" aria-hidden="true"></div>
+<div id="nxTintBottom" aria-hidden="true"></div>
   <div class="app-shell" id="appShell">
     <!-- Sidebar (sits beneath the main layer) -->
     <aside class="sidebar" id="drawer" aria-hidden="true" aria-label="منوی گفتگوها">
@@ -16514,8 +16518,10 @@ run();
       meta.content = c;
       var tint = document.getElementById("nxTint");
       var boot = document.getElementById("nxTintBoot");
-      if (boot) boot.remove();
+      if (boot) boot.textContent = "html,body,#nxTint,#nxTintBottom{background-color:" + c + " !important}";
       if (tint) tint.style.backgroundColor = c;
+      var low = document.getElementById("nxTintBottom");
+      if (low) low.style.backgroundColor = c;
     }
     var mo = new MutationObserver(sync);
     mo.observe(body, { attributes: true, attributeFilter: ["data-theme"] });
