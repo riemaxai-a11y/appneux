@@ -16570,27 +16570,5 @@ run();
     window.addEventListener("pageshow", sync);
   })();
 </script>
-<script>
-/* فقط برای تست: عددهای صفحه را نشان می‌دهد */
-setTimeout(function(){
-  var probe=document.createElement("div");
-  probe.style.cssText="position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);height:100vh;box-sizing:content-box";
-  document.body.appendChild(probe);
-  var box=document.createElement("div");
-  box.style.cssText="position:fixed;left:12px;top:110px;z-index:2147483647;background:#ffeb3b;color:#000;font:14px/1.6 monospace;direction:ltr;padding:10px;border-radius:10px;white-space:pre;pointer-events:none";
-  document.body.appendChild(box);
-  function r(id){var e=document.getElementById(id);if(!e)return "-";var b=e.getBoundingClientRect();return Math.round(b.top)+" > "+Math.round(b.bottom);}
-  function show(){
-    var cs=getComputedStyle(probe),m=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    box.textContent=["ver: test-4","standalone: "+(navigator.standalone===true),"bar: "+(m&&m.content),
-      "screen: "+screen.width+"x"+screen.height,"inner: "+innerWidth+"x"+innerHeight,
-      "visual: "+(window.visualViewport?Math.round(visualViewport.height):"-"),
-      "100vh: "+Math.round(parseFloat(cs.height)),
-      "safe: "+cs.paddingTop+" / "+cs.paddingBottom,
-      "app: "+r("appShell"),"chat: "+r("composerForm")].join("\n");
-  }
-  show();setInterval(show,1000);
-},800);
-</script>
 </body>
 </html>
