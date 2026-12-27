@@ -8736,7 +8736,6 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 <style>
   /* ===== پوشش کامل زیر ساعت آیفون ===== */
   @media (max-width: 519px) {
-    html.nx-standalone .app-shell:not(.keyboard-open) { top: 0 !important; bottom: 0 !important; height: auto !important; }
     body #nxsRoot .sheet { --sheet-top-gap: max(56px, calc(env(safe-area-inset-top, 0px) + 8px)); }
   }
   #nxTint { position: fixed; top: 0; left: 0; width: 100%; height: 12px; background-color: #ffffff; pointer-events: none; z-index: 13000; }
@@ -8753,22 +8752,10 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 </style>
 <style>
 @media (max-width:519px){
-  html.nx-standalone,html.nx-standalone body{height:var(--nx-h,100vh)!important;bottom:auto!important}
-  html.nx-standalone .app-shell:not(.keyboard-open){top:0!important;bottom:auto!important;height:var(--nx-h,100vh)!important}
-  html.nx-standalone body #nxsRoot{height:var(--nx-h,100vh);bottom:auto}
-  html.nx-standalone .app-shell:not(.keyboard-open) .composer-wrap{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 10px))}
+  /* بدون ارتفاع اجباری: فقط فاصلهٔ زیر کادر کم می‌شود تا هیچ‌وقت بریده نشود */
+  html.nx-standalone .app-shell:not(.keyboard-open) .composer-wrap{padding-bottom:10px!important}
 }
 </style>
-<script>
-(function(){
-  if(navigator.standalone!==true)return;
-  function fit(){
-    var w=screen.width,h=screen.height;
-    document.documentElement.style.setProperty("--nx-h",(window.innerWidth>window.innerHeight?Math.min(w,h):Math.max(w,h))+"px");
-  }
-  fit();window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);
-})();
-</script>
 </head>
 <body>
   <div id="nxTint" aria-hidden="true"></div>
