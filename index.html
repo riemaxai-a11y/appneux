@@ -17,8 +17,13 @@
       root.style.backgroundColor = c;
       root.style.colorScheme = dark ? "dark" : "light";
       root.classList.toggle("nx-light", !dark);
+      if (/iP(hone|od)/.test(navigator.userAgent)) root.classList.add("nx-ios");
       if (navigator.standalone === true) root.classList.add("nx-standalone");
       document.querySelector('meta[name="theme-color"]').content = c;
+      var st = document.createElement("style");
+      st.textContent = "#nxTint{background-color:" + c + " !important}";
+      st.id = "nxTintBoot";
+      document.head.appendChild(st);
     })();
   </script>
   <title>نیوکس · چت هوشمند</title>
@@ -8707,10 +8712,11 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 <style>
   /* ===== پوشش کامل زیر ساعت آیفون ===== */
   @media (max-width: 519px) {
-    html.nx-standalone, html.nx-standalone body { height: 100vh; }
-    html.nx-standalone .app-shell:not(.keyboard-open) { top: 0 !important; height: 100vh !important; }
+    html.nx-standalone .app-shell:not(.keyboard-open) { top: 0 !important; bottom: 0 !important; height: auto !important; }
     body #nxsRoot .sheet { --sheet-top-gap: max(56px, calc(env(safe-area-inset-top, 0px) + 8px)); }
   }
+  #nxTint { position: fixed; top: 0; left: 0; width: 100%; height: 12px; background-color: #ffffff; pointer-events: none; z-index: 13000; }
+  html.nx-standalone #nxTint, html:not(.nx-ios) #nxTint { display: none; }
   /* در تم روز (هوم‌اسکرین) متن ساعت سفید است؛ یک سایهٔ ملایم تا خوانا بماند */
   html.nx-standalone.nx-light body::after {
     content: ""; position: fixed; top: 0; left: 0; right: 0;
@@ -8721,6 +8727,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 </style>
 </head>
 <body>
+  <div id="nxTint" aria-hidden="true"></div>
   <div class="app-shell" id="appShell">
     <!-- Sidebar (sits beneath the main layer) -->
     <aside class="sidebar" id="drawer" aria-hidden="true" aria-label="منوی گفتگوها">
@@ -16505,11 +16512,16 @@ run();
       root.style.colorScheme = dark ? "dark" : "light";
       root.classList.toggle("nx-light", !dark);
       meta.content = c;
+      var tint = document.getElementById("nxTint");
+      var boot = document.getElementById("nxTintBoot");
+      if (boot) boot.remove();
+      if (tint) tint.style.backgroundColor = c;
     }
     var mo = new MutationObserver(sync);
     mo.observe(body, { attributes: true, attributeFilter: ["data-theme"] });
     if (panel) mo.observe(panel, { attributes: true, attributeFilter: ["hidden", "class"] });
     sync();
+    window.addEventListener("pageshow", sync);
   })();
 </script>
 </body>
