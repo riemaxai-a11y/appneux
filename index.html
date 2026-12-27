@@ -3,6 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <!-- رنگ نوار وضعیت iOS -->
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>
+    (function () {
+      var p = "system";
+      try { p = localStorage.getItem("neux_theme_pref") || "system"; } catch (_) {}
+      var dark = p === "dark" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      var root = document.documentElement, c = dark ? "#000000" : "#ffffff";
+      root.style.backgroundColor = c;
+      root.style.colorScheme = dark ? "dark" : "light";
+      root.classList.toggle("nx-light", !dark);
+      if (navigator.standalone === true) root.classList.add("nx-standalone");
+      document.querySelector('meta[name="theme-color"]').content = c;
+    })();
+  </script>
   <title>نیوکس · چت هوشمند</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -8686,6 +8704,21 @@ html[dir="ltr"] .app-shell .sheet-chevron,
 html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 </style>
 
+<style>
+  /* ===== پوشش کامل زیر ساعت آیفون ===== */
+  @media (max-width: 519px) {
+    html.nx-standalone, html.nx-standalone body { height: 100vh; }
+    html.nx-standalone .app-shell:not(.keyboard-open) { top: 0 !important; height: 100vh !important; }
+    body #nxsRoot .sheet { --sheet-top-gap: max(56px, calc(env(safe-area-inset-top, 0px) + 8px)); }
+  }
+  /* در تم روز (هوم‌اسکرین) متن ساعت سفید است؛ یک سایهٔ ملایم تا خوانا بماند */
+  html.nx-standalone.nx-light body::after {
+    content: ""; position: fixed; top: 0; left: 0; right: 0;
+    height: calc(env(safe-area-inset-top, 0px) + 10px);
+    background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25) 70%, transparent);
+    pointer-events: none; z-index: 2147483647;
+  }
+</style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -10199,7 +10232,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
     if (isIOS) document.addEventListener("touchmove", (e) => {
       let node = e.target;
       while (node && node !== document.body) {
-        if (node.nodeType === 1 && node.matches(SCROLLERS)) {
+        if (node.nodeType === 1 && (node.matches(SCROLLERS) || /auto|scroll/.test(getComputedStyle(node).overflowY + getComputedStyle(node).overflowX))) {
           if (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1) return;
         }
         node = node.parentElement;
@@ -11032,12 +11065,21 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
       const w = Math.min(220, innerWidth - 24), h = 246;
       return {r,w,h,x:Math.max(12,Math.min(r.right-w,innerWidth-w-12)),y:Math.max(12,Math.min(r.top,innerHeight-h-12))};
     }
+    const neuxDots = document.createElement('span');
+    neuxDots.className = 'neux-morph-dots';
+    neuxDots.setAttribute('aria-hidden','true');
+    neuxDots.append(moreChatBtn.querySelector('svg').cloneNode(true));
+    chatMoreMenu.append(neuxDots);
     function neuxMorePaint(p,g) {
-      const e = 1-Math.pow(1-p,3);
-      const mix=(a,b)=>a+(b-a)*e;
-      Object.assign(chatMoreMenu.style,{left:mix(g.r.left,g.x)+'px',top:mix(g.r.top,g.y)+'px',width:mix(g.r.width,g.w)+'px',height:mix(g.r.height,g.h)+'px',borderRadius:mix(g.r.width/2,20)+'px'});
-      const content=Math.max(0,Math.min(1,(p-.38)/.42));
-      neuxMoreContent.forEach((el,i)=>{el.style.opacity=String(Math.max(0,Math.min(1,content*1.35-i*.075)));el.style.transform=`translateY(${(1-content)*5}px)`;});
+      const cl=v=>Math.max(0,Math.min(1,v));
+      const back=(t,c)=>1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);
+      const ex=back(p,.85), ey=back(cl((p-.05)/.95),.6);
+      const mix=(a,b,e)=>a+(b-a)*e;
+      const left=mix(g.r.left,g.x,ex), top=mix(g.r.top,g.y,ey);
+      Object.assign(chatMoreMenu.style,{left:left+'px',top:top+'px',width:mix(g.r.width,g.w,ex)+'px',height:mix(g.r.height,g.h,ey)+'px',borderRadius:mix(g.r.width/2,26,cl(p*1.25))+'px'});
+      const k=cl(p/.34);
+      Object.assign(neuxDots.style,{left:(g.r.left-left)+'px',top:(g.r.top-top)+'px',width:g.r.width+'px',height:g.r.height+'px',opacity:String(1-k),transform:`scale(${1-.4*k}) rotate(${90*k}deg)`,filter:`blur(${3*k}px)`});
+      neuxMoreContent.forEach((el,i)=>{const t=cl((p-.3-i*.055)/.36);el.style.opacity=String(t);el.style.transform=`translateY(${(1-t)*-8}px) scale(${.96+.04*t})`;el.style.filter=t<1?`blur(${(1-t)*4}px)`:'none';});
     }
     function neuxMoreMove(open) {
       const target=open?1:0;
@@ -11051,7 +11093,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
       moreChatBtn.style.visibility='hidden';
       moreChatBtn.setAttribute('aria-expanded',String(open));
       const start=neuxMoreProgress, t0=performance.now();
-      const duration=neuxMoreMotion.matches?0:(open?520:410)*Math.abs(target-start);
+      const duration=neuxMoreMotion.matches?0:(open?560:420)*Math.abs(target-start);
       function tick(now){
         const t=duration?Math.min(1,(now-t0)/duration):1;
         neuxMoreProgress=start+(target-start)*t;
@@ -11898,7 +11940,8 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
         const t = e.touches[0];
         const rect = appShell.getBoundingClientRect();
         wasOpen = drawerOpen;
-        if (!wasOpen && (rect.right - t.clientX > EDGE || isRecordingBar)) return;
+        const ltr = document.documentElement.dir === "ltr";
+        if (!wasOpen && ((ltr ? t.clientX - rect.left : rect.right - t.clientX) > EDGE || isRecordingBar)) return;
         tracking = true;
         startX = lastX = t.clientX;
         startY = t.clientY;
@@ -11916,7 +11959,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 
         if (!dragging) {
           if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          if (Math.abs(dy) > Math.abs(dx) || (wasOpen ? dx < 0 : dx > 0)) {
+          if (Math.abs(dy) > Math.abs(dx) || (wasOpen ? dx * (document.documentElement.dir === "ltr" ? -1 : 1) < 0 : dx * (document.documentElement.dir === "ltr" ? -1 : 1) > 0)) {
             tracking = false;
             return;
           }
@@ -11926,7 +11969,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 
         e.preventDefault();
         const base = wasOpen ? 1 : 0;
-        progress = clamp01(base - dx / (shellW * RATIO));
+        progress = clamp01(base - (document.documentElement.dir === "ltr" ? -dx : dx) / (shellW * RATIO));
         appShell.style.setProperty("--dp", progress.toFixed(4));
 
         const now = performance.now();
@@ -11942,7 +11985,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
         if (!dragging) return;
         dragging = false;
         let open;
-        if (Math.abs(velocity) > 0.45) open = velocity < 0;
+        if (Math.abs(velocity) > 0.45) open = (document.documentElement.dir === "ltr" ? -velocity : velocity) < 0;
         else open = progress > 0.5;
         setDrawer(open);
       }
@@ -16240,6 +16283,234 @@ ensureDesktopPanel();
   }
 })();
 
+</script>
+
+<style id="neux-fixes">
+.app-shell .top-bar .top-right-pill.lg-surface.menu-surface-open,body[data-theme="dark"] .app-shell.ghost-active .top-bar .top-right-pill.lg-surface.menu-surface-open{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.app-shell .top-bar .top-right-pill.menu-surface-open::before,.app-shell .top-bar .top-right-pill.menu-surface-open::after{display:none!important}
+/* فونت یکدست */
+:root{--app-font:"Vazirmatn","Inter",-apple-system,sans-serif}
+html[dir="ltr"]{--app-font:"Inter","Vazirmatn",-apple-system,sans-serif}
+html body *:not(pre):not(pre *):not(code):not(code *):not(.mono):not(.history-code):not(.barcode-serial){font-family:var(--app-font)!important}
+.neux-morph-dots{position:absolute;display:grid;place-items:center;pointer-events:none}
+.neux-morph-dots svg{width:24px!important;height:24px!important}
+.chat-more-menu{right:auto!important;bottom:auto!important}
+.scroll-down{z-index:30!important}
+.neux-en{display:none}
+/* اسکرول لمسی */
+.sidebar-scroll,#nxsRoot .sheet-scroll,#upgradeOverlay :is(.sheet-scroll,.inv-scroll,.success-scroll),.sheet-scroll-body,.lang-scroll-pane{overflow-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;min-height:0;overscroll-behavior:contain}
+@media(max-width:899px){
+ #upgradeOverlay .sheet{height:92dvh!important;max-height:calc(100dvh - env(safe-area-inset-top) - 10px)!important}
+ #nxsRoot .sheet{max-height:calc(100dvh - env(safe-area-inset-top) - 8px)}
+ #upgradeOverlay :is(.sheet-scroll,.inv-scroll,.success-scroll),#nxsRoot .sheet-scroll{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
+ input:not([type=checkbox]):not([type=radio]),textarea{font-size:max(16px,1em)!important}
+ button{-webkit-tap-highlight-color:transparent}
+ /* انگلیسی: سایدبار از چپ */
+ html[dir="ltr"] .app-shell .sidebar{left:0!important;right:auto!important;transform:translate3d(calc((1 - var(--dp,0))*-22px),0,0)}
+ html[dir="ltr"] .app-shell .main-layer{transform:translate3d(calc(var(--dp,0)*var(--drawer-ratio)),0,0)!important}
+}
+ html[dir="ltr"] .top-bar>#menuBtn{order:1}
+ html[dir="ltr"] .top-bar>.top-right-pill{order:3}
+ html[dir="ltr"] .top-bar:not(.mobile-chat-header)>:is(#menuBtn,#topRightPill){display:none!important}
+ html[dir="ltr"] .top-bar:not(.mobile-chat-header)>.neux-en{display:flex;pointer-events:auto}
+ .neux-en{align-items:center;height:48px;box-sizing:border-box;border-radius:999px;background:var(--bg,#fff);border:1px solid rgba(20,20,30,.07);box-shadow:0 8px 26px rgba(20,25,45,.11),0 2px 6px rgba(20,25,45,.05),inset 0 1px 0 rgba(255,255,255,.8);animation:neuxHead .42s cubic-bezier(.22,1,.36,1)}
+ .neux-en-left{order:0;padding:0 4px;gap:2px}
+ .neux-en-right{order:4;width:48px;justify-content:center}
+ .neux-en button{width:44px;height:40px;display:grid;place-items:center;border:0;padding:0;background:none;color:inherit;border-radius:999px;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+ .neux-en button:active{transform:scale(.86);background:rgba(128,128,128,.14)}
+ .neux-en svg{width:23px;height:23px}
+@keyframes neuxHead{from{opacity:0;transform:scale(.92)}}
+/* تم مشکی و سایه‌ها: همان مقادیر پنل تنظیمات */
+body[data-theme="dark"]{--nx-line:rgba(255,255,255,.095);--nx-card:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02),inset 0 1px 0 rgba(255,255,255,.055);--nx-glass:0 4px 14px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 1px rgba(255,255,255,.12),inset 0 -2px 4px rgba(0,0,0,.35);--nx-sheet:0 -8px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.045),inset 0 1px 0 rgba(255,255,255,.06)}
+body[data-theme="dark"] :is(.app-shell .top-bar .lg-surface:not(.menu-surface-open),.app-shell .top-bar #menuBtn,.neux-en,.composer-bar.lg-surface,.scroll-down){background:#000!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:var(--nx-glass)!important;color:#f2f2ef!important}
+body[data-theme="dark"] .top-bar #menuBtn::before{display:none!important}
+body[data-theme="dark"] .top-bar :is(#menuBtn,.neux-en) svg path{stroke:#f2f2ef!important}
+body[data-theme="dark"] :is(.chat-more-menu,#neuxSidebarMore,.neux-delete-dialog,.limit-card,.toast){background:#000!important;color:#f2f2ef!important;border:1px solid var(--nx-line)!important;box-shadow:0 18px 50px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.085),inset 0 1px 0 rgba(255,255,255,.06)!important}
+body[data-theme="dark"] .neux-delete-dialog :is(h2,p,span){color:#f2f2ef}
+body[data-theme="dark"] .neux-delete-cancel{background:#000!important;color:#f2f2ef!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:var(--nx-glass)!important}
+body[data-theme="dark"] .bottom-sheet{background:#000!important;box-shadow:var(--nx-sheet)!important;border-color:rgba(255,255,255,.1)!important}
+body[data-theme="dark"] #upgradeOverlay{background:#000!important}
+body[data-theme="dark"] #upgradeOverlay .sheet{background:#000!important;border-color:rgba(255,255,255,.1)!important;box-shadow:var(--nx-sheet)!important}
+body[data-theme="dark"] #upgradeOverlay :is(.plan-card,.billing-option,.perks-pill-box,.promo-box,.total-box,.checkout-panel-card,.receipt-card,.bank-receipt-card,.transfer-flow-box,.success-status-box){background:#000!important;border-color:var(--nx-line)!important;box-shadow:var(--nx-card)!important}
+body[data-theme="dark"] #upgradeOverlay .billing-option.selected{border-color:rgba(255,255,255,.26)!important}
+</style>
+<script>
+(function(){
+  const bar=document.getElementById("menuBtn").parentElement;
+  function group(side,items){
+    const g=document.createElement("div"); g.className="neux-en neux-en-"+side; g.dir="ltr";
+    items.forEach(([src,label,sel])=>{
+      const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",label);
+      const svg=document.querySelector(sel); if(svg) b.append(svg.cloneNode(true));
+      b.addEventListener("click",e=>{e.stopPropagation();document.getElementById(src).click();});
+      g.append(b);
+    });
+    bar.append(g);
+  }
+  group("left",[["menuBtn","Open sidebar","#menuBtn > svg"],["prechatExtraBtn","Subscription","#prechatExtraBtn svg"]]);
+  group("right",[["ghostBtn","Profile","#ghostBtn svg"]]);
+  /* دکمهٔ رفتن به آخر پیام: همیشه بالای کادر نوشتن و فقط داخل چت */
+  const btn=document.getElementById("scrollDownBtn"), stage=document.querySelector(".main-stage"), wrap=document.querySelector(".composer-wrap"), bar2=document.querySelector(".composer-bar");
+  function place(){
+    if(!stage.classList.contains("has-chat")) btn.classList.remove("show");
+    const host=btn.offsetParent, box=wrap||bar2; if(!host||!box) return;
+    const top=Math.min(...[box,bar2].filter(Boolean).map(e=>e.getBoundingClientRect().top));
+    btn.style.bottom=Math.round(host.getBoundingClientRect().bottom-top+10)+"px";
+  }
+  new MutationObserver(place).observe(stage,{attributes:true,attributeFilter:["class"]});
+  if(window.ResizeObserver){const r=new ResizeObserver(place);[wrap,bar2].forEach(e=>e&&r.observe(e));}
+  stage.addEventListener("scroll",place,{passive:true});
+  if(window.visualViewport) visualViewport.addEventListener("resize",place);
+  place();
+})();
+</script>
+
+<style id="neux-soft-shadow">
+/* باکس‌ها: بدون خط کناری، فقط سایهٔ نرم بالای لبهٔ گرد */
+html body :is(#upgradeOverlay .sheet,#nxsRoot .sheet,.app-shell .bottom-sheet){border:0!important;box-shadow:0 -10px 34px -8px rgba(15,18,30,.16)!important;outline:0!important}
+body[data-theme="dark"]:is(body) :is(#upgradeOverlay .sheet,#nxsRoot .sheet,.app-shell .bottom-sheet){border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 -10px 36px -10px rgba(255,255,255,.09)!important}
+html body :is(.chat-more-menu,#neuxSidebarMore){border:0!important;box-shadow:0 -4px 26px -4px rgba(15,18,30,.13),0 0 0 .5px rgba(15,18,30,.07)!important}
+body[data-theme="dark"] :is(.chat-more-menu,#neuxSidebarMore){box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -6px 28px -8px rgba(255,255,255,.09),0 0 0 .5px rgba(255,255,255,.1)!important}
+@media(max-width:899px){
+ html body :is(#upgradeOverlay .sheet,#nxsRoot .sheet,.app-shell .bottom-sheet){width:100%!important;max-width:none!important;margin:0!important;border-radius:34px 34px 0 0!important}
+ html body .app-shell .bottom-sheet{left:0!important;right:0!important;bottom:0!important;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(min-width:900px){
+ html[dir="ltr"] .app-shell .top-bar{display:flex!important;justify-content:space-between}
+ html[dir="ltr"] .app-shell:not(.sidebar-collapsed) .neux-en-left button:first-child{display:none}
+ .neux-en button:hover{background:rgba(128,128,128,.11)}
+ #upgradeOverlay .sheet,#nxsRoot .sheet{border-radius:30px!important}
+}
+</style>
+
+
+<style id="neux-owner-desktop">
+@media screen and (min-width:860px){
+html body:is(body,[data-theme]) #nxsRoot{align-items: center!important;padding: 24px!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet{max-width: 520px!important;height: min(88vh, 800px)!important;max-height: none!important;border-radius: 34px!important;border: 1.5px solid var(--sheet-border)!important;box-shadow: var(--sheet-shadow-desktop)!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{max-width: 900px!important}
+html body:is(body,[data-theme]) #nxsRoot .detail-layout{display: grid!important;grid-template-columns: 1.15fr 0.85fr!important;gap: 18px!important;align-items: start!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet.closed{transform: translateY(28px) scale(0.96)!important;opacity: 0!important;pointer-events: none!important}
+html body:is(body,[data-theme]) #nxsRoot .top-scroll-shadow{border-radius: 34px 34px 0 0!important}
+html body:is(body,[data-theme]) #nxsRoot .view-topbar{padding: 18px 24px 0!important;height: 66px!important}
+html body:is(body,[data-theme]) #nxsRoot .topbar-title{top: 18px!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet-scroll{padding: 74px 24px 28px!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(280px, 30vw, 332px)!important;max-width: min(1120px, 100%)!important;height: min(90vh, 820px)!important;border-radius: 30px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView,html body:is(body,[data-theme]) #nxsRoot #settingsView.is-hidden{inset-inline: 0 auto!important;width: var(--side)!important;opacity: 1!important;visibility: visible!important;transform: none!important;pointer-events: auto!important;background: color-mix(in srgb, var(--text-primary) 3%, transparent)!important;border-inline-end: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent)!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView){inset-inline-start: var(--side)!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView):not(.is-active){transform: translateY(12px)!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .top-scroll-shadow{border-radius: 0!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 86px max(28px, calc((100% - 660px) / 2)) 40px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .view-topbar{height: 76px!important;padding-top: 22px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .topbar-title{top: 22px!important;font-size: 20px!important;font-weight: 800!important}
+html body:is(body,[data-theme]) #nxsRoot #backToSettingsBtn,html body:is(body,[data-theme]) #nxsRoot #backFromBillingBtn,html body:is(body,[data-theme]) #nxsRoot #backFromAppearanceBtn,html body:is(body,[data-theme]) #nxsRoot #backFromNiuxBtn,html body:is(body,[data-theme]) #nxsRoot #backFromWidgetBtn,html body:is(body,[data-theme]) #nxsRoot #backFromNotificationsBtn,html body:is(body,[data-theme]) #nxsRoot #backFromLanguageBtn{visibility: hidden!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{padding: 70px 14px 18px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .stack-col{gap: 10px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card{border-radius: 20px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-desc{display: none!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card:has(#settingsProfileCard){display: none!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-card-inner{padding: 14px!important;display: flex!important;flex-direction: column!important;gap: 10px!important;text-align: center!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-card-inner .cta-btn{width: 100%!important;margin: 0!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row{padding: 11px 14px!important;border-radius: 14px!important;transition: background 0.2s ease, box-shadow 0.2s ease!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row:hover{background: color-mix(in srgb, var(--text-primary) 5%, transparent)!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row[aria-current="page"]{background: color-mix(in srgb, var(--text-primary) 9%, transparent)!important;box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent)!important;font-weight: 700!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-list{padding: 4px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .divider{opacity: 0!important}
+html body:is(body,[data-theme]) #nxsRoot .menu-row:focus-visible{outline: 2px solid var(--text-primary)!important;outline-offset: -2px!important}
+html body:is(body,[data-theme]) #nxsRoot .detail-layout{grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))!important}
+html body:is(body,[data-theme]) #nxsRoot .photo-modal-backdrop{align-items: center!important;justify-content: center!important}
+html body:is(body,[data-theme]) #nxsRoot .photo-modal-card{max-width: 420px!important}
+html body:is(body,[data-theme]) #nxsRoot{padding: 0!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(290px, 25vw, 340px)!important;--gap: 16px!important;width: 100vw!important;max-width: none!important;height: 100vh!important;height: 100dvh!important;max-height: none!important;border: none!important;border-radius: 0!important;box-shadow: none!important;background: transparent!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView,html body:is(body,[data-theme]) #nxsRoot #settingsView.is-hidden{inset: var(--gap)!important;inset-inline-end: auto!important;width: var(--side)!important;border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)!important;border-radius: 30px!important;background: var(--sheet-bg)!important;box-shadow: 0 10px 34px rgba(0,0,0,0.06)!important;overflow: hidden!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView){inset: var(--gap)!important;inset-inline-start: calc(var(--side) + var(--gap) * 2)!important;border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)!important;border-radius: 30px!important;background: var(--sheet-bg)!important;box-shadow: 0 10px 34px rgba(0,0,0,0.06)!important;overflow: hidden!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel .top-scroll-shadow{border-radius: 30px 30px 0 0!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 88px max(28px, calc((100% - 720px) / 2)) 40px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel .glass-card{border-radius: 26px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card{border-radius: 22px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row{border-radius: 16px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel .sheet-scroll{position: absolute!important;inset: 62px 0 0!important;height: auto!important;padding-top: 8px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel .top-scroll-shadow{display: none!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel .sheet-scroll{top: 74px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{top: 60px!important}
+}
+</style>
+<script>
+(function(){
+  const root=document.getElementById("nxsRoot"), mq=matchMedia("(min-width:860px)");
+  function ensure(){ if(!root.hidden && mq.matches && !root.querySelector(".view-panel.is-active:not(#settingsView)")) document.getElementById("openAccountBtn").click(); }
+  new MutationObserver(()=>requestAnimationFrame(ensure)).observe(root,{attributes:true,attributeFilter:["hidden"]});
+  mq.addEventListener("change",ensure);
+})();
+</script>
+<style id="neux-i18n-css">html[dir="ltr"] #upgradeOverlay,html[dir="ltr"] #upgradeOverlay *:not(svg *){direction:ltr!important}html[dir="ltr"] #upgradeOverlay :is(.plan-card,.plan-card *,.features-title,.feature-item,.feature-item *,.meta-row *){text-align:left!important}html[dir="ltr"] :is(#upgradeOverlay,.limit-card,.neux-delete-dialog){text-align:left}html[dir="ltr"] #upgradeOverlay .cta-btn svg,html[dir="ltr"] #upgradeOverlay .back-pill-btn svg{transform:scaleX(-1)}</style>
+<script id="neux-i18n">
+(function(){
+const D={"حالت روح": "Ghost mode", "یا": "or", "خودکار": "Auto", "Auto-detect (تشخیص هوشمند)": "Auto-detect", "فارسی": "Persian", "دسترسی بیشتر به نیوکس": "Get more from Niux", "طرح مناسب خودتان را انتخاب کنید": "Choose the plan that fits you", "پرو": "Pro", "مکس": "Max", "اولترا": "Ultra", "رایگان": "Free", "پلاس": "Plus", "برای بهره‌وری روزمره": "For everyday productivity", "برای کارهای تمام‌روز": "For all-day work", "برای طولانی‌ترین کارهای شما": "For your longest tasks", "تومان": "Toman", "پرداخت ماهانه": "Billed monthly", "پرداخت سالانه": "Billed yearly", "۱۲٪ تخفیف": "12% off", "دریافت طرح پرو": "Get Pro", "دریافت طرح مکس": "Get Max", "دریافت طرح اولترا": "Get Ultra", "لغو در هر زمان": "Cancel anytime", "تمام امکانات طرح رایگان، به‌علاوه:": "Everything in Free, plus:", "تمام امکانات طرح پرو، به‌علاوه:": "Everything in Pro, plus:", "تمام امکانات طرح مکس، به‌علاوه:": "Everything in Max, plus:", "ارسال پیام‌های بیشتر با نیوکس پرو": "More messages with Niux Pro", "دسترسی به مدل‌های بیشتر نیوکس": "Access to more Niux models", "دسته‌بندی گفتگوها و اسناد با پروژه‌های نامحدود": "Unlimited projects to organize chats and documents", "وظایف زمان‌بندی‌شده، مثل خلاصه گزارش روزهای کاری": "Scheduled tasks, like a weekday summary", "محدودیت‌های استفاده اعمال می‌شود": "Usage limits apply", "۵ برابر استفاده از پرو": "5x Pro usage", "۱۰ برابر استفاده از پرو": "10x Pro usage", "در هر ۵ ساعت و هر هفته*": "per 5 hours and per week*", "در هر هفته*": "per week*", "شامل دسترسی به Fable تا نیمی از سهمیه هفتگی شما": "Includes Fable, up to half of your weekly limit", "۱۰۰ دلار اعتبار ماهانه API برای ساخت روی پلتفرم نیوکس†": "$100 monthly API credit for the Niux platform†", "دسترسی زودتر به قابلیت‌های پیشرفته نیوکس": "Early access to advanced features", "دسترسی با اولویت در ساعات شلوغی و پرترافیک": "Priority access at peak times", "سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": "How fast you reach limits depends on the model, chat length and file size.", ". سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": ". How fast you reach limits depends on the model, chat length and file size.", "بدون محدودیت ۵ ساعته‡": "No 5-hour limit‡", "۲۰۰ دلار اعتبار ماهانه API، افزایش‌یافته از ۱۰۰ دلار در طرح مکس†": "$200 monthly API credit, up from $100 on Max†", "‡بدون محدودیت ۵ ساعته برای": "‡No 5-hour limit for", "حساب‌های تاییدشده": "verified accounts", "شرایط استفاده": "Terms of use", "حریم خصوصی": "Privacy", "بازگشت": "Back", "پیش‌فاکتور اشتراک نیوکس": "Niux order summary", "جزئیات سفارش خود را پیش از انتقال به درگاه بررسی کنید": "Review your order before payment", "طرح پرو (ماهانه)": "Pro plan (monthly)", "در انتظار پرداخت": "Awaiting payment", "دوره اشتراک: ۱ ماهه (لغو در هر زمان)": "Term: 1 month (cancel anytime)", "شماره فاکتور": "Invoice number", "تاریخ و زمان صدور": "Issued", "سرویس انتخابی": "Selected service", "نیوکس پرو": "Niux Pro", "مبلغ پایه": "Base price", "۵۹۸٬۰۰۰ تومان": "598,000 Toman", "تخفیف": "Discount", "کارمزد و مالیات درگاه": "Gateway fee and tax", "رایگان (۰ تومان)": "Free (0 Toman)", "امکانات کلیدی که بلافاصله فعال می‌شوند:": "Features that unlock right away:", "تسویه حساب و انتقال به درگاه": "Checkout", "اعمال": "Apply", "مبلغ نهایی قابل پرداخت": "Total due", "پرداخت امن از طریق شبکه شاپرک": "Secure payment via Shaparak", "فعال‌سازی آنی": "Instant activation", "تغییر طرح یا دوره پرداخت": "Change plan or billing period", "پرداخت با موفقیت انجام شد": "Payment successful", "اشتراک نیوکس شما هم‌اکنون فعال و آماده استفاده است": "Your Niux subscription is now active", "رسید تراکنش الکترونیک": "Electronic receipt", "تایید شده": "Verified", "مبلغ پرداخت‌شده": "Amount paid", "از کارت بانکی": "From card", "به پذیرنده": "Merchant", "پلتفرم هوش مصنوعی نیوکس": "Niux AI platform", "وضعیت سفارش": "Order status", "موفق و فعال‌شده": "Paid and active", "کد رهگیری شاپرک": "Shaparak reference", "کپی": "Copy", "تاریخ و ساعت تراکنش": "Transaction date", "اعتبار اشتراک تا": "Valid until", "سود و تخفیف شما": "Your savings", "سرویس شما بدون وقفه فعال شد": "Your service is active", "تمامی دسترسی‌ها، سقف پیام‌ها و امکانات طرح انتخابی همین الان روی حساب نیوکس شما اعمال شده است و می‌توانید از آن‌ها استفاده کنید.": "All access, limits and features of your plan are now on your account.", "کپی متن رسید": "Copy receipt", "چاپ / ذخیره PDF": "Print / Save PDF", "ورود به نیوکس و شروع گفتگو": "Start chatting", "بازگشت به لیست طرح‌ها": "Back to plans", "ابوالفضل": "Abolfazl", "فا": "FA", "کد تخفیف دارید؟ (مثلاً NIUX10)": "Promo code? (e.g. NIUX10)", "منوی گفتگوها": "Chats menu", "بستن منو (Ctrl+B)": "Close sidebar (Ctrl+B)", "گفتگوی جدید": "New chat", "ابزار هوشمند": "Subscription", "بستن": "Close", "ماسکات نیوکس": "Niux mascot", "پیشنهادهای شروع": "Suggestions", "افزودن پیوست": "Add attachment", "انتخاب مدل": "Choose model", "ضبط صدا": "Record voice", "حالت صوتی": "Voice mode", "باز کردن منو": "Open menu", "تنظیمات صوتی": "Voice settings", "از نیوکس بپرس !": "Ask Niux!", "بی‌صدا / فعال کردن میکروفون": "Mute / unmute", "بستن حالت صوتی": "Close voice mode", "رفتن به آخرین پیام": "Jump to latest", "گالری تصاویر": "Image gallery", "بستن یا بازگشت": "Close or back", "اطلاعات": "Info", "تغییر تصویر پروفایل": "Change profile photo", "پاک کردن": "Clear", "اندازه متن": "Text size", "میکروفون بی‌صدا شد": "Microphone muted", "در حال گوش دادن...": "Listening...", "میکروفون فقط روی HTTPS یا localhost کار می‌کند": "Microphone needs HTTPS or localhost", "برای دسترسی میکروفون لینک را در Chrome یا Safari باز کنید": "Open in Chrome or Safari to use the microphone", "این مرورگر از دسترسی میکروفون پشتیبانی نمی‌کند": "This browser does not support the microphone", "دسترسی میکروفون بسته است؛ از تنظیمات مرورگر مجازش کنید": "Microphone blocked; allow it in browser settings", "میکروفونی پیدا نشد": "No microphone found", "میکروفون در اختیار برنامه دیگری است": "Microphone is in use by another app", "خطا در دسترسی به میکروفون": "Microphone error", "حداکثر ۲۰ تصویر می‌توانید انتخاب کنید": "You can select up to 20 images", "لغو انتخاب تصویر": "Deselect image", "انتخاب تصویر": "Select image", "حذف تصویر": "Remove image", "حذف فایل": "Remove file", "ضبط صدا لغو شد": "Recording cancelled", "اطلاعات اشتراک‌ها در صفحه‌ی ارتقا نمایش داده می‌شود": "Plan details are on the upgrade page", "گالری با موفقیت بارگذاری شد": "Gallery loaded", "همه‌ی عکس‌های گالری اضافه شدند": "All gallery photos added", "عکسی در پوشه پیدا نشد": "No photos in folder", "لغو ضبط صدا": "Cancel recording", "توقف ضبط": "Stop recording", "توقف پاسخ": "Stop response", "ارسال پیام": "Send message", "پیامی برای ارسال ثبت نشد": "Nothing to send", "دانلود شروع شد": "Download started", "کپی پیام": "Copy message", "ویرایش پیام": "Edit message", "ویرایش": "Edit", "مرتب‌سازی گفتگوها به‌زودی": "Sorting is coming soon", "همه گفتگوها به‌زودی": "All chats is coming soon", "۳۰ هزار توکن": "30K tokens", "۳۰۰ هزار توکن": "300K tokens", "۱٫۵ میلیون توکن": "1.5M tokens", "۷٫۵ میلیون توکن": "7.5M tokens", "۳۰ میلیون توکن": "30M tokens", "طرح رایگان فعال شد": "Free plan activated", "اجرای کد HTML": "Run HTML", "اجرا": "Run", "کپی کد": "Copy code", "صفحه‌گسترده": "Spreadsheet", "سند متنی": "Text document", "کپی شد": "Copied", "رسید کپی شد": "Receipt copied", "دانلود انجام نشد": "Download failed", "مشاهده‌ی تصویر": "View image", "دانلود تصویر": "Download image", "دانلود": "Download", "نام گفتگو": "Chat name", "تأیید نام": "Confirm name", "پین شده": "Pinned", "امکانات گفتگو": "Chat options", "آیا از حذف گفتگو اطمینان دارید؟": "Delete this chat?", "حذف گفتگو؟": "Delete chat?", "لغو": "Cancel", "تأیید": "Confirm", "حذف گفتگو": "Delete chat", "متن کپی شد": "Text copied", "کپی انجام نشد": "Copy failed", "متن برای اشتراک‌گذاری کپی شد": "Copied for sharing", "تخفیف سالانه و کد تخفیف": "Yearly discount and promo code", "کد تخفیف NIUX10 با موفقیت اعمال شد (۱۰٪ تخفیف بیشتر).": "NIUX10 applied (extra 10% off).", "لطفاً یک کد تخفیف وارد کنید (کد تست: NIUX10).": "Enter a promo code (test: NIUX10).", "کد تخفیف واردشده معتبر نیست.": "That promo code is not valid.", "در حال پردازش و تایید تراکنش...": "Processing payment...", "کاربر نیوکس": "Niux user", "حساب کاربری": "Account", "طرح پرو": "Pro plan", "اشتراک": "Plan", "فایل‌های بارگذاری‌شده یا ساخته‌شده در این گفتگو نیز حذف شوند.": "Also delete files uploaded or created in this chat.", "چت جدید": "New chat", "جستجوی گفتگوها": "Search chats"};
+const FA={"Open sidebar":"باز کردن منو","Subscription":"اشتراک","Profile":"حساب کاربری","Talking cloud mascot":"ماسکات نیوکس"};
+const AR=/[\u0600-\u06FF]/, num=t=>t.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/٬/g,",").replace(/٫/g,".").replace(/٪/g,"%");
+const R=[[/^تایید و پرداخت (.*) تومان$/,m=>"Pay "+num(m[1])+" Toman"],[/^(.*) تومان$/,m=>tr(m[1])+" Toman"],[/^تایید و پرداخت (.*) تومان$/,m=>"Pay "+num(m[1])+" Toman"],[/^پیوست (.*) مورد$/,m=>"Attach "+num(m[1])],[/^(.*) تصویر پیوست شد$/,m=>num(m[1])+" images attached"],[/^(.*) مورد اضافه شد$/,m=>num(m[1])+" items added"],[/^(.*) فایل پیوست شد$/,m=>num(m[1])+" files attached"],[/^مدل (.*) انتخاب شد$/,m=>m[1]+" selected"],[/^پروژه: (.*)$/,m=>"Project: "+tr(m[1])],[/^🎙️ پیام صوتی · (.*)$/,m=>"🎙️ Voice message · "+num(m[1])],[/^«(.*)» باز شد$/,m=>"Opened “"+m[1]+"”"],[/^کد تخفیف \((.*)\)$/,m=>"Promo code ("+num(m[1])+")"],[/^(.*)− تومان$/,m=>"−"+num(m[1])+" Toman"],[/^پرداخت موفق — طرح (.*) فعال شد$/,m=>"Payment successful: "+tr(m[1])+" is active"],[/^دانلود (.*)$/,m=>"Download "+m[1]],[/^این کار قابل بازگشت نیست\. گفتگوی «(.*)» و پیام‌های آن برای همیشه حذف می‌شوند\.$/,m=>"This can’t be undone. “"+m[1]+"” and its messages will be deleted."],[/^سهمیه شما پس از پایان دوره، ساعت (.*) دوباره فعال می‌شود\.$/,m=>"Your quota resets at "+num(m[1])+"."]];
+const MN="فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند".split(" ");
+const pf=new Intl.DateTimeFormat("en-US-u-ca-persian",{month:"numeric",day:"numeric"});
+function greg(d,m,y){let day=19; while(day<23 && pf.format(new Date(y+621,2,day,12))!=="1/1") day++;
+  const doy=m<=6?(m-1)*31+d:186+(m-7)*30+d;
+  return new Date(y+621,2,day+doy-1,12).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"});}
+Object.assign(D,{"طرح مکس":"Max plan","طرح اولترا":"Ultra plan","نیوکس مکس":"Niux Max","نیوکس اولترا":"Niux Ultra","دسترسی به Fable":"Fable access","۱۰۰ دلار اعتبار API":"$100 API credit","۲۰۰ دلار اعتبار API":"$200 API credit","اولویت در ساعات شلوغی":"Priority at peak times","بدون محدودیت ۵ ساعته":"No 5-hour limit","اشتراک نیوکس پرو — ۱ ماهه":"Niux Pro — 1 month","اشتراک نیوکس پرو — ۱ ساله":"Niux Pro — 1 year","اشتراک نیوکس مکس — ۱ ماهه":"Niux Max — 1 month","اشتراک نیوکس اولترا — ۱ ماهه":"Niux Ultra — 1 month","دوره اشتراک: ۱ ماهه (مناسب استفاده تمام\u200cروز)":"Term: 1 month (all-day use)"});
+function tr(t){
+  if(D[t]) return D[t];
+  const dm=t.match(/^([۰-۹]+) (\S+) ([۰-۹]{4})(?:\s*(?:ساعت|·)\s*([۰-۹:]+))?$/);
+  if(dm && MN.includes(dm[2])) return greg(+num(dm[1]),MN.indexOf(dm[2])+1,+num(dm[3]))+(dm[4]?", "+num(dm[4]):"");
+  if(t.startsWith("دوره اشتراک:")) return "Term: "+(t.includes("سال")?"1 year":"1 month");
+  for(const [re,f] of R){const m=t.match(re); if(m) return f(m);}
+  if(/^[۰-۹٬٫٪\s:\/.,+\-−]+$/.test(t) && /[۰-۹]/.test(t)) return num(t);
+  return t;
+}
+/* نام زبان‌های صوتی */
+const names=new Intl.DisplayNames(["en"],{type:"language"});
+function voiceNames(){document.querySelectorAll(".lang-option-row").forEach(r=>{const a=r.querySelector(".lang-option-fa"),b=r.querySelector(".lang-option-native");const m=a&&b&&b.textContent.match(/· ([a-z]{2,3}-[A-Z]{2})/);if(m){const k=a.textContent.trim();if(AR.test(k)&&!D[k])D[k]=names.of(m[1]);}});}
+const SKIP="script,style,pre,code,textarea,.msg-assistant,.msg-user,.drawer-item-title,.lang-option-native,.lang-meta,#languageView .lang-code-badge";
+const store=new WeakMap();
+function swap(node,key,cur,en,set){
+  let m=store.get(node); if(!m) store.set(node,m={});
+  const s=m[key];
+  if(en){ if(s&&s.to===cur) return; const t=cur.trim(); const out=t?(AR.test(t)?tr(t):t):t; if(out!==t){const v=cur.replace(t,()=>out); m[key]={from:cur,to:v}; set(v);} }
+  else { if(s&&s.to===cur){set(s.from); delete m[key];} else if(FA[cur]) set(FA[cur]); }
+}
+function run(){
+  const en=document.documentElement.dir==="ltr";
+  voiceNames();
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n;
+  while((n=w.nextNode())){const p=n.parentElement; if(!p||p.closest(SKIP)) continue; swap(n,"t",n.nodeValue,en,v=>n.nodeValue=v);}
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=el.getAttribute(a); if(v) swap(el,a,v,en,x=>el.setAttribute(a,x));}));
+  document.querySelectorAll("#upgradeOverlay,.limit-card,.neux-delete-dialog,.drawer-empty,#deskSearch,#upgradeOverlay [dir]").forEach(el=>{const want=en?"ltr":"rtl"; if(!el.closest("bdi,.mono")&&el.getAttribute("dir")!==want) el.setAttribute("dir",want);});
+}
+let q=0; const queue=()=>{if(!q) q=requestAnimationFrame(()=>{q=0;run();});};
+new MutationObserver(queue).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt","hidden"]});
+new MutationObserver(queue).observe(document.documentElement,{attributes:true,attributeFilter:["dir","lang"]});
+run();
+})();
+</script>
+<script>
+  /* هماهنگی رنگ html (پشت ساعت) با تم و صفحهٔ باز */
+  (function () {
+    var root = document.documentElement, body = document.body;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var panel = document.getElementById("nxsRoot");
+    function sync() {
+      var dark = body.getAttribute("data-theme") === "dark";
+      var c = dark ? "#000000" : "#ffffff";
+      if (panel && !panel.hidden) c = getComputedStyle(panel).getPropertyValue("--bg-page").trim() || c;
+      root.style.backgroundColor = c;
+      body.style.setProperty("background-color", c, "important");
+      root.style.colorScheme = dark ? "dark" : "light";
+      root.classList.toggle("nx-light", !dark);
+      meta.content = c;
+    }
+    var mo = new MutationObserver(sync);
+    mo.observe(body, { attributes: true, attributeFilter: ["data-theme"] });
+    if (panel) mo.observe(panel, { attributes: true, attributeFilter: ["hidden", "class"] });
+    sync();
+  })();
 </script>
 </body>
 </html>
