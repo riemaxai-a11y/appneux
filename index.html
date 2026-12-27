@@ -1223,8 +1223,7 @@
       white-space: pre-wrap;
       word-break: normal;
       overflow-wrap: break-word;
-      direction: rtl;
-      text-align: right;
+      text-align: start;
       height: auto;
       z-index: -1;
     }
@@ -1242,7 +1241,7 @@
       font-weight: 400;
       line-height: 28px;
       color: var(--text-strong);
-      text-align: right;
+      text-align: start;
       padding: 4px 6px;
       white-space: pre-wrap;
       word-break: normal;
@@ -3577,10 +3576,12 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       box-shadow: none;
-      border-radius: 22px;
-      padding: 10px 18px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 20px;
+      padding: 10px 16px;
       font-size: 15px;
-      line-height: 1.95;
+      line-height: 1.75;
+      text-align: start;
     }
 
     .msg-user.lg-surface::before,
@@ -3847,7 +3848,8 @@
 
     /* tables: clean, horizontal lines only */
     .table-wrap { margin: 16px 0; }
-    .table-scroll { overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: thin; }
+    .table-scroll { overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: none; -ms-overflow-style: none; }
+    .table-scroll::-webkit-scrollbar { display: none; height: 0; width: 0; }
 
     .md table {
       width: 100%;
@@ -4108,31 +4110,42 @@
     .act-btn.is-on { color: var(--ink); background: var(--fill); }
     .act-btn.copied { color: var(--ink); }
 
-    /* scroll to bottom */
+    /* scroll to bottom — دکمهٔ ظریف شیشه‌ای */
     .scroll-down {
       position: absolute;
       left: 50%;
-      bottom: calc(var(--composer-reserve, 90px) + 6px);
+      bottom: calc(var(--composer-reserve, 90px) + 8px);
       transform: translateX(-50%) translateY(8px);
       z-index: 19;
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--bg);
-      color: var(--ink);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      color: var(--ink-2);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.35s var(--spring);
+      transition: opacity 0.25s ease, transform 0.35s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
     }
 
     .scroll-down.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
-    .scroll-down svg { width: 18px; height: 18px; }
+    .scroll-down:hover {
+      color: var(--ink);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .scroll-down:active { transform: translateX(-50%) scale(0.88); }
+    .scroll-down svg { width: 15px; height: 15px; stroke-width: 2.2; }
 
     /* ---- responsive sizing ---- */
     @media (min-width: 900px) {
@@ -6567,7 +6580,7 @@
 .chat-more-menu .more-menu-item svg {width:21px;height:21px;flex:none;}
 .chat-more-menu .more-menu-item:hover,.chat-more-menu .more-menu-item:focus-visible {background:#f5f5f5;outline:none;}
 .chat-more-menu .more-menu-item:active {transform:none;}
-.chat-more-menu .more-menu-divider {height:1px;background:#e7e7e7;margin:9px 4px 0;opacity:0;animation:neuxItemsIn .18s ease .16s forwards;}
+.chat-more-menu .more-menu-divider {height:1px;background:#e7e7e7;margin:10px 4px 7px;opacity:0;animation:neuxItemsIn .18s ease .16s forwards;}
 @media(prefers-reduced-motion:reduce){.chat-more-menu,.chat-more-menu.is-closing,.chat-more-menu .more-menu-item,.chat-more-menu .more-menu-divider{animation-duration:1ms!important;animation-delay:0ms!important;}}
 
 /* Geometry and content are driven by one reversible animation clock. */
@@ -6955,7 +6968,7 @@
     }
     #nxsRoot .top-scroll-shadow { position: absolute; top: 0; left: 0; right: 0; height: 62px; border-radius: 38px 38px 0 0; background: var(--top-shadow-bg); box-shadow: var(--top-shadow-inset); opacity: 0; pointer-events: none; z-index: 6; 
     }
-    #nxsRoot .view-topbar { position: absolute; top: 0; left: 0; right: 0; height: 60px; padding: 15px 18px 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; z-index: 10; 
+    #nxsRoot .view-topbar { position: absolute; top: 0; left: 0; right: 0; height: 60px; padding: 15px 6px 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; z-index: 10; 
     }
     #nxsRoot .topbar-side { min-width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; 
     }
@@ -6965,7 +6978,7 @@
     }
     #nxsRoot .topbar-title { position: absolute; top: 15px; left: 50%; height: 34px; display: flex; align-items: center; transform: translateX(-50%); font-size: 16px; font-weight: 700; color: var(--text-primary); pointer-events: none; white-space: nowrap; 
     }
-    #nxsRoot .sheet-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 68px 18px 28px; position: relative; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; transition: padding-bottom 0.25s ease; 
+    #nxsRoot .sheet-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 68px 6px 28px; position: relative; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; transition: padding-bottom 0.25s ease; 
     }
     #nxsRoot .sheet-scroll::-webkit-scrollbar { display: none; 
     }
@@ -7555,7 +7568,7 @@
     #nxsRoot .lang-row.selected .lang-radio svg { display: block; 
     }
     #nxsRoot /* مودال عکس */
-    .photo-modal-backdrop { position: absolute; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.24s ease; 
+    .photo-modal-backdrop { position: absolute; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; padding: 6px; opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.24s ease; 
     }
     #nxsRoot .photo-modal-backdrop.open { opacity: 1; pointer-events: auto; 
     }
@@ -7609,27 +7622,33 @@
     }
     #nxsRoot /* ===== دسکتاپ: چیدمان دو ستونه ===== */
     @media screen and (min-width: 860px) {
-      .sheet, .sheet.billing-wide { --side: clamp(280px, 30vw, 332px); max-width: min(1120px, 100%); height: min(90vh, 820px); border-radius: 30px; }
+      .sheet, .sheet.billing-wide { --side: clamp(320px, 23vw, 378px); max-width: min(1180px, 100%); height: min(90vh, 820px); border-radius: 30px; }
       #settingsView, #settingsView.is-hidden { inset-inline: 0 auto; width: var(--side); opacity: 1; visibility: visible; transform: none; pointer-events: auto; background: color-mix(in srgb, var(--text-primary) 3%, transparent); border-inline-end: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent); }
       .view-panel:not(#settingsView) { inset-inline-start: var(--side); }
       .view-panel:not(#settingsView):not(.is-active) { transform: translateY(12px); }
       .view-panel:not(#settingsView) .top-scroll-shadow { border-radius: 0; }
-      .view-panel:not(#settingsView) .sheet-scroll { padding: 86px max(28px, calc((100% - 660px) / 2)) 40px; }
+      .view-panel:not(#settingsView) .sheet-scroll { padding: 28px max(28px, calc((100% - 860px) / 2)) 40px; }
       .view-panel:not(#settingsView) .view-topbar { height: 76px; padding-top: 22px; }
-      .view-panel:not(#settingsView) .topbar-title { top: 22px; font-size: 20px; font-weight: 800; }
+      .view-panel:not(#settingsView) .topbar-title { top: 22px; font-size: 23px; font-weight: 800; }
       #backToSettingsBtn, #backFromBillingBtn, #backFromAppearanceBtn, #backFromNiuxBtn, #backFromWidgetBtn, #backFromNotificationsBtn, #backFromLanguageBtn { visibility: hidden; }
 
-      #settingsView .sheet-scroll { padding: 70px 14px 18px; }
+      #settingsView .sheet-scroll { padding: 20px 16px 20px; }
       #settingsView .stack-col { gap: 10px; }
       #settingsView .glass-card { border-radius: 20px; }
       #settingsView .upgrade-desc { display: none; }
       #settingsView .glass-card:has(#settingsProfileCard) { display: none; }
       #settingsView .upgrade-card-inner { padding: 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
       #settingsView .upgrade-card-inner .cta-btn { width: 100%; margin: 0; }
-      #settingsView .menu-row { padding: 11px 14px; border-radius: 14px; transition: background 0.2s ease, box-shadow 0.2s ease; }
+      #settingsView .menu-row { padding: 13px 16px; border-radius: 16px; transition: background 0.2s ease, box-shadow 0.2s ease; min-height: 52px; }
       #settingsView .menu-row:hover { background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
       #settingsView .menu-row[aria-current="page"] { background: color-mix(in srgb, var(--text-primary) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent); font-weight: 700; }
-      #settingsView .menu-list { padding: 4px; }
+      #settingsView .menu-list { padding: 6px; }
+      #settingsView .menu-label { font-size: 16px; }
+      #settingsView .menu-icon { width: 22px; height: 22px; }
+      #settingsView .topbar-title { font-size: 17.5px; }
+      #settingsView .profile-name { font-size: 17px; }
+      .view-panel:not(#settingsView) .setting-title { font-size: 16.5px; }
+      .view-panel:not(#settingsView) .setting-desc { font-size: 14px; }
       #settingsView .divider { opacity: 0; }
       .menu-row:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; }
 
@@ -7641,11 +7660,11 @@
     #nxsRoot /* ===== دسکتاپ: تمام‌صفحه و نرم ===== */
     @media screen and (min-width: 860px) {
       body { padding: 0; }
-      .sheet, .sheet.billing-wide { --side: clamp(290px, 25vw, 340px); --gap: 16px; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; border: none; border-radius: 0; box-shadow: none; background: transparent; }
+      .sheet, .sheet.billing-wide { --side: clamp(320px, 23vw, 378px); --gap: 16px; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; border: none; border-radius: 0; box-shadow: none; background: transparent; }
       #settingsView, #settingsView.is-hidden { inset: var(--gap); inset-inline-end: auto; width: var(--side); border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent); border-radius: 30px; background: var(--sheet-bg); box-shadow: 0 10px 34px rgba(0,0,0,0.06); overflow: hidden; }
       .view-panel:not(#settingsView) { inset: var(--gap); inset-inline-start: calc(var(--side) + var(--gap) * 2); border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent); border-radius: 30px; background: var(--sheet-bg); box-shadow: 0 10px 34px rgba(0,0,0,0.06); overflow: hidden; }
       .view-panel .top-scroll-shadow { border-radius: 30px 30px 0 0; }
-      .view-panel:not(#settingsView) .sheet-scroll { padding: 88px max(28px, calc((100% - 720px) / 2)) 40px; }
+      .view-panel:not(#settingsView) .sheet-scroll { padding: 28px max(28px, calc((100% - 880px) / 2)) 40px; }
       .view-panel .glass-card { border-radius: 26px; }
       #settingsView .glass-card { border-radius: 22px; }
       #settingsView .menu-row { border-radius: 16px; }
@@ -7874,7 +7893,8 @@ body[data-theme="dark"] .ghost-badge { display: none !important; }
 /* ---------- ۳) حباب پیام کاربر: مثل chat-bubble تیرهٔ تنظیمات ---------- */
 .app-shell.ghost-active .msg-user.lg-surface {
   border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.055);
 }
 
 /* ---------- ۴) شیشهٔ نوار بالا و کادر ارسال ---------- */
@@ -8593,12 +8613,14 @@ body[data-theme="dark"] #neuxSidebarMore .neux-delete-menu:focus-visible {
   background: rgba(248, 113, 113, 0.1) !important;
   color: #f87171 !important;
 }
-/* حالت پین‌شده — CTA معکوس (قاعدهٔ runtime با اختصاص کمتر بازبسته می‌شود) */
-body[data-theme="dark"] #moreNewChatBtn[aria-pressed="true"] {
-  background: #f2f2ef !important;
-  color: #141413 !important;
+/* حالت پین‌شده — هایلایت نرم شیشه‌ای روی مشکی؛ دیگر هرگز سفید نمی‌شود */
+body[data-theme="dark"] #chatMoreMenu #moreNewChatBtn[aria-pressed="true"],
+body[data-theme="dark"] #neuxSidebarMore #moreNewChatBtn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.065) !important;
+  color: #f2f2ef !important;
 }
-body[data-theme="dark"] #moreNewChatBtn[aria-pressed="true"] svg path { fill: #141413 !important; opacity: 1 !important; }
+body[data-theme="dark"] #chatMoreMenu #moreNewChatBtn[aria-pressed="true"] svg path,
+body[data-theme="dark"] #neuxSidebarMore #moreNewChatBtn[aria-pressed="true"] svg path { fill: #f2f2ef !important; opacity: 1 !important; }
 
 /* ---------- ۶) حالت صوتی ---------- */
 body[data-theme="dark"] .app-shell.ghost-active .voice-mode-view {
@@ -8641,7 +8663,8 @@ body[data-theme="dark"] .app-shell .desk-search kbd {
 body[data-theme="dark"] .app-shell.ghost-active .msg-user.lg-surface {
   background: #000000 !important;
   border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
 }
 body[data-theme="dark"] .app-shell.ghost-active .msg-user.lg-surface::before,
 body[data-theme="dark"] .app-shell.ghost-active .msg-user.lg-surface::after { display: none !important; }
@@ -8728,6 +8751,24 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
     pointer-events: none; z-index: 2147483647;
   }
 </style>
+<style>
+@media (max-width:519px){
+  html.nx-standalone,html.nx-standalone body{height:var(--nx-h,100vh)!important;bottom:auto!important}
+  html.nx-standalone .app-shell:not(.keyboard-open){top:0!important;bottom:auto!important;height:var(--nx-h,100vh)!important}
+  html.nx-standalone body #nxsRoot{height:var(--nx-h,100vh);bottom:auto}
+  html.nx-standalone .app-shell:not(.keyboard-open) .composer-wrap{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 10px))}
+}
+</style>
+<script>
+(function(){
+  if(navigator.standalone!==true)return;
+  function fit(){
+    var w=screen.width,h=screen.height;
+    document.documentElement.style.setProperty("--nx-h",(window.innerWidth>window.innerHeight?Math.min(w,h):Math.max(w,h))+"px");
+  }
+  fit();window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);
+})();
+</script>
 </head>
 <body>
   <div id="nxTint" aria-hidden="true"></div>
@@ -8947,11 +8988,11 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
       </section>
       <form class="composer-bar lg-surface" id="composerForm" autocomplete="off">
         <div class="composer-top-fade" aria-hidden="true"></div>
-        <div class="composer-ta-mirror" id="taMirror" aria-hidden="true"></div>
+        <div class="composer-ta-mirror" id="taMirror" dir="auto" aria-hidden="true"></div>
 
         <div class="composer-scroll-area" id="composerScrollArea">
           <div class="composer-media" id="composerMedia" dir="rtl"></div>
-          <textarea id="chatInput" class="composer-input" dir="rtl" rows="1" enterkeyhint="enter" placeholder="از نیوکس بپرس !" aria-label="از نیوکس بپرس !"></textarea>
+          <textarea id="chatInput" class="composer-input" dir="auto" rows="1" enterkeyhint="enter" placeholder="از نیوکس بپرس !" aria-label="از نیوکس بپرس !"></textarea>
         </div>
 
         <button class="composer-circle soft-circle" id="attachBtn" type="button" aria-label="افزودن پیوست">
@@ -11599,7 +11640,8 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
 
       const userBubble = document.createElement("div");
       userBubble.className = "msg-user lg-surface";
-      userBubble.setAttribute("dir", "rtl");
+      /* جهت حباب بر اساس زبانِ متنِ تایپ‌شده (فارسی→راست، انگلیسی→چپ) */
+      userBubble.setAttribute("dir", "auto");
 
       const inner = document.createElement("div");
 
@@ -13021,7 +13063,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
       if (Array.isArray(saved)) neuxChats = saved.filter(c => c && typeof c.id === 'string' && Array.isArray(c.messages));
     } catch (_) {}
     const neuxList = document.getElementById('drawerList');
-    const neuxSidebarMenu=document.createElement('div');neuxSidebarMenu.id='neuxSidebarMore';neuxSidebarMenu.hidden=true;neuxSidebarMenu.innerHTML=chatMoreMenu.innerHTML;document.body.append(neuxSidebarMenu);
+    const neuxSidebarMenu=document.createElement('div');neuxSidebarMenu.id='neuxSidebarMore';neuxSidebarMenu.hidden=true;neuxSidebarMenu.innerHTML=chatMoreMenu.innerHTML;neuxSidebarMenu.querySelectorAll('.neux-morph-dots').forEach(nd=>nd.remove());document.body.append(neuxSidebarMenu);
     let neuxSidebarTarget=null,neuxSidebarTrigger=null;
     function neuxCloseSidebarMenu(){neuxSidebarMenu.hidden=true;neuxSidebarTarget=null;neuxSidebarTrigger=null;}
     function neuxOpenSidebarMenu(id,trigger){
@@ -13128,6 +13170,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
         const tpl=document.createElement('template'); tpl.innerHTML=m.html||'';
         const el=tpl.content.firstElementChild; if(!el)continue;
         el.dataset.chatId=id;
+        if(el.matches('.msg-user-wrap')) el.querySelectorAll('.msg-user').forEach(b=>b.setAttribute('dir','auto'));
         el._text=m.text||''; el._savedRaw=m.raw||''; el._atts=m.atts||[];
         if(el.matches('.msg-assistant')) {
           el._ctrl={raw:()=>el._savedRaw, stop:()=>{}, cancel:()=>{}, regen:()=>{
@@ -16303,7 +16346,7 @@ ensureDesktopPanel();
 :root{--app-font:"Vazirmatn","Inter",-apple-system,sans-serif}
 html[dir="ltr"]{--app-font:"Inter","Vazirmatn",-apple-system,sans-serif}
 html body *:not(pre):not(pre *):not(code):not(code *):not(.mono):not(.history-code):not(.barcode-serial){font-family:var(--app-font)!important}
-.neux-morph-dots{position:absolute;display:grid;place-items:center;pointer-events:none}
+.neux-morph-dots{position:absolute;display:grid;place-items:center;pointer-events:none;opacity:0}
 .neux-morph-dots svg{width:24px!important;height:24px!important}
 .chat-more-menu{right:auto!important;bottom:auto!important}
 .scroll-down{z-index:30!important}
@@ -16314,6 +16357,8 @@ html body *:not(pre):not(pre *):not(code):not(code *):not(.mono):not(.history-co
  #upgradeOverlay .sheet{height:92dvh!important;max-height:calc(100dvh - env(safe-area-inset-top) - 10px)!important}
  #nxsRoot .sheet{max-height:calc(100dvh - env(safe-area-inset-top) - 8px)}
  #upgradeOverlay :is(.sheet-scroll,.inv-scroll,.success-scroll),#nxsRoot .sheet-scroll{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
+ /* هم‌عرض‌سازی باکس‌های صفحه اشتراک/ارتقا با باکس‌های تنظیمات — تقریبا لبه‌به‌لبه */
+ #upgradeOverlay :is(.sheet-scroll,.inv-scroll,.success-scroll){padding-left:6px!important;padding-right:6px!important}
  input:not([type=checkbox]):not([type=radio]),textarea{font-size:max(16px,1em)!important}
  button{-webkit-tap-highlight-color:transparent}
  /* انگلیسی: سایدبار از چپ */
@@ -16344,6 +16389,9 @@ body[data-theme="dark"] #upgradeOverlay{background:#000!important}
 body[data-theme="dark"] #upgradeOverlay .sheet{background:#000!important;border-color:rgba(255,255,255,.1)!important;box-shadow:var(--nx-sheet)!important}
 body[data-theme="dark"] #upgradeOverlay :is(.plan-card,.billing-option,.perks-pill-box,.promo-box,.total-box,.checkout-panel-card,.receipt-card,.bank-receipt-card,.transfer-flow-box,.success-status-box){background:#000!important;border-color:var(--nx-line)!important;box-shadow:var(--nx-card)!important}
 body[data-theme="dark"] #upgradeOverlay .billing-option.selected{border-color:rgba(255,255,255,.26)!important}
+/* خوانایی برچسب‌های زندهٔ «در حال فکر کردن» و «در حال ساخت تصویر» در تم شب */
+body[data-theme="dark"] .app-shell.ghost-active .thinking,
+body[data-theme="dark"] .app-shell.ghost-active .gen-title { color: #b5b3ac !important; opacity: 1 !important; }
 </style>
 <script>
 (function(){
@@ -16406,44 +16454,56 @@ html body:is(body,[data-theme]) #nxsRoot .top-scroll-shadow{border-radius: 34px 
 html body:is(body,[data-theme]) #nxsRoot .view-topbar{padding: 18px 24px 0!important;height: 66px!important}
 html body:is(body,[data-theme]) #nxsRoot .topbar-title{top: 18px!important}
 html body:is(body,[data-theme]) #nxsRoot .sheet-scroll{padding: 74px 24px 28px!important}
-html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(280px, 30vw, 332px)!important;max-width: min(1120px, 100%)!important;height: min(90vh, 820px)!important;border-radius: 30px!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(320px, 23vw, 378px)!important;max-width: min(1180px, 100%)!important;height: min(90vh, 820px)!important;border-radius: 30px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView,html body:is(body,[data-theme]) #nxsRoot #settingsView.is-hidden{inset-inline: 0 auto!important;width: var(--side)!important;opacity: 1!important;visibility: visible!important;transform: none!important;pointer-events: auto!important;background: color-mix(in srgb, var(--text-primary) 3%, transparent)!important;border-inline-end: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent)!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView){inset-inline-start: var(--side)!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView):not(.is-active){transform: translateY(12px)!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .top-scroll-shadow{border-radius: 0!important}
-html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 86px max(28px, calc((100% - 660px) / 2)) 40px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 28px max(28px, calc((100% - 860px) / 2)) 40px!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .view-topbar{height: 76px!important;padding-top: 22px!important}
-html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .topbar-title{top: 22px!important;font-size: 20px!important;font-weight: 800!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .topbar-title{top: 22px!important;font-size: 23px!important;font-weight: 800!important}
 html body:is(body,[data-theme]) #nxsRoot #backToSettingsBtn,html body:is(body,[data-theme]) #nxsRoot #backFromBillingBtn,html body:is(body,[data-theme]) #nxsRoot #backFromAppearanceBtn,html body:is(body,[data-theme]) #nxsRoot #backFromNiuxBtn,html body:is(body,[data-theme]) #nxsRoot #backFromWidgetBtn,html body:is(body,[data-theme]) #nxsRoot #backFromNotificationsBtn,html body:is(body,[data-theme]) #nxsRoot #backFromLanguageBtn{visibility: hidden!important}
-html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{padding: 70px 14px 18px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{padding: 20px 16px 20px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .stack-col{gap: 10px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card{border-radius: 20px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-desc{display: none!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card:has(#settingsProfileCard){display: none!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-card-inner{padding: 14px!important;display: flex!important;flex-direction: column!important;gap: 10px!important;text-align: center!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .upgrade-card-inner .cta-btn{width: 100%!important;margin: 0!important}
-html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row{padding: 11px 14px!important;border-radius: 14px!important;transition: background 0.2s ease, box-shadow 0.2s ease!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row{padding: 13px 16px!important;border-radius: 16px!important;min-height: 52px!important;transition: background 0.2s ease, box-shadow 0.2s ease!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row:hover{background: color-mix(in srgb, var(--text-primary) 5%, transparent)!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row[aria-current="page"]{background: color-mix(in srgb, var(--text-primary) 9%, transparent)!important;box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent)!important;font-weight: 700!important}
-html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-list{padding: 4px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-list{padding: 6px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-label{font-size: 16px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-icon{width: 22px!important;height: 22px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .topbar-title{font-size: 17.5px!important}
+html body:is(body,[data-theme]) #nxsRoot #settingsView .profile-name{font-size: 17px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .setting-title{font-size: 16.5px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .setting-desc{font-size: 14px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .divider{opacity: 0!important}
 html body:is(body,[data-theme]) #nxsRoot .menu-row:focus-visible{outline: 2px solid var(--text-primary)!important;outline-offset: -2px!important}
 html body:is(body,[data-theme]) #nxsRoot .detail-layout{grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))!important}
 html body:is(body,[data-theme]) #nxsRoot .photo-modal-backdrop{align-items: center!important;justify-content: center!important}
 html body:is(body,[data-theme]) #nxsRoot .photo-modal-card{max-width: 420px!important}
 html body:is(body,[data-theme]) #nxsRoot{padding: 0!important}
-html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(290px, 25vw, 340px)!important;--gap: 16px!important;width: 100vw!important;max-width: none!important;height: 100vh!important;height: 100dvh!important;max-height: none!important;border: none!important;border-radius: 0!important;box-shadow: none!important;background: transparent!important}
+html body:is(body,[data-theme]) #nxsRoot .sheet,html body:is(body,[data-theme]) #nxsRoot .sheet.billing-wide{--side: clamp(320px, 23vw, 378px)!important;--gap: 16px!important;width: 100vw!important;max-width: none!important;height: 100vh!important;height: 100dvh!important;max-height: none!important;border: none!important;border-radius: 0!important;box-shadow: none!important;background: transparent!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView,html body:is(body,[data-theme]) #nxsRoot #settingsView.is-hidden{inset: var(--gap)!important;inset-inline-end: auto!important;width: var(--side)!important;border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)!important;border-radius: 30px!important;background: var(--sheet-bg)!important;box-shadow: 0 10px 34px rgba(0,0,0,0.06)!important;overflow: hidden!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView){inset: var(--gap)!important;inset-inline-start: calc(var(--side) + var(--gap) * 2)!important;border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)!important;border-radius: 30px!important;background: var(--sheet-bg)!important;box-shadow: 0 10px 34px rgba(0,0,0,0.06)!important;overflow: hidden!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel .top-scroll-shadow{border-radius: 30px 30px 0 0!important}
-html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 88px max(28px, calc((100% - 720px) / 2)) 40px!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding: 28px max(28px, calc((100% - 880px) / 2)) 40px!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel .glass-card{border-radius: 26px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .glass-card{border-radius: 22px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .menu-row{border-radius: 16px!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel .sheet-scroll{position: absolute!important;inset: 62px 0 0!important;height: auto!important;padding-top: 8px!important}
-html body:is(body,[data-theme]) #nxsRoot .view-panel .top-scroll-shadow{display: none!important}
 html body:is(body,[data-theme]) #nxsRoot .view-panel .sheet-scroll{top: 74px!important}
 html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{top: 60px!important}
+}
+</style>
+<style id="neux-owner-desktop-xl">
+/* دسکتاپ خیلی بزرگ: ستون محتوا بازتر */
+@media screen and (min-width:1500px){
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .sheet-scroll{padding-left: max(28px, calc((100% - 1060px) / 2))!important;padding-right: max(28px, calc((100% - 1060px) / 2))!important}
+html body:is(body,[data-theme]) #nxsRoot .view-panel:not(#settingsView) .topbar-title{font-size: 25px!important}
 }
 </style>
 <script>
@@ -16457,7 +16517,7 @@ html body:is(body,[data-theme]) #nxsRoot #settingsView .sheet-scroll{top: 60px!i
 <style id="neux-i18n-css">html[dir="ltr"] #upgradeOverlay,html[dir="ltr"] #upgradeOverlay *:not(svg *){direction:ltr!important}html[dir="ltr"] #upgradeOverlay :is(.plan-card,.plan-card *,.features-title,.feature-item,.feature-item *,.meta-row *){text-align:left!important}html[dir="ltr"] :is(#upgradeOverlay,.limit-card,.neux-delete-dialog){text-align:left}html[dir="ltr"] #upgradeOverlay .cta-btn svg,html[dir="ltr"] #upgradeOverlay .back-pill-btn svg{transform:scaleX(-1)}</style>
 <script id="neux-i18n">
 (function(){
-const D={"حالت روح": "Ghost mode", "یا": "or", "خودکار": "Auto", "Auto-detect (تشخیص هوشمند)": "Auto-detect", "فارسی": "Persian", "دسترسی بیشتر به نیوکس": "Get more from Niux", "طرح مناسب خودتان را انتخاب کنید": "Choose the plan that fits you", "پرو": "Pro", "مکس": "Max", "اولترا": "Ultra", "رایگان": "Free", "پلاس": "Plus", "برای بهره‌وری روزمره": "For everyday productivity", "برای کارهای تمام‌روز": "For all-day work", "برای طولانی‌ترین کارهای شما": "For your longest tasks", "تومان": "Toman", "پرداخت ماهانه": "Billed monthly", "پرداخت سالانه": "Billed yearly", "۱۲٪ تخفیف": "12% off", "دریافت طرح پرو": "Get Pro", "دریافت طرح مکس": "Get Max", "دریافت طرح اولترا": "Get Ultra", "لغو در هر زمان": "Cancel anytime", "تمام امکانات طرح رایگان، به‌علاوه:": "Everything in Free, plus:", "تمام امکانات طرح پرو، به‌علاوه:": "Everything in Pro, plus:", "تمام امکانات طرح مکس، به‌علاوه:": "Everything in Max, plus:", "ارسال پیام‌های بیشتر با نیوکس پرو": "More messages with Niux Pro", "دسترسی به مدل‌های بیشتر نیوکس": "Access to more Niux models", "دسته‌بندی گفتگوها و اسناد با پروژه‌های نامحدود": "Unlimited projects to organize chats and documents", "وظایف زمان‌بندی‌شده، مثل خلاصه گزارش روزهای کاری": "Scheduled tasks, like a weekday summary", "محدودیت‌های استفاده اعمال می‌شود": "Usage limits apply", "۵ برابر استفاده از پرو": "5x Pro usage", "۱۰ برابر استفاده از پرو": "10x Pro usage", "در هر ۵ ساعت و هر هفته*": "per 5 hours and per week*", "در هر هفته*": "per week*", "شامل دسترسی به Fable تا نیمی از سهمیه هفتگی شما": "Includes Fable, up to half of your weekly limit", "۱۰۰ دلار اعتبار ماهانه API برای ساخت روی پلتفرم نیوکس†": "$100 monthly API credit for the Niux platform†", "دسترسی زودتر به قابلیت‌های پیشرفته نیوکس": "Early access to advanced features", "دسترسی با اولویت در ساعات شلوغی و پرترافیک": "Priority access at peak times", "سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": "How fast you reach limits depends on the model, chat length and file size.", ". سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": ". How fast you reach limits depends on the model, chat length and file size.", "بدون محدودیت ۵ ساعته‡": "No 5-hour limit‡", "۲۰۰ دلار اعتبار ماهانه API، افزایش‌یافته از ۱۰۰ دلار در طرح مکس†": "$200 monthly API credit, up from $100 on Max†", "‡بدون محدودیت ۵ ساعته برای": "‡No 5-hour limit for", "حساب‌های تاییدشده": "verified accounts", "شرایط استفاده": "Terms of use", "حریم خصوصی": "Privacy", "بازگشت": "Back", "پیش‌فاکتور اشتراک نیوکس": "Niux order summary", "جزئیات سفارش خود را پیش از انتقال به درگاه بررسی کنید": "Review your order before payment", "طرح پرو (ماهانه)": "Pro plan (monthly)", "در انتظار پرداخت": "Awaiting payment", "دوره اشتراک: ۱ ماهه (لغو در هر زمان)": "Term: 1 month (cancel anytime)", "شماره فاکتور": "Invoice number", "تاریخ و زمان صدور": "Issued", "سرویس انتخابی": "Selected service", "نیوکس پرو": "Niux Pro", "مبلغ پایه": "Base price", "۵۹۸٬۰۰۰ تومان": "598,000 Toman", "تخفیف": "Discount", "کارمزد و مالیات درگاه": "Gateway fee and tax", "رایگان (۰ تومان)": "Free (0 Toman)", "امکانات کلیدی که بلافاصله فعال می‌شوند:": "Features that unlock right away:", "تسویه حساب و انتقال به درگاه": "Checkout", "اعمال": "Apply", "مبلغ نهایی قابل پرداخت": "Total due", "پرداخت امن از طریق شبکه شاپرک": "Secure payment via Shaparak", "فعال‌سازی آنی": "Instant activation", "تغییر طرح یا دوره پرداخت": "Change plan or billing period", "پرداخت با موفقیت انجام شد": "Payment successful", "اشتراک نیوکس شما هم‌اکنون فعال و آماده استفاده است": "Your Niux subscription is now active", "رسید تراکنش الکترونیک": "Electronic receipt", "تایید شده": "Verified", "مبلغ پرداخت‌شده": "Amount paid", "از کارت بانکی": "From card", "به پذیرنده": "Merchant", "پلتفرم هوش مصنوعی نیوکس": "Niux AI platform", "وضعیت سفارش": "Order status", "موفق و فعال‌شده": "Paid and active", "کد رهگیری شاپرک": "Shaparak reference", "کپی": "Copy", "تاریخ و ساعت تراکنش": "Transaction date", "اعتبار اشتراک تا": "Valid until", "سود و تخفیف شما": "Your savings", "سرویس شما بدون وقفه فعال شد": "Your service is active", "تمامی دسترسی‌ها، سقف پیام‌ها و امکانات طرح انتخابی همین الان روی حساب نیوکس شما اعمال شده است و می‌توانید از آن‌ها استفاده کنید.": "All access, limits and features of your plan are now on your account.", "کپی متن رسید": "Copy receipt", "چاپ / ذخیره PDF": "Print / Save PDF", "ورود به نیوکس و شروع گفتگو": "Start chatting", "بازگشت به لیست طرح‌ها": "Back to plans", "ابوالفضل": "Abolfazl", "فا": "FA", "کد تخفیف دارید؟ (مثلاً NIUX10)": "Promo code? (e.g. NIUX10)", "منوی گفتگوها": "Chats menu", "بستن منو (Ctrl+B)": "Close sidebar (Ctrl+B)", "گفتگوی جدید": "New chat", "ابزار هوشمند": "Subscription", "بستن": "Close", "ماسکات نیوکس": "Niux mascot", "پیشنهادهای شروع": "Suggestions", "افزودن پیوست": "Add attachment", "انتخاب مدل": "Choose model", "ضبط صدا": "Record voice", "حالت صوتی": "Voice mode", "باز کردن منو": "Open menu", "تنظیمات صوتی": "Voice settings", "از نیوکس بپرس !": "Ask Niux!", "بی‌صدا / فعال کردن میکروفون": "Mute / unmute", "بستن حالت صوتی": "Close voice mode", "رفتن به آخرین پیام": "Jump to latest", "گالری تصاویر": "Image gallery", "بستن یا بازگشت": "Close or back", "اطلاعات": "Info", "تغییر تصویر پروفایل": "Change profile photo", "پاک کردن": "Clear", "اندازه متن": "Text size", "میکروفون بی‌صدا شد": "Microphone muted", "در حال گوش دادن...": "Listening...", "میکروفون فقط روی HTTPS یا localhost کار می‌کند": "Microphone needs HTTPS or localhost", "برای دسترسی میکروفون لینک را در Chrome یا Safari باز کنید": "Open in Chrome or Safari to use the microphone", "این مرورگر از دسترسی میکروفون پشتیبانی نمی‌کند": "This browser does not support the microphone", "دسترسی میکروفون بسته است؛ از تنظیمات مرورگر مجازش کنید": "Microphone blocked; allow it in browser settings", "میکروفونی پیدا نشد": "No microphone found", "میکروفون در اختیار برنامه دیگری است": "Microphone is in use by another app", "خطا در دسترسی به میکروفون": "Microphone error", "حداکثر ۲۰ تصویر می‌توانید انتخاب کنید": "You can select up to 20 images", "لغو انتخاب تصویر": "Deselect image", "انتخاب تصویر": "Select image", "حذف تصویر": "Remove image", "حذف فایل": "Remove file", "ضبط صدا لغو شد": "Recording cancelled", "اطلاعات اشتراک‌ها در صفحه‌ی ارتقا نمایش داده می‌شود": "Plan details are on the upgrade page", "گالری با موفقیت بارگذاری شد": "Gallery loaded", "همه‌ی عکس‌های گالری اضافه شدند": "All gallery photos added", "عکسی در پوشه پیدا نشد": "No photos in folder", "لغو ضبط صدا": "Cancel recording", "توقف ضبط": "Stop recording", "توقف پاسخ": "Stop response", "ارسال پیام": "Send message", "پیامی برای ارسال ثبت نشد": "Nothing to send", "دانلود شروع شد": "Download started", "کپی پیام": "Copy message", "ویرایش پیام": "Edit message", "ویرایش": "Edit", "مرتب‌سازی گفتگوها به‌زودی": "Sorting is coming soon", "همه گفتگوها به‌زودی": "All chats is coming soon", "۳۰ هزار توکن": "30K tokens", "۳۰۰ هزار توکن": "300K tokens", "۱٫۵ میلیون توکن": "1.5M tokens", "۷٫۵ میلیون توکن": "7.5M tokens", "۳۰ میلیون توکن": "30M tokens", "طرح رایگان فعال شد": "Free plan activated", "اجرای کد HTML": "Run HTML", "اجرا": "Run", "کپی کد": "Copy code", "صفحه‌گسترده": "Spreadsheet", "سند متنی": "Text document", "کپی شد": "Copied", "رسید کپی شد": "Receipt copied", "دانلود انجام نشد": "Download failed", "مشاهده‌ی تصویر": "View image", "دانلود تصویر": "Download image", "دانلود": "Download", "نام گفتگو": "Chat name", "تأیید نام": "Confirm name", "پین شده": "Pinned", "امکانات گفتگو": "Chat options", "آیا از حذف گفتگو اطمینان دارید؟": "Delete this chat?", "حذف گفتگو؟": "Delete chat?", "لغو": "Cancel", "تأیید": "Confirm", "حذف گفتگو": "Delete chat", "متن کپی شد": "Text copied", "کپی انجام نشد": "Copy failed", "متن برای اشتراک‌گذاری کپی شد": "Copied for sharing", "تخفیف سالانه و کد تخفیف": "Yearly discount and promo code", "کد تخفیف NIUX10 با موفقیت اعمال شد (۱۰٪ تخفیف بیشتر).": "NIUX10 applied (extra 10% off).", "لطفاً یک کد تخفیف وارد کنید (کد تست: NIUX10).": "Enter a promo code (test: NIUX10).", "کد تخفیف واردشده معتبر نیست.": "That promo code is not valid.", "در حال پردازش و تایید تراکنش...": "Processing payment...", "کاربر نیوکس": "Niux user", "حساب کاربری": "Account", "طرح پرو": "Pro plan", "اشتراک": "Plan", "فایل‌های بارگذاری‌شده یا ساخته‌شده در این گفتگو نیز حذف شوند.": "Also delete files uploaded or created in this chat.", "چت جدید": "New chat", "جستجوی گفتگوها": "Search chats"};
+const D={"حالت روح": "Ghost mode", "یا": "or", "خودکار": "Auto", "Auto-detect (تشخیص هوشمند)": "Auto-detect", "فارسی": "Persian", "دسترسی بیشتر به نیوکس": "Get more from Niux", "طرح مناسب خودتان را انتخاب کنید": "Choose the plan that fits you", "پرو": "Pro", "مکس": "Max", "اولترا": "Ultra", "رایگان": "Free", "پلاس": "Plus", "برای بهره‌وری روزمره": "For everyday productivity", "برای کارهای تمام‌روز": "For all-day work", "برای طولانی‌ترین کارهای شما": "For your longest tasks", "تومان": "Toman", "پرداخت ماهانه": "Billed monthly", "پرداخت سالانه": "Billed yearly", "۱۲٪ تخفیف": "12% off", "دریافت طرح پرو": "Get Pro", "دریافت طرح مکس": "Get Max", "دریافت طرح اولترا": "Get Ultra", "لغو در هر زمان": "Cancel anytime", "تمام امکانات طرح رایگان، به‌علاوه:": "Everything in Free, plus:", "تمام امکانات طرح پرو، به‌علاوه:": "Everything in Pro, plus:", "تمام امکانات طرح مکس، به‌علاوه:": "Everything in Max, plus:", "ارسال پیام‌های بیشتر با نیوکس پرو": "More messages with Niux Pro", "دسترسی به مدل‌های بیشتر نیوکس": "Access to more Niux models", "دسته‌بندی گفتگوها و اسناد با پروژه‌های نامحدود": "Unlimited projects to organize chats and documents", "وظایف زمان‌بندی‌شده، مثل خلاصه گزارش روزهای کاری": "Scheduled tasks, like a weekday summary", "محدودیت‌های استفاده اعمال می‌شود": "Usage limits apply", "۵ برابر استفاده از پرو": "5x Pro usage", "۱۰ برابر استفاده از پرو": "10x Pro usage", "در هر ۵ ساعت و هر هفته*": "per 5 hours and per week*", "در هر هفته*": "per week*", "شامل دسترسی به Fable تا نیمی از سهمیه هفتگی شما": "Includes Fable, up to half of your weekly limit", "۱۰۰ دلار اعتبار ماهانه API برای ساخت روی پلتفرم نیوکس†": "$100 monthly API credit for the Niux platform†", "دسترسی زودتر به قابلیت‌های پیشرفته نیوکس": "Early access to advanced features", "دسترسی با اولویت در ساعات شلوغی و پرترافیک": "Priority access at peak times", "سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": "How fast you reach limits depends on the model, chat length and file size.", ". سرعت رسیدن به محدودیت به مدلی که استفاده می‌کنید، طول گفتگوها و حجم فایل‌های شما بستگی دارد.": ". How fast you reach limits depends on the model, chat length and file size.", "بدون محدودیت ۵ ساعته‡": "No 5-hour limit‡", "۲۰۰ دلار اعتبار ماهانه API، افزایش‌یافته از ۱۰۰ دلار در طرح مکس†": "$200 monthly API credit, up from $100 on Max†", "‡بدون محدودیت ۵ ساعته برای": "‡No 5-hour limit for", "حساب‌های تاییدشده": "verified accounts", "شرایط استفاده": "Terms of use", "حریم خصوصی": "Privacy", "بازگشت": "Back", "پیش‌فاکتور اشتراک نیوکس": "Niux order summary", "جزئیات سفارش خود را پیش از انتقال به درگاه بررسی کنید": "Review your order before payment", "طرح پرو (ماهانه)": "Pro plan (monthly)", "در انتظار پرداخت": "Awaiting payment", "دوره اشتراک: ۱ ماهه (لغو در هر زمان)": "Term: 1 month (cancel anytime)", "شماره فاکتور": "Invoice number", "تاریخ و زمان صدور": "Issued", "سرویس انتخابی": "Selected service", "نیوکس پرو": "Niux Pro", "مبلغ پایه": "Base price", "۵۹۸٬۰۰۰ تومان": "598,000 Toman", "تخفیف": "Discount", "کارمزد و مالیات درگاه": "Gateway fee and tax", "رایگان (۰ تومان)": "Free (0 Toman)", "امکانات کلیدی که بلافاصله فعال می‌شوند:": "Features that unlock right away:", "تسویه حساب و انتقال به درگاه": "Checkout", "اعمال": "Apply", "مبلغ نهایی قابل پرداخت": "Total due", "پرداخت امن از طریق شبکه شاپرک": "Secure payment via Shaparak", "فعال‌سازی آنی": "Instant activation", "تغییر طرح یا دوره پرداخت": "Change plan or billing period", "پرداخت با موفقیت انجام شد": "Payment successful", "اشتراک نیوکس شما هم‌اکنون فعال و آماده استفاده است": "Your Niux subscription is now active", "رسید تراکنش الکترونیک": "Electronic receipt", "تایید شده": "Verified", "مبلغ پرداخت‌شده": "Amount paid", "از کارت بانکی": "From card", "به پذیرنده": "Merchant", "پلتفرم هوش مصنوعی نیوکس": "Niux AI platform", "وضعیت سفارش": "Order status", "موفق و فعال‌شده": "Paid and active", "کد رهگیری شاپرک": "Shaparak reference", "کپی": "Copy", "تاریخ و ساعت تراکنش": "Transaction date", "اعتبار اشتراک تا": "Valid until", "سود و تخفیف شما": "Your savings", "سرویس شما بدون وقفه فعال شد": "Your service is active", "تمامی دسترسی‌ها، سقف پیام‌ها و امکانات طرح انتخابی همین الان روی حساب نیوکس شما اعمال شده است و می‌توانید از آن‌ها استفاده کنید.": "All access, limits and features of your plan are now on your account.", "کپی متن رسید": "Copy receipt", "چاپ / ذخیره PDF": "Print / Save PDF", "ورود به نیوکس و شروع گفتگو": "Start chatting", "بازگشت به لیست طرح‌ها": "Back to plans", "ابوالفضل": "Abolfazl", "فا": "FA", "کد تخفیف دارید؟ (مثلاً NIUX10)": "Promo code? (e.g. NIUX10)", "منوی گفتگوها": "Chats menu", "بستن منو (Ctrl+B)": "Close sidebar (Ctrl+B)", "گفتگوی جدید": "New chat", "ابزار هوشمند": "Subscription", "بستن": "Close", "ماسکات نیوکس": "Niux mascot", "پیشنهادهای شروع": "Suggestions", "افزودن پیوست": "Add attachment", "انتخاب مدل": "Choose model", "ضبط صدا": "Record voice", "حالت صوتی": "Voice mode", "باز کردن منو": "Open menu", "تنظیمات صوتی": "Voice settings", "از نیوکس بپرس !": "Ask Niux!", "بی‌صدا / فعال کردن میکروفون": "Mute / unmute", "بستن حالت صوتی": "Close voice mode", "رفتن به آخرین پیام": "Jump to latest", "گالری تصاویر": "Image gallery", "بستن یا بازگشت": "Close or back", "اطلاعات": "Info", "تغییر تصویر پروفایل": "Change profile photo", "پاک کردن": "Clear", "اندازه متن": "Text size", "میکروفون بی‌صدا شد": "Microphone muted", "در حال گوش دادن...": "Listening...", "میکروفون فقط روی HTTPS یا localhost کار می‌کند": "Microphone needs HTTPS or localhost", "برای دسترسی میکروفون لینک را در Chrome یا Safari باز کنید": "Open in Chrome or Safari to use the microphone", "این مرورگر از دسترسی میکروفون پشتیبانی نمی‌کند": "This browser does not support the microphone", "دسترسی میکروفون بسته است؛ از تنظیمات مرورگر مجازش کنید": "Microphone blocked; allow it in browser settings", "میکروفونی پیدا نشد": "No microphone found", "میکروفون در اختیار برنامه دیگری است": "Microphone is in use by another app", "خطا در دسترسی به میکروفون": "Microphone error", "حداکثر ۲۰ تصویر می‌توانید انتخاب کنید": "You can select up to 20 images", "لغو انتخاب تصویر": "Deselect image", "انتخاب تصویر": "Select image", "حذف تصویر": "Remove image", "حذف فایل": "Remove file", "ضبط صدا لغو شد": "Recording cancelled", "اطلاعات اشتراک‌ها در صفحه‌ی ارتقا نمایش داده می‌شود": "Plan details are on the upgrade page", "گالری با موفقیت بارگذاری شد": "Gallery loaded", "همه‌ی عکس‌های گالری اضافه شدند": "All gallery photos added", "عکسی در پوشه پیدا نشد": "No photos in folder", "لغو ضبط صدا": "Cancel recording", "توقف ضبط": "Stop recording", "توقف پاسخ": "Stop response", "ارسال پیام": "Send message", "پیامی برای ارسال ثبت نشد": "Nothing to send", "دانلود شروع شد": "Download started", "کپی پیام": "Copy message", "ویرایش پیام": "Edit message", "ویرایش": "Edit", "مرتب‌سازی گفتگوها به‌زودی": "Sorting is coming soon", "همه گفتگوها به‌زودی": "All chats is coming soon", "۳۰ هزار توکن": "30K tokens", "۳۰۰ هزار توکن": "300K tokens", "۱٫۵ میلیون توکن": "1.5M tokens", "۷٫۵ میلیون توکن": "7.5M tokens", "۳۰ میلیون توکن": "30M tokens", "طرح رایگان فعال شد": "Free plan activated", "اجرای کد HTML": "Run HTML", "اجرا": "Run", "کپی کد": "Copy code", "صفحه‌گسترده": "Spreadsheet", "سند متنی": "Text document", "کپی شد": "Copied", "رسید کپی شد": "Receipt copied", "دانلود انجام نشد": "Download failed", "مشاهده‌ی تصویر": "View image", "دانلود تصویر": "Download image", "دانلود": "Download", "نام گفتگو": "Chat name", "تأیید نام": "Confirm name", "پین شده": "Pinned", "امکانات گفتگو": "Chat options", "آیا از حذف گفتگو اطمینان دارید؟": "Delete this chat?", "حذف گفتگو؟": "Delete chat?", "لغو": "Cancel", "تأیید": "Confirm", "حذف گفتگو": "Delete chat", "متن کپی شد": "Text copied", "کپی انجام نشد": "Copy failed", "متن برای اشتراک‌گذاری کپی شد": "Copied for sharing", "تخفیف سالانه و کد تخفیف": "Yearly discount and promo code", "کد تخفیف NIUX10 با موفقیت اعمال شد (۱۰٪ تخفیف بیشتر).": "NIUX10 applied (extra 10% off).", "لطفاً یک کد تخفیف وارد کنید (کد تست: NIUX10).": "Enter a promo code (test: NIUX10).", "کد تخفیف واردشده معتبر نیست.": "That promo code is not valid.", "در حال پردازش و تایید تراکنش...": "Processing payment...", "کاربر نیوکس": "Niux user", "حساب کاربری": "Account", "طرح پرو": "Pro plan", "اشتراک": "Plan", "فایل‌های بارگذاری‌شده یا ساخته‌شده در این گفتگو نیز حذف شوند.": "Also delete files uploaded or created in this chat.", "چت جدید": "New chat", "جستجوی گفتگوها": "Search chats", "در حال فکر کردن": "Thinking...", "در حال ساخت تصویر": "Generating image"};
 const FA={"Open sidebar":"باز کردن منو","Subscription":"اشتراک","Profile":"حساب کاربری","Talking cloud mascot":"ماسکات نیوکس"};
 const AR=/[\u0600-\u06FF]/, num=t=>t.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/٬/g,",").replace(/٫/g,".").replace(/٪/g,"%");
 const R=[[/^تایید و پرداخت (.*) تومان$/,m=>"Pay "+num(m[1])+" Toman"],[/^(.*) تومان$/,m=>tr(m[1])+" Toman"],[/^تایید و پرداخت (.*) تومان$/,m=>"Pay "+num(m[1])+" Toman"],[/^پیوست (.*) مورد$/,m=>"Attach "+num(m[1])],[/^(.*) تصویر پیوست شد$/,m=>num(m[1])+" images attached"],[/^(.*) مورد اضافه شد$/,m=>num(m[1])+" items added"],[/^(.*) فایل پیوست شد$/,m=>num(m[1])+" files attached"],[/^مدل (.*) انتخاب شد$/,m=>m[1]+" selected"],[/^پروژه: (.*)$/,m=>"Project: "+tr(m[1])],[/^🎙️ پیام صوتی · (.*)$/,m=>"🎙️ Voice message · "+num(m[1])],[/^«(.*)» باز شد$/,m=>"Opened “"+m[1]+"”"],[/^کد تخفیف \((.*)\)$/,m=>"Promo code ("+num(m[1])+")"],[/^(.*)− تومان$/,m=>"−"+num(m[1])+" Toman"],[/^پرداخت موفق — طرح (.*) فعال شد$/,m=>"Payment successful: "+tr(m[1])+" is active"],[/^دانلود (.*)$/,m=>"Download "+m[1]],[/^این کار قابل بازگشت نیست\. گفتگوی «(.*)» و پیام‌های آن برای همیشه حذف می‌شوند\.$/,m=>"This can’t be undone. “"+m[1]+"” and its messages will be deleted."],[/^سهمیه شما پس از پایان دوره، ساعت (.*) دوباره فعال می‌شود\.$/,m=>"Your quota resets at "+num(m[1])+"."]];
@@ -16492,6 +16552,8 @@ function run(){
   voiceNames();
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n;
   while((n=w.nextNode())){const p=n.parentElement; if(!p||p.closest(SKIP)) continue; swap(n,"t",n.nodeValue,en,v=>n.nodeValue=v);}
+  /* برچسب‌های زندهٔ «در حال فکر کردن» و «در حال ساخت تصویر» داخل پیام‌اند و در SKIP می‌مانند — ترجمهٔ مستقیم */
+  document.querySelectorAll(".think-label,.gen-title").forEach(el=>swap(el,"t",el.textContent,en,v=>el.textContent=v));
   document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=el.getAttribute(a); if(v) swap(el,a,v,en,x=>el.setAttribute(a,x));}));
   document.querySelectorAll("#upgradeOverlay,.limit-card,.neux-delete-dialog,.drawer-empty,#deskSearch,#upgradeOverlay [dir]").forEach(el=>{const want=en?"ltr":"rtl"; if(!el.closest("bdi,.mono")&&el.getAttribute("dir")!==want) el.setAttribute("dir",want);});
 }
