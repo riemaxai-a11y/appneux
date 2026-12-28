@@ -14016,7 +14016,7 @@ html[dir="ltr"] .app-shell .menu-chevron { transform: scaleX(-1); }
   /* اندازهٔ باکس‌های بالا و کادر چت در موبایل */
   @media (max-width:519px){
     .app-shell .top-bar > * { zoom: 1.12; }
-    .app-shell .composer-wrap .composer-bar { zoom: 1.1; }
+    .app-shell .composer-wrap .composer-bar { min-height:60px; }
   }
 </style>
 <style id="nxRound">
@@ -14442,6 +14442,21 @@ body[data-theme="dark"] #nxAsk div {
   background: #e5484d;
   color: #fff
 }
+</style>
+<style id="nx22">
+html body #appShell#appShell .md ul>li[data-nxdir="rtl"]::before{right:5px!important;left:auto!important}
+html body #appShell#appShell .md ol>li[data-nxdir="rtl"]{padding-right:30px!important;padding-left:0!important}
+html body #appShell#appShell .md ol>li[data-nxdir="rtl"]::before{right:0!important;left:auto!important}
+html body #appShell#appShell .md li[data-nxdir="rtl"].task{padding-right:30px!important;padding-left:0!important}
+html body #appShell#appShell .md li[data-nxdir="rtl"].task::before{right:0!important;left:auto!important}
+html body #appShell#appShell .md li[data-nxdir="rtl"].task.done::after{right:6px!important;left:auto!important}
+html body #appShell#appShell .md ul>li[data-nxdir="ltr"]::before{left:5px!important;right:auto!important}
+html body #appShell#appShell .md ol>li[data-nxdir="ltr"]{padding-left:30px!important;padding-right:0!important}
+html body #appShell#appShell .md ol>li[data-nxdir="ltr"]::before{left:0!important;right:auto!important}
+html body #appShell#appShell .md li[data-nxdir="ltr"].task{padding-left:30px!important;padding-right:0!important}
+html body #appShell#appShell .md li[data-nxdir="ltr"].task::before{left:0!important;right:auto!important}
+html body #appShell#appShell .md li[data-nxdir="ltr"].task.done::after{left:6px!important;right:auto!important}
+#appShell .composer-bar,#appShell .composer-bar.lg-surface{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:border-color .2s!important}
 </style>
 </head>
 <body>
@@ -25527,7 +25542,7 @@ html[dir="ltr"] #upgradeOverlay .back-pill-btn svg {
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   function sp(v,k,c){return{v:v,t:v,vel:0,k:k,c:c};}
-  [[".top-bar .top-right-pill",.07,1],["#menuBtn",.09,1],[".composer-bar",.018,.3]].forEach(function(cfg){
+  [[".top-bar .top-right-pill",.07,1],["#menuBtn",.09,1]].forEach(function(cfg){
     var box=document.querySelector(cfg[0]);if(!box)return;
     var S={s:sp(1,280,13),x:sp(0,210,16),y:sp(0,210,16)},blob=null,down=false,run=false,last=0;
     var btns=cfg[0].indexOf("pill")>0?[].slice.call(box.querySelectorAll("button")):[];
@@ -40483,6 +40498,7 @@ html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWe
 ‹§›style>html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *::after{box-shadow:none!important;text-shadow:none!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome{border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *:not(input):not(.neux-phone-key){border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::after{box-shadow:none!important;border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-close{filter:none!important}‹§›/style>
 ‹§›style>@media (min-width:900px){html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-brand{background:#101016!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-reg-brand *:not(svg):not(svg *),.neux-reg-desk-head,.neux-reg-desk-head *,.neux-reg-steps *){color:#f2f2ef!important;-webkit-text-fill-color:#f2f2ef!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-badges>*{background:#1b1b22!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-steps [class*="num"]{background:#24242e!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-card.neux-reg-card{box-shadow:0 0 0 100vmax #000!important}}‹§›/style>
 ‹§›style>@media (min-width:900px){html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::after{background:#000!important;opacity:1!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome.is-open{box-shadow:0 0 0 100vmax #000!important}}‹§›/style>
+‹§›style>#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry,.neux-phone-key,#neuxPhoneDisplay),#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry,.neux-phone-key)::before,#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry,.neux-phone-key)::after{box-shadow:none!important;filter:none!important}#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry){background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry)::before,#neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-phone-keypad,#neuxPhoneEntry)::after{display:none!important}‹§›/style>
 ‹§›/body>
 ‹§›/html>
 </script>
@@ -40781,7 +40797,7 @@ html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWe
   new MutationObserver(function() {
     var ok = document.querySelector("#upgradeOverlay .success-header");
     if (ok && ok.offsetParent && user() && getComputedStyle(ok).opacity > 0 && !ok.closest("[hidden]") && ok.getBoundingClientRect().left >= 0 && ok.closest(".active")) localStorage.setItem("nx_plan", "pro");
-  }).observe(document.body, {
+  }).observe(document.getElementById("nxsRoot")||document.body, {
     subtree: true,
     attributes: true,
     attributeFilter: ["class"]
@@ -40790,7 +40806,7 @@ html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWe
   new MutationObserver(function() {
     clearTimeout(t);
     t = setTimeout(paint, 80);
-  }).observe(document.body, {
+  }).observe(document.getElementById("nxsRoot")||document.body, {
     subtree: true,
     childList: true,
     attributes: true,
@@ -40878,7 +40894,6 @@ html[dir="ltr"] :is(#nxsRoot,#upgradeOverlay){direction:ltr;text-align:left}
 }
 #appShell [data-nxdir]{unicode-bidi:isolate;text-align:start!important}
 #appShell [data-nxdir="rtl"]{direction:rtl!important}#appShell [data-nxdir="ltr"]{direction:ltr!important}
-#appShell :is(ul,ol)[data-nxdir]{padding-inline-start:1.5em!important;padding-inline-end:0!important}
 #appShell pre,#appShell pre *,#appShell .code-block{direction:ltr!important;text-align:left!important}
 </style>
 <script id="nx21js">
