@@ -63,13 +63,17 @@ body[data-theme="dark"] .nxBox div{background:#0d0d10;color:#f2f2ef;box-shadow:0
   Object.keys(L).forEach(function(k){if(!keep.test(k)){save[k]=L.getItem(k);}});
   L.setItem("nx.bucket."+p,JSON.stringify(save));Object.keys(save).forEach(function(k){L.removeItem(k);});
   L.removeItem(PH);L.setItem("neux.demo.logged-out","1");
-  try{sessionStorage.clear();window.name="";document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim();if(/neux/i.test(n))document.cookie=n+"=;max-age=0;path=/";});}catch(e){}
-  Storage.prototype.setItem=function(){};location.reload();
+  try{sessionStorage.clear();window.name="";document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim();if(n)document.cookie=n+"=;max-age=0;path=/";});}catch(e){}
+  Storage.prototype.setItem=function(){};
+  var f=document.getElementById("nxReg");if(f)f.remove();
+  var done=false;function go(){if(done)return;done=true;location.reload();}
+  try{var r=indexedDB.deleteDatabase("neux-auth");r.onsuccess=r.onerror=go;r.onblocked=function(){setTimeout(go,300);};}catch(e){go();}
+  setTimeout(go,900);
  }
  /* اولین شنونده است تا خروج فقط یک بار و فوری انجام شود */
  window.addEventListener("click",function(e){
-  var t=e.target.closest&&e.target.closest("button,[role=button],.menu-row");
-  if(!t||!L.getItem(PH)||!/^(خروج از حساب کاربری|Log ?out|Sign ?out)$/i.test(t.textContent.trim()))return;
+  var t=e.target.closest&&e.target.closest("button,[role=button],[role=menuitem],.menu-row,a,li");
+  if(!t||!L.getItem(PH)||t.closest(".nxBox")||!/^(خروج( از حساب( کاربری)?)?|Log ?out|Sign ?out)$/i.test(t.textContent.trim()))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(en())box("Log out?","Your chats stay saved on this number in this browser.","Log out","Cancel",logout);
   else box("از حساب خارج می‌شی؟","گفتگوهات روی همین شماره و همین مرورگر ذخیره می‌مونن.","خروج از حساب","انصراف",logout);
@@ -40477,6 +40481,8 @@ html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWe
 ‹§›script>if(parent!==window){try{if(parent.document.body.getAttribute("data-theme")==="dark")document.documentElement.classList.add("nx-dark");}catch(e){}}‹§›/script>
 ‹§›style>html,html.nx-embed,html.nx-embed.nx-dark{color-scheme:normal!important;background:transparent!important}html.nx-embed.nx-dark body{background:transparent!important;color-scheme:normal!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome [class*="neux-reg-start"]{background:#f4f3f8!important;color:#111!important;-webkit-text-fill-color:#111!important}html.nx-dark #neuxRegistrationWelcome [class*="neux-reg-start"] *{color:#111!important;-webkit-text-fill-color:#111!important}‹§›/style>‹§›meta name="color-scheme" content="normal">
 ‹§›style>html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *::after{box-shadow:none!important;text-shadow:none!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome{border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome *:not(input):not(.neux-phone-key){border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::after{box-shadow:none!important;border-color:transparent!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-close{filter:none!important}‹§›/style>
+‹§›style>@media (min-width:900px){html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-brand{background:#101016!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome :is(.neux-reg-brand *:not(svg):not(svg *),.neux-reg-desk-head,.neux-reg-desk-head *,.neux-reg-steps *){color:#f2f2ef!important;-webkit-text-fill-color:#f2f2ef!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-badges>*{background:#1b1b22!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-steps [class*="num"]{background:#24242e!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome .neux-reg-card.neux-reg-card{box-shadow:0 0 0 100vmax #000!important}}‹§›/style>
+‹§›style>@media (min-width:900px){html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::before,html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome::after{background:#000!important;opacity:1!important}html.nx-dark #neuxRegistrationWelcome#neuxRegistrationWelcome#neuxRegistrationWelcome.is-open{box-shadow:0 0 0 100vmax #000!important}}‹§›/style>
 ‹§›/body>
 ‹§›/html>
 </script>
@@ -40862,6 +40868,28 @@ html[dir="ltr"] :is(#nxsRoot,#upgradeOverlay){direction:ltr;text-align:left}
   if(h&&!h.querySelector(":scope > svg.nx-real")){var c=make(d);c.classList.add("nx-real");var st=d.createElement("style");st.textContent=".neux-reg-mascot>:not(.nx-real){display:none!important}";d.head.appendChild(st);h.appendChild(c);}}
  document.addEventListener("load",function(e){if(e.target.id==="nxReg")reg();},true);
  setInterval(reg,700);
+})();
+</script>
+<style id="nx21">
+@media (min-width:900px){
+ #appShell .sidebar{transition:width .46s cubic-bezier(.32,.72,0,1),min-width .46s cubic-bezier(.32,.72,0,1),flex-basis .46s cubic-bezier(.32,.72,0,1),transform .46s cubic-bezier(.32,.72,0,1),margin .46s cubic-bezier(.32,.72,0,1),padding .46s cubic-bezier(.32,.72,0,1),opacity .3s!important}
+ #appShell{transition:grid-template-columns .46s cubic-bezier(.32,.72,0,1)!important}
+ #appShell .main-layer{transition:all .46s cubic-bezier(.32,.72,0,1)!important}
+}
+#appShell [data-nxdir]{unicode-bidi:isolate;text-align:start!important}
+#appShell [data-nxdir="rtl"]{direction:rtl!important}#appShell [data-nxdir="ltr"]{direction:ltr!important}
+#appShell :is(ul,ol)[data-nxdir]{padding-inline-start:1.5em!important;padding-inline-end:0!important}
+#appShell pre,#appShell pre *,#appShell .code-block{direction:ltr!important;text-align:left!important}
+</style>
+<script id="nx21js">
+/* جهت هر خط گفتگو بر اساس زبان خودش */
+(function(){
+ var q=".md p,.md li,.md ul,.md ol,.md h1,.md h2,.md h3,.md h4,.md blockquote,.md table,.msg-user";
+ function run(){document.querySelectorAll("#appShell :is("+q+")").forEach(function(e){
+  var t=e.textContent;e.querySelectorAll("pre,code").forEach(function(c){t=t.replace(c.textContent,"");});
+  var fa=(t.match(/[\u0600-\u06FF]/g)||[]).length,en=(t.match(/[A-Za-z]/g)||[]).length;if(!fa&&!en)return;
+  var d=fa*2>=en?"rtl":"ltr";if(e.getAttribute("data-nxdir")!==d){e.setAttribute("data-nxdir",d);e.dir=d;}});}
+ var w=0;new MutationObserver(function(){if(!w)w=setTimeout(function(){w=0;run();},60);}).observe(document.getElementById("appShell"),{subtree:true,childList:true,characterData:true});run();
 })();
 </script>
 </body>
